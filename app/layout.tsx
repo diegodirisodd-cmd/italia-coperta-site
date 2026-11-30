@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Oswald, Inter } from "next/font/google";
 import "./globals.css";
+import { OG_IMAGE } from "@/lib/seo/meta";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Spotlight } from "@/components/motion/Spotlight";
@@ -31,7 +32,11 @@ export const metadata: Metadata = {
     template: "%s · Di Riso Teloni",
   },
   description:
-    "Teli per bilico, teloni per camion e tensostrutture industriali su misura dal 1950. Terza generazione, sede ad Angri (SA) e copertura in Lombardia — Italia Coperta.",
+    "Teli per bilico, teloni per camion e tensostrutture su misura dal 1950. Terza generazione, sede ad Angri (SA) e Area Nord – Lombardia.",
+  // Default per le pagine senza pageMeta() (es. 404). L'immagine arriva da
+  // app/opengraph-image.tsx (usata anche come twitter:image).
+  openGraph: { type: "website", locale: "it_IT", siteName: "Di Riso Teloni", images: [OG_IMAGE] },
+  twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -40,7 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="font-body">
         <MotionProvider>
           <Spotlight />
-          <div className="w-full overflow-x-hidden">
+          <div className="w-full overflow-x-clip">
             <Header />
             {children}
             <Footer />

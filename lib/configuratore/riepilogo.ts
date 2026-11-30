@@ -22,6 +22,12 @@ import {
   urgenzaLabel,
 } from "./opzioni";
 
+/** "2026-12-15" → "15/12/2026" (formato italiano, senza fusi orari). */
+function dataIt(iso: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  return m ? `${m[3]}/${m[2]}/${m[1]}` : iso;
+}
+
 export type RiepilogoRow = { label: string; value: string };
 export type RiepilogoSection = { title: string; rows: RiepilogoRow[] };
 
@@ -139,7 +145,7 @@ export function buildRiepilogo(state: ConfiguratoreState): RiepilogoSection[] {
   {
     const rows: RiepilogoRow[] = [];
     pushIf(rows, "Urgenza", state.urgenza.livello ? urgenzaLabel(state.urgenza.livello) : "");
-    pushIf(rows, "Data preferita", state.urgenza.dataPreferita);
+    pushIf(rows, "Data preferita", dataIt(state.urgenza.dataPreferita));
     if (state.urgenza.mezzoFermo) {
       rows.push({ label: "Mezzo può restare fermo", value: yn(true) });
       pushIf(rows, "Giorni fermo", state.urgenza.giorniFermo);

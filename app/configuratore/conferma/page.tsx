@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
 import { Suspense } from "react";
 import { ConfermaContent } from "./ConfermaContent";
 
 export const metadata: Metadata = {
+  ...pageMeta({
   title: "Richiesta inviata — Configuratore",
-  description: "La tua richiesta è stata inviata a Di Riso Teloni.",
+  description:
+    "La tua richiesta è stata inviata a Di Riso Teloni.",
+  path: "/configuratore/conferma",
+  noindex: true,
+}),
   robots: { index: false, follow: false },
-  alternates: { canonical: "/configuratore/conferma" },
 };
 
 export default function ConfermaPage() {

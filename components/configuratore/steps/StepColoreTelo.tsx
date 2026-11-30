@@ -83,7 +83,7 @@ export function StepColoreTelo() {
       {/* Branding fields (logo / artwork) */}
       {showBranding && (
         <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-          <span className="mb-4 block text-[11px] uppercase tracking-[0.2em] text-primary">
+          <span className="mb-4 block text-[11px] uppercase tracking-[0.2em] text-primary-on-dark">
             Logo e grafica
           </span>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

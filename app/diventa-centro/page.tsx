@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
 import { SectionKicker } from "@/components/SectionKicker";
 import { CandidaturaForm } from "@/components/diventa/CandidaturaForm";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Diventa Centro Autorizzato Italia Coperta — partner",
   description:
-    "Diventa Centro Autorizzato Italia Coperta: fornitura prodotta direttamente da Di Riso Teloni, richieste dal configuratore, listino unico e marketing condiviso. Candidati per la tua zona.",
-  alternates: { canonical: "/diventa-centro" },
-};
+    "Diventa Centro Autorizzato Italia Coperta: fornitura prodotta da Di Riso Teloni, richieste dal configuratore e marketing condiviso.",
+  path: "/diventa-centro",
+});
 
 const VANTAGGI = [
   {
@@ -81,7 +82,7 @@ export default function DiventaCentroPage() {
       </section>
 
       {/* requisiti + form */}
-      <section className="bg-navy px-6 py-20 md:px-10">
+      <section id="candidatura" className="scroll-mt-24 bg-navy px-6 py-20 md:px-10">
         <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[0.85fr_1.15fr] md:items-start">
           <div>
             <SectionKicker label="Cosa serve" />

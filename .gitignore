@@ -8,3 +8,7 @@ build
 .DS_Store
 *.tsbuildinfo
 next-env.d.ts
+tools/hero3d/work/
+
+# Materiale audit/video (non versionato)
+/presentazione-sito

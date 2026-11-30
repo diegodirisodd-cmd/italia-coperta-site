@@ -6,7 +6,6 @@ import {
   SEDI,
   FASCE,
   buildGiorni,
-  slotDisponibile,
   labelIntervento,
   labelSede,
   labelFascia,
@@ -43,11 +42,6 @@ export function Prenotazione() {
   useEffect(() => {
     setGiorni(buildGiorni(new Date(), 6));
   }, []);
-
-  // When sede or day changes, drop a slot that is no longer available.
-  useEffect(() => {
-    if (fascia && giornoIso && !slotDisponibile(sede, giornoIso, fascia)) setFascia("");
-  }, [sede, giornoIso, fascia]);
 
   const canBook = Boolean(giornoIso && fascia && nome.trim() && telefono.trim());
 
@@ -86,7 +80,7 @@ export function Prenotazione() {
         <h3 className="mt-5 font-display text-2xl font-bold uppercase text-avorio">Richiesta inviata</h3>
         <p className="mt-2 text-avorio/75">Ti richiamiamo per confermare l&apos;appuntamento.</p>
         <p className="mt-1 text-sm text-avorio/50">
-          Riferimento: <span className="text-primary">{reference}</span>
+          Riferimento: <span className="text-primary-on-dark">{reference}</span>
         </p>
         <div className="mx-auto mt-6 max-w-sm overflow-hidden rounded-lg border border-avorio/12 text-left">
           <Row k="Intervento" v={labelIntervento(intervento)} />
@@ -110,34 +104,42 @@ export function Prenotazione() {
         Prenota il tuo intervento
       </h3>
 
-      <FieldLabel>Tipo di intervento</FieldLabel>
-      <div className="mb-6 flex flex-wrap gap-2">
+      <FieldLabel id="pr-intervento">Tipo di intervento</FieldLabel>
+      <div role="group" aria-labelledby="pr-intervento" className="mb-6 flex flex-wrap gap-2">
         {INTERVENTI.map((i) => (
-          <button key={i.id} onClick={() => setIntervento(i.id)} className={chip(intervento === i.id)}>
+          <button key={i.id} type="button" aria-pressed={intervento === i.id} onClick={() => setIntervento(i.id)} className={chip(intervento === i.id)}>
             {i.label}
           </button>
         ))}
       </div>
 
-      <FieldLabel>Sede</FieldLabel>
-      <div className="mb-6 flex gap-2">
+      <FieldLabel id="pr-sede">Dove</FieldLabel>
+      <div role="group" aria-labelledby="pr-sede" className={`${sede === "lombardia" ? "mb-2" : "mb-6"} flex flex-wrap gap-2`}>
         {SEDI.map((s) => (
-          <button key={s.id} onClick={() => setSede(s.id)} className={chip(sede === s.id)}>
+          <button key={s.id} type="button" aria-pressed={sede === s.id} onClick={() => setSede(s.id)} className={chip(sede === s.id)}>
             {s.label}
           </button>
         ))}
       </div>
 
-      <FieldLabel>Giorno</FieldLabel>
-      <div className="mb-6 flex flex-wrap gap-2">
+      {sede === "lombardia" && (
+        <p className="mb-6 text-xs text-avorio/65">
+          Nell&apos;Area Nord interveniamo presso di te: al telefono concordiamo dove si trova il mezzo.
+        </p>
+      )}
+      <FieldLabel id="pr-giorno">Giorno</FieldLabel>
+      <div role="group" aria-labelledby="pr-giorno" className="mb-6 flex flex-wrap gap-2">
         {giorni.length === 0 ? (
-          <span className="py-2 text-sm text-avorio/55">Caricamento disponibilità…</span>
+          <span className="py-2 text-sm text-avorio/55">Caricamento calendario…</span>
         ) : (
           giorni.map((g) => {
             const active = giornoIso === g.iso;
             return (
               <button
                 key={g.iso}
+                type="button"
+                aria-pressed={active}
+                aria-label={`${g.dow} ${g.day}`}
                 onClick={() => setGiornoIso(g.iso)}
                 className={`min-w-[58px] rounded-lg border-[1.5px] px-3.5 py-2.5 text-center transition-colors ${
                   active ? "border-primary bg-primary/[0.16] text-primary-light" : "border-avorio/20 bg-white/[0.04] text-avorio/80 hover:border-primary/60"
@@ -151,24 +153,25 @@ export function Prenotazione() {
         )}
       </div>
 
-      <FieldLabel>Fascia oraria{giornoIso ? "" : " (scegli prima il giorno)"}</FieldLabel>
-      <div className="mb-6 flex flex-wrap gap-2">
+      <FieldLabel id="pr-fascia">Fascia oraria preferita{giornoIso ? "" : " (scegli prima il giorno)"}</FieldLabel>
+      <div role="group" aria-labelledby="pr-fascia" className="mb-2 flex flex-wrap gap-2">
         {FASCE.map((f) => {
-          const disp = giornoIso ? slotDisponibile(sede, giornoIso, f.id) : true;
-          const disabled = !giornoIso || !disp;
+          const disabled = !giornoIso;
           return (
             <button
               key={f.id}
+              type="button"
+              aria-pressed={fascia === f.id}
               onClick={() => !disabled && setFascia(f.id)}
               disabled={disabled}
               className={chip(fascia === f.id, disabled)}
             >
               {f.label}
-              {giornoIso && !disp ? " · Completo" : ""}
             </button>
           );
         })}
       </div>
+      <p className="mb-6 text-xs text-avorio/55">Ti richiamiamo per confermare giorno e orario.</p>
 
       <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <label className="block">
@@ -192,7 +195,7 @@ export function Prenotazione() {
 
       <Turnstile onToken={setTurnstileToken} action="prenotazione" />
 
-      {error && <p className="mb-4 text-sm text-red-300">{error}</p>}
+      {error && <p role="alert" className="mb-4 text-sm text-red-300">{error}</p>}
 
       <button
         onClick={book}
@@ -206,7 +209,7 @@ export function Prenotazione() {
         href={waLink(waText)}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-3 block rounded-md border-[1.5px] border-primary/50 px-6 py-3.5 text-center font-display text-[14px] font-semibold uppercase tracking-[0.05em] text-primary no-underline"
+        className="mt-3 block rounded-md border-[1.5px] border-primary/50 px-6 py-3.5 text-center font-display text-[14px] font-semibold uppercase tracking-[0.05em] text-primary-on-dark no-underline"
       >
         Oppure scrivici su WhatsApp
       </a>
@@ -214,8 +217,8 @@ export function Prenotazione() {
   );
 }
 
-function FieldLabel({ children }: { children: React.ReactNode }) {
-  return <span className="mb-2.5 block text-xs uppercase tracking-[0.14em] text-avorio/60">{children}</span>;
+function FieldLabel({ children, id }: { children: React.ReactNode; id?: string }) {
+  return <span id={id} className="mb-2.5 block text-xs uppercase tracking-[0.14em] text-avorio/60">{children}</span>;
 }
 
 function Row({ k, v, last }: { k: string; v: string; last?: boolean }) {

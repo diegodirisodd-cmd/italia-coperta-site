@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AZIENDA, EMAIL, WHATSAPP_DISPLAY, waLink } from "@/lib/site";
+import { CENTRI_ATTIVI, POLI } from "@/lib/centri";
 
 export function Footer() {
   return (
@@ -23,21 +24,23 @@ export function Footer() {
             <a href={`mailto:${EMAIL}`} className="text-avorio/75 no-underline">
               {EMAIL}
             </a>
-            <a href={waLink("Ciao Di Riso Teloni,")} target="_blank" rel="noopener noreferrer" className="text-primary no-underline">
+            <a href={waLink("Ciao Di Riso Teloni,")} target="_blank" rel="noopener noreferrer" className="text-primary-on-dark no-underline">
               WhatsApp {WHATSAPP_DISPLAY}
             </a>
           </div>
         </div>
         <div>
-          <span className="mb-4 block text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">Sedi</span>
-          <div className="text-sm leading-loose text-avorio/75">
-            <Link href="/centri" className="no-underline">Angri (SA) — Sede principale</Link>
-            <br />
-            <Link href="/centri" className="no-underline">Lombardia — Area Nord</Link>
+          <span className="mb-4 block text-[11px] font-semibold uppercase tracking-[0.2em] text-primary-on-dark">I nostri {POLI}</span>
+          <div className="flex flex-col text-sm leading-loose text-avorio/75">
+            {CENTRI_ATTIVI.map((c) => (
+              <Link key={c.id} href="/centri" className="no-underline">
+                {c.citta} · {c.tipo.toLowerCase()}
+              </Link>
+            ))}
           </div>
         </div>
         <div>
-          <span className="mb-4 block text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">Servizi</span>
+          <span className="mb-4 block text-[11px] font-semibold uppercase tracking-[0.2em] text-primary-on-dark">Servizi</span>
           <div className="text-sm leading-loose text-avorio/75">
             <Link href="/configuratore" className="no-underline">Teloni su misura</Link><br />
             <Link href="/configuratore" className="no-underline">Configuratore online</Link><br />
@@ -45,7 +48,7 @@ export function Footer() {
             <Link href="/guida-teloni" className="no-underline">Guida ai teloni</Link><br />
             <Link href="/riparazione-rapida" className="no-underline">Riparazione rapida</Link><br />
             <Link href="/centri" className="no-underline">Centri autorizzati</Link><br />
-            <Link href="/negozio/tenditore-cricchetto" className="no-underline">Negozio</Link>
+            <Link href="/negozio/tenditore-cricchetto" className="no-underline">Accessori</Link>
           </div>
         </div>
       </div>

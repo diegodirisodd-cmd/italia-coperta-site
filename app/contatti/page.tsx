@@ -1,32 +1,26 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
+import { CENTRI_ATTIVI } from "@/lib/centri";
 import { SectionKicker } from "@/components/SectionKicker";
 import { RichiestaForm } from "@/components/contatti/RichiestaForm";
-import { WHATSAPP_DISPLAY, TEL_DISPLAY, EMAIL, waLink } from "@/lib/site";
+import { WHATSAPP_DISPLAY, EMAIL, waLink } from "@/lib/site";
 import { localBusinessSchema, jsonLdScriptProps } from "@/lib/seo/schema";
 
-export const metadata: Metadata = {
-  title: "Contatti — sede Angri (SA), copertura Lombardia, WhatsApp",
+export const metadata: Metadata = pageMeta({
+  title: "Contatti — Angri (SA), Area Nord – Lombardia, WhatsApp",
   description:
-    "Contatta Di Riso Teloni: sede principale ad Angri (SA), Via dei Goti 183, con copertura in Lombardia. Scrivici su WhatsApp, per email o compila il form.",
-  alternates: { canonical: "/contatti" },
-};
+    "Contatta Di Riso Teloni: sede ad Angri (SA), Via dei Goti 183, e Area Nord – Lombardia con interventi presso il cliente. WhatsApp, email o form.",
+  path: "/contatti",
+});
 
-const SEDI = [
-  {
-    nome: "Angri (SA)",
-    ruolo: "Sede principale",
-    indirizzo: "Via dei Goti 183, Angri (SA)",
-    servizi: "Produzione · Vendita · Riparazione · Configuratore",
-    tel: TEL_DISPLAY,
-  },
-  {
-    nome: "Lombardia",
-    ruolo: "Area Nord",
-    indirizzo: "Area di copertura — Nord Italia",
-    servizi: "Vendita · Montaggio · Riparazione rapida",
-    tel: TEL_DISPLAY,
-  },
-];
+// Una sola fonte: lib/centri.ts.
+const SEDI = CENTRI_ATTIVI.map((c) => ({
+  nome: c.citta,
+  ruolo: c.tipo,
+  indirizzo: c.indirizzo,
+  servizi: c.servizi,
+  tel: c.tel,
+}));
 
 export default function ContattiPage() {
   return (
@@ -44,7 +38,8 @@ export default function ContattiPage() {
             Contatti
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-avorio/80">
-            Sede produttiva ad Angri (SA), copertura in Lombardia e un servizio attivo in tutta Italia. Scrivici
+            Sede produttiva ad Angri (SA), Area Nord – Lombardia con interventi presso il cliente e un servizio
+            attivo in tutta Italia. Scrivici
             su WhatsApp per una risposta veloce, chiamaci o compila il form: ti ricontattiamo noi.
           </p>
           <div className="mt-8 flex flex-wrap gap-3.5">
@@ -72,10 +67,10 @@ export default function ContattiPage() {
           <div className="flex flex-col gap-5">
             {SEDI.map((s) => (
               <div key={s.nome} className="rounded-lg border border-primary/25 bg-navy p-7">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">{s.ruolo}</span>
+                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary-on-dark">{s.ruolo}</span>
                 <h2 className="mt-2 font-display text-2xl font-bold uppercase text-avorio">{s.nome}</h2>
                 <p className="mt-3 text-[15px] leading-relaxed text-avorio/80">{s.indirizzo}</p>
-                <p className="mt-1 text-[14px] text-primary">{s.servizi}</p>
+                <p className="mt-1 text-[14px] text-primary-on-dark">{s.servizi}</p>
                 <div className="mt-4 flex flex-wrap gap-3">
                   <a
                     href={`tel:${s.tel.replace(/\s/g, "")}`}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
 import Link from "next/link";
 import Image from "next/image";
 import { SectionKicker } from "@/components/SectionKicker";
@@ -31,12 +32,12 @@ const SCHEDA_TECNICA = [
   { label: "Marchio", value: "LoadLok" },
 ];
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Tenditore a cricchetto 9 m per camion — acquista online",
   description:
-    "Tenditore a cricchetto standard: cricchetto in acciaio inox, cinghia in poliestere, gancio aperto zincato. Robusto e affidabile per il fissaggio del carico.",
-  alternates: { canonical: "/negozio/tenditore-cricchetto" },
-};
+    "Tenditore a cricchetto 9 m: cricchetto in acciaio inox, cinghia in poliestere da 50 mm, gancio zincato. Acquisto online sicuro con Stripe.",
+  path: "/negozio/tenditore-cricchetto",
+});
 
 export default function TenditoreCricchettoPage() {
   return (
@@ -60,7 +61,7 @@ export default function TenditoreCricchettoPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLdScriptProps(
           breadcrumbSchema([
-            { name: "Negozio", path: "/negozio/tenditore-cricchetto" },
+            { name: "Accessori", path: "/negozio/tenditore-cricchetto" },
           ]),
         )}
       />
@@ -69,7 +70,7 @@ export default function TenditoreCricchettoPage() {
         <div className="mx-auto max-w-6xl">
           <Link
             href="/"
-            className="text-xs font-semibold uppercase tracking-[0.14em] text-primary no-underline"
+            className="text-xs font-semibold uppercase tracking-[0.14em] text-primary-on-dark no-underline"
           >
             ← Torna alla home
           </Link>
@@ -103,7 +104,7 @@ export default function TenditoreCricchettoPage() {
               </div>
             </div>
             <div>
-              <SectionKicker label="Negozio · Accessori" />
+              <SectionKicker label="Accessori per il carico" />
               <h1 className="font-display text-4xl font-bold uppercase leading-[0.98] text-avorio md:text-5xl">
                 Tenditore a cricchetto standard
               </h1>

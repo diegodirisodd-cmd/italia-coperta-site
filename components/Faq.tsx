@@ -10,7 +10,7 @@ export function Faq({ items }: { items: { question: string; answer: string }[] }
         >
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-display text-lg font-semibold uppercase tracking-[0.02em] text-avorio marker:content-none">
             {item.question}
-            <span className="flex-none text-primary transition-transform group-open:rotate-45">+</span>
+            <span className="flex-none text-primary-on-dark transition-transform group-open:rotate-45">+</span>
           </summary>
           <p className="pb-5 pr-8 text-[15px] leading-relaxed text-avorio/75">{item.answer}</p>
         </details>

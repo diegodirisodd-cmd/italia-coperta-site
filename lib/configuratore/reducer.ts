@@ -12,6 +12,7 @@ import type {
   MacroCategoria,
   StepId,
 } from "./types";
+import { emailValida, provinciaValida } from "../validazione";
 
 /* -------------------------------------------------------------------------- */
 /* Step order & metadata                                                       */
@@ -150,11 +151,20 @@ export function canLeaveStep(state: ConfiguratoreState, step: StepId): boolean {
     case "urgenza":
       return state.urgenza.livello !== null;
     case "sede-zona":
-      return state.sedeZona.sede !== null;
+      // Provincia facoltativa qui, ma se c'è deve essere una sigla reale.
+      return (
+        state.sedeZona.sede !== null &&
+        (state.sedeZona.provincia.trim() === "" || provinciaValida(state.sedeZona.provincia))
+      );
     case "dati-cliente": {
       const d = state.datiCliente;
       const required = [d.nomeCognome, d.azienda, d.telefono, d.email, d.citta, d.provincia];
-      return required.every((v) => v.trim() !== "") && d.privacy;
+      return (
+        required.every((v) => v.trim() !== "") &&
+        emailValida(d.email) &&
+        provinciaValida(d.provincia) &&
+        d.privacy
+      );
     }
     default:
       return true;

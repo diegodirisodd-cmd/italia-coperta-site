@@ -1,29 +1,29 @@
 import { CENTRI, type Centro } from "./centri";
 
-// Each Italian region maps to the geographically nearest Italia Coperta centre.
-// This drives the configurator's automatic centre assignment (brief §5,
-// "assegnazione automatica del centro più vicino in base a regione/area").
+// Ogni regione è assegnata a uno dei due poli attivi: il Nord all'Area Nord
+// (Lombardia), il Centro-Sud alla sede di Angri. Prima puntava anche a centri
+// partner inesistenti (es. Toscana → "Bologna").
 export const REGIONE_TO_CENTRO: Record<string, string> = {
-  "Valle d'Aosta": "torino",
-  Piemonte: "torino",
-  Liguria: "torino",
+  "Valle d'Aosta": "lombardia",
+  Piemonte: "lombardia",
+  Liguria: "lombardia",
   Lombardia: "lombardia",
-  "Trentino-Alto Adige": "padova",
-  Veneto: "padova",
-  "Friuli-Venezia Giulia": "padova",
-  "Emilia-Romagna": "bologna",
-  Toscana: "bologna",
-  Umbria: "roma",
-  Marche: "roma",
-  Lazio: "roma",
-  Abruzzo: "roma",
+  "Trentino-Alto Adige": "lombardia",
+  Veneto: "lombardia",
+  "Friuli-Venezia Giulia": "lombardia",
+  "Emilia-Romagna": "lombardia",
+  Toscana: "angri",
+  Umbria: "angri",
+  Marche: "angri",
+  Lazio: "angri",
+  Abruzzo: "angri",
   Molise: "angri",
   Campania: "angri",
-  Puglia: "bari",
-  Basilicata: "bari",
+  Puglia: "angri",
+  Basilicata: "angri",
   Calabria: "angri",
   Sicilia: "angri",
-  Sardegna: "roma",
+  Sardegna: "angri",
 };
 
 export const REGIONI: string[] = Object.keys(REGIONE_TO_CENTRO);
