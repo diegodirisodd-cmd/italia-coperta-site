@@ -82,7 +82,7 @@ export default function DiventaCentroPage() {
       </section>
 
       {/* requisiti + form */}
-      <section className="bg-navy px-6 py-20 md:px-10">
+      <section id="candidatura" className="scroll-mt-24 bg-navy px-6 py-20 md:px-10">
         <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[0.85fr_1.15fr] md:items-start">
           <div>
             <SectionKicker label="Cosa serve" />
