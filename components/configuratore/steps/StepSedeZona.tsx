@@ -1,7 +1,7 @@
 "use client";
 
 import { useConfiguratore } from "../ConfiguratoreProvider";
-import { Legend, OptionButton, StepHeader, TextField } from "../ui";
+import { Legend, OptionButton, ProvinciaField, StepHeader, TextField } from "../ui";
 import { SEDI_ZONA, SERVIZI } from "@/lib/configuratore/opzioni";
 
 /**
@@ -41,7 +41,7 @@ export function StepSedeZona() {
 
       <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <TextField label="Città" value={s.citta} onChange={(v) => set({ citta: v })} />
-        <TextField label="Provincia" value={s.provincia} onChange={(v) => set({ provincia: v })} />
+        <ProvinciaField value={s.provincia} onChange={(v) => set({ provincia: v })} />
         <TextField
           label="Indirizzo (facoltativo)"
           value={s.indirizzo}

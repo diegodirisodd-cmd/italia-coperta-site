@@ -2,7 +2,9 @@
 
 import { useConfiguratore } from "../ConfiguratoreProvider";
 import { FileUpload } from "../FileUpload";
-import { CheckboxRow, Legend, OptionButton, StepHeader, TextAreaField, TextField } from "../ui";
+import { CheckboxRow, Legend, OptionButton, ProvinciaField, StepHeader, TextAreaField, TextField } from "../ui";
+import { emailValida } from "@/lib/validazione";
+import { useState } from "react";
 import { ALLEGATI_SLOT, PREFERENZE_CONTATTO } from "@/lib/configuratore/opzioni";
 
 /**
@@ -10,6 +12,7 @@ import { ALLEGATI_SLOT, PREFERENZE_CONTATTO } from "@/lib/configuratore/opzioni"
  * in canLeaveStep), optional fields, contact preference, uploads and consents.
  */
 export function StepDatiCliente() {
+  const [emailTouched, setEmailTouched] = useState(false);
   const { state, dispatch } = useConfiguratore();
   const d = state.datiCliente;
   const set = (patch: Partial<typeof d>) => dispatch({ type: "SET_DATI_CLIENTE", patch });
@@ -27,9 +30,18 @@ export function StepDatiCliente() {
           <TextField label="Nome e cognome" required value={d.nomeCognome} onChange={(v) => set({ nomeCognome: v })} />
           <TextField label="Azienda" required value={d.azienda} onChange={(v) => set({ azienda: v })} />
           <TextField label="Telefono" required type="tel" value={d.telefono} onChange={(v) => set({ telefono: v })} />
-          <TextField label="Email" required type="email" value={d.email} onChange={(v) => set({ email: v })} />
+          <TextField
+            label="Email"
+            required
+            type="email"
+            autoComplete="email"
+            value={d.email}
+            onChange={(v) => set({ email: v })}
+            onBlur={() => setEmailTouched(true)}
+            error={emailTouched && d.email.trim() !== "" && !emailValida(d.email) ? "Controlla l'indirizzo email (es. nome@azienda.it)." : undefined}
+          />
           <TextField label="Città" required value={d.citta} onChange={(v) => set({ citta: v })} />
-          <TextField label="Provincia" required value={d.provincia} onChange={(v) => set({ provincia: v })} />
+          <ProvinciaField required value={d.provincia} onChange={(v) => set({ provincia: v })} />
         </div>
       </fieldset>
 

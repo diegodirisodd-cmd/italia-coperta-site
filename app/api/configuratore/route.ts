@@ -26,7 +26,8 @@ function isValidState(s: ConfiguratoreState | undefined): s is ConfiguratoreStat
   if (!s || !s.reference || !s.tipologiaMezzo || !s.macroCategoria) return false;
   // Re-run the same gate the UI uses for the final data step (required fields +
   // privacy) — never trust the client.
-  return canLeaveStep(s, "dati-cliente");
+  // Stesse regole del wizard: email e provincia validate anche qui.
+  return canLeaveStep(s, "sede-zona") && canLeaveStep(s, "dati-cliente");
 }
 
 export async function POST(req: Request) {

@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMeta({
 export default function CookiePolicyPage() {
   return (
     <>
-      <LegalArticle title="Cookie Policy" lastUpdated="15 luglio 2026">
+      <LegalArticle title="Cookie Policy" lastUpdated="30 novembre 2026">
         <p className="text-[15px] leading-relaxed text-avorio/70">
           Questo sito utilizza cookie tecnici necessari al funzionamento del sito stesso e, dove presenti,
           cookie di terze parti strettamente funzionali ai servizi integrati.
@@ -39,6 +39,26 @@ export default function CookiePolicyPage() {
               className="text-primary-on-dark underline underline-offset-2 hover:text-avorio"
             >
               stripe.com/privacy
+            </a>
+            .
+          </p>
+        </LegalSection>
+
+        <LegalSection heading="Verifica anti-bot (Cloudflare Turnstile)">
+          <p>
+            Le pagine con un modulo caricano Cloudflare Turnstile, che verifica che l&apos;invio arrivi da una
+            persona e non da un programma automatico. Nella configurazione usata su questo sito Turnstile non
+            imposta cookie di profilazione né di marketing: elabora dati tecnici del browser (tra cui
+            l&apos;indirizzo IP) solo per la verifica. È uno strumento tecnico di sicurezza, attivo senza
+            consenso. Cloudflare indica che, in alcune configurazioni, può impostare il cookie tecnico{" "}
+            <code>cf_clearance</code> per ricordare una verifica già superata. Dettagli nel{" "}
+            <a
+              href="https://www.cloudflare.com/it-it/turnstile-privacy-policy/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary-on-dark underline underline-offset-2 hover:text-avorio"
+            >
+              Turnstile Privacy Addendum
             </a>
             .
           </p>

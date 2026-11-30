@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMeta({
 
 export default function PrivacyPage() {
   return (
-    <LegalArticle title="Privacy Policy" lastUpdated="15 luglio 2026">
+    <LegalArticle title="Privacy Policy" lastUpdated="30 novembre 2026">
       <LegalSection heading="Titolare del trattamento">
         <p>{AZIENDA.ragioneSociale}</p>
         <p>Sede: {AZIENDA.sedeLegale}</p>
@@ -100,6 +100,31 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong className="font-semibold text-avorio/90">Stripe</strong>: elaborazione dei pagamenti online
+          </li>
+          <li>
+            <strong className="font-semibold text-avorio/90">Cloudflare Turnstile</strong> (Cloudflare, Inc.):
+            verifica anti-bot dei moduli (preventivo, configuratore, prenotazione, contatti, candidatura). Al
+            caricamento di una pagina con un modulo, Turnstile elabora dati tecnici del browser e del
+            dispositivo, tra cui indirizzo IP e user agent, per distinguere una persona da un programma
+            automatico. Base giuridica: legittimo interesse a proteggere i moduli da spam e abusi (art. 6.1.f
+            GDPR). Per alcuni segnali usati a migliorare il rilevamento dei bot Cloudflare agisce come titolare
+            autonomo (
+            <a
+              href="https://www.cloudflare.com/it-it/turnstile-privacy-policy/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary-on-dark underline underline-offset-2 hover:text-avorio"
+            >
+              Turnstile Privacy Addendum
+            </a>
+            ). Possibile trasferimento extra-UE, coperto dal Data Privacy Framework UE-USA e dalle clausole
+            contrattuali standard.
+          </li>
+          <li>
+            <strong className="font-semibold text-avorio/90">Upstash</strong> (database Redis gestito): limita
+            il numero di invii dallo stesso indirizzo IP (protezione da abusi). L&apos;IP è usato come chiave
+            temporanea e viene cancellato automaticamente alla scadenza della finestra di controllo (da 10
+            minuti a 24 ore). Base giuridica: legittimo interesse alla sicurezza del servizio (art. 6.1.f GDPR).
           </li>
           <li>
             <strong className="font-semibold text-avorio/90">Vercel</strong>: hosting ed erogazione del sito
