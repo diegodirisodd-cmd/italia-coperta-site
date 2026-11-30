@@ -53,7 +53,7 @@ export default function PreventivoPage() {
               </h2>
               <p className="mt-2 text-[15px] leading-relaxed text-avorio/70">
                 Usa il configuratore: scegli veicolo, telo, misura ed extra e ottieni una stima istantanea con il
-                centro più vicino.
+                polo più vicino.
               </p>
               <Link
                 href="/configuratore"

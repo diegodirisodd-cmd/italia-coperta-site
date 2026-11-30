@@ -113,8 +113,8 @@ export function Prenotazione() {
         ))}
       </div>
 
-      <FieldLabel id="pr-sede">Sede</FieldLabel>
-      <div role="group" aria-labelledby="pr-sede" className="mb-6 flex gap-2">
+      <FieldLabel id="pr-sede">Dove</FieldLabel>
+      <div role="group" aria-labelledby="pr-sede" className={`${sede === "lombardia" ? "mb-2" : "mb-6"} flex flex-wrap gap-2`}>
         {SEDI.map((s) => (
           <button key={s.id} type="button" aria-pressed={sede === s.id} onClick={() => setSede(s.id)} className={chip(sede === s.id)}>
             {s.label}
@@ -122,6 +122,11 @@ export function Prenotazione() {
         ))}
       </div>
 
+      {sede === "lombardia" && (
+        <p className="mb-6 text-xs text-avorio/65">
+          Nell&apos;Area Nord interveniamo presso di te: al telefono concordiamo dove si trova il mezzo.
+        </p>
+      )}
       <FieldLabel id="pr-giorno">Giorno</FieldLabel>
       <div role="group" aria-labelledby="pr-giorno" className="mb-6 flex flex-wrap gap-2">
         {giorni.length === 0 ? (

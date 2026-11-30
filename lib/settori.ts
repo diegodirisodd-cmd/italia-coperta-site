@@ -35,15 +35,15 @@ export const SETTORI: Settore[] = [
     tagline: "Teloni su misura per bilici, motrici, rimorchi e furgoni centinati.",
     metaTitle: "Teloni per automezzi su misura — motrici, rimorchi, centinati",
     metaDescription:
-      "Teloni per camion su misura dal 1950: motrici, rimorchi, bilici e furgoni centinati. Produzione propria, montaggio e riparazione ad Angri (SA) e in Lombardia.",
+      "Teloni per camion su misura dal 1950: motrici, rimorchi, bilici e furgoni centinati. Produzione propria, montaggio e riparazione ad Angri (SA) e nell'Area Nord – Lombardia.",
     photoCaption: "Foto reale: telone centinato montato su semirimorchio — da inserire",
     image: "/images/settori/teloni-automezzi.jpg",
     imageAlt: "Teloni per automezzi Di Riso Teloni — cinghie e fibbie di tensionamento su telone",
     body: [
       "Il telone di un automezzo lavora ogni giorno: sole, pioggia, vento a 100 all'ora, carico e scarico continui. Per questo dal 1950 costruiamo teloni per camion pensati per durare, non per essere sostituiti dopo una stagione. Ogni telo nasce su misura del tuo mezzo — motrice, rimorchio, bilico o furgone centinato — con il PVC spalmato che scegliamo in base al tipo di trasporto e alle sollecitazioni reali della tua tratta.",
       "Realizziamo teloni per centinati alla francese e a soffietto, cappotte ad archi, teli tetto scorrevoli, sponde laterali e teli fissi ad alta tenuta. Curiamo i dettagli che fanno la differenza sul lavoro: occhielli rinforzati in acciaio inox che non saltano, cinghie e tenditori robusti, bande rifrangenti a norma, angoli e cuciture ad alta frequenza dove il telo lavora di più. Se serve, integriamo tasche portadocumenti e rinforzi antivento.",
-      "La differenza rispetto a chi rivende teli di terzi è che qui il telo lo produciamo noi: controlliamo materiale, misure e finiture, e se un domani serve una riparazione o una modifica sappiamo esattamente com'è fatto. Il montaggio lo facciamo direttamente nella nostra sede di Angri (SA) e nell'area di copertura in Lombardia, oppure attraverso i Centri Autorizzati Italia Coperta distribuiti sul territorio, così il tuo mezzo resta fermo il meno possibile.",
-      "Ogni telone è coperto da garanzia sui materiali PVC e da assistenza su tutto il territorio nazionale: se hai un problema in viaggio, il centro più vicino può intervenire. Per gli strappi e i fori improvvisi mettiamo a disposizione anche il servizio di riparazione rapida, con prenotazione online.",
+      "La differenza rispetto a chi rivende teli di terzi è che qui il telo lo produciamo noi: controlliamo materiale, misure e finiture, e se un domani serve una riparazione o una modifica sappiamo esattamente com'è fatto. Il montaggio lo facciamo direttamente nella nostra sede di Angri (SA) oppure presso di te nell'Area Nord – Lombardia, così il tuo mezzo resta fermo il meno possibile.",
+      "Ogni telone è coperto da garanzia sui materiali PVC e da assistenza in tutta Italia: se hai un problema in viaggio, scrivici su WhatsApp e organizziamo l'intervento. Per gli strappi e i fori improvvisi mettiamo a disposizione anche il servizio di riparazione rapida, con prenotazione online.",
       "Non sai da dove partire? Con il configuratore costruisci la richiesta passo passo — mezzo, tipo di telo, misura ed extra — e ricevi un preventivo su misura senza impegno.",
     ],
     highlights: [
@@ -70,7 +70,7 @@ export const SETTORI: Settore[] = [
       "Quando serve spazio coperto in fretta — per stoccare merce, proteggere una linea di produzione o creare un'area di carico riparata — la tensostruttura in PVC è la risposta più rapida ed economica rispetto a un capannone tradizionale. Dal 1950 lavoriamo il telo su grandi superfici e portiamo la stessa cura artigianale del telone da camion alla copertura industriale su misura.",
       "Progettiamo e realizziamo tensostrutture per magazzini, depositi, aree logistiche, coperture di piazzali e passaggi tra edifici. La struttura viene dimensionata sulle tue esigenze di luce, altezza e carico, e il telo di copertura è in PVC spalmato ad alta resistenza, ignifugo dove richiesto, con finiture pensate per durare anni sotto sole e intemperie.",
       "Ogni progetto parte da un sopralluogo e dalle misure reali del sito: non esistono due tensostrutture identiche. Curiamo teli di copertura e di chiusura laterale, portoni e teli avvolgibili, finestrature, sistemi di ancoraggio e tensionamento. L'obiettivo è darti una copertura stabile, pulita nelle linee e semplice da gestire nel tempo.",
-      "Il vantaggio di rivolgersi a noi è avere un unico interlocutore che produce il telo, lo installa e lo assiste: se un telo si danneggia o va sostituito dopo anni, sappiamo com'è fatto e interveniamo con i nostri centri sul territorio. Sui materiali PVC offriamo garanzia, e l'assistenza è attiva in tutta Italia.",
+      "Il vantaggio di rivolgersi a noi è avere un unico interlocutore che produce il telo, lo installa e lo assiste: se un telo si danneggia o va sostituito dopo anni, sappiamo com'è fatto e interveniamo direttamente. Sui materiali PVC offriamo garanzia, e l'assistenza è attiva in tutta Italia.",
       "Raccontaci cosa devi coprire e con quali vincoli di spazio: ti prepariamo un preventivo su misura con soluzione tecnica e tempi di realizzazione.",
     ],
     highlights: [
@@ -97,7 +97,7 @@ export const SETTORI: Settore[] = [
       "Non tutto quello che va coperto sta sotto un tetto. Bancali di merce, macchinari fermi in cantiere, materiali stoccati in piazzale, cataste che devono restare asciutte per mesi: per tutto questo realizziamo coperture in PVC su misura, teli tecnici tagliati e confezionati sulle dimensioni esatte di ciò che devi proteggere.",
       "Dal 1950 lavoriamo il PVC spalmato in tutte le grammature: dai teli leggeri e maneggevoli per coperture temporanee, ai teli pesanti ad altissima tenuta per protezioni permanenti esposte a sole e vento. Confezioniamo teli piani, teli sagomati, cappucci e coperture avvolgenti, completi di occhielli, cinghie, elastici perimetrali e sistemi di fissaggio adatti al punto in cui il telo dovrà lavorare.",
       "Rispetto a un telo standard comprato a metraggio, la copertura su misura fa la differenza dove conta: aderisce bene, non impacca l'acqua, non sbatte al vento e non lascia scoperti gli angoli. Scegliamo insieme colore, grammatura e finiture in base alla durata che ti serve e all'ambiente in cui il telo verrà usato.",
-      "Realizziamo coperture per aziende agricole, edilizia, industria e logistica, in pezzi singoli o in forniture ripetute per chi ha la stessa esigenza tutto l'anno. Sui materiali PVC diamo garanzia e, in caso di strappi o usura, i nostri centri sul territorio riparano il telo invece di farti ricomprare tutto.",
+      "Realizziamo coperture per aziende agricole, edilizia, industria e logistica, in pezzi singoli o in forniture ripetute per chi ha la stessa esigenza tutto l'anno. Sui materiali PVC diamo garanzia e, in caso di strappi o usura, ripariamo il telo invece di farti ricomprare tutto.",
       "Descrivici cosa devi coprire e le misure: ti prepariamo un preventivo su misura, anche per forniture ricorrenti.",
     ],
     highlights: [

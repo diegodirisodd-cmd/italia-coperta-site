@@ -1,33 +1,26 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo/meta";
+import { CENTRI_ATTIVI } from "@/lib/centri";
 import { SectionKicker } from "@/components/SectionKicker";
 import { RichiestaForm } from "@/components/contatti/RichiestaForm";
-import { WHATSAPP_DISPLAY, TEL_DISPLAY, EMAIL, waLink } from "@/lib/site";
+import { WHATSAPP_DISPLAY, EMAIL, waLink } from "@/lib/site";
 import { localBusinessSchema, jsonLdScriptProps } from "@/lib/seo/schema";
 
 export const metadata: Metadata = pageMeta({
-  title: "Contatti — sede Angri (SA), copertura Lombardia, WhatsApp",
+  title: "Contatti — Angri (SA), Area Nord – Lombardia, WhatsApp",
   description:
-    "Contatta Di Riso Teloni: sede principale ad Angri (SA), Via dei Goti 183, con copertura in Lombardia. Scrivici su WhatsApp, per email o compila il form.",
+    "Contatta Di Riso Teloni: sede ad Angri (SA), Via dei Goti 183, e Area Nord – Lombardia con interventi presso il cliente. WhatsApp, email o form.",
   path: "/contatti",
 });
 
-const SEDI = [
-  {
-    nome: "Angri (SA)",
-    ruolo: "Sede principale",
-    indirizzo: "Via dei Goti 183, Angri (SA)",
-    servizi: "Produzione · Vendita · Riparazione · Configuratore",
-    tel: TEL_DISPLAY,
-  },
-  {
-    nome: "Lombardia",
-    ruolo: "Area Nord",
-    indirizzo: "Area di copertura — Nord Italia",
-    servizi: "Vendita · Montaggio · Riparazione rapida",
-    tel: TEL_DISPLAY,
-  },
-];
+// Una sola fonte: lib/centri.ts.
+const SEDI = CENTRI_ATTIVI.map((c) => ({
+  nome: c.citta,
+  ruolo: c.tipo,
+  indirizzo: c.indirizzo,
+  servizi: c.servizi,
+  tel: c.tel,
+}));
 
 export default function ContattiPage() {
   return (
@@ -45,7 +38,8 @@ export default function ContattiPage() {
             Contatti
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-avorio/80">
-            Sede produttiva ad Angri (SA), copertura in Lombardia e un servizio attivo in tutta Italia. Scrivici
+            Sede produttiva ad Angri (SA), Area Nord – Lombardia con interventi presso il cliente e un servizio
+            attivo in tutta Italia. Scrivici
             su WhatsApp per una risposta veloce, chiamaci o compila il form: ti ricontattiamo noi.
           </p>
           <div className="mt-8 flex flex-wrap gap-3.5">

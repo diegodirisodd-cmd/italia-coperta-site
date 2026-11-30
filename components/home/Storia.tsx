@@ -10,8 +10,8 @@ const STATS = [
   { value: "3ª", label: "Generazione", aria: "Terza generazione" },
   {
     value: String(CENTRI_ATTIVI.length),
-    label: "Poli · Angri & Lombardia",
-    aria: `${CENTRI_ATTIVI.length} poli: Angri e Lombardia`,
+    label: "Poli · Angri & Area Nord",
+    aria: `${CENTRI_ATTIVI.length} poli: Angri e Area Nord – Lombardia`,
   },
 ];
 
@@ -46,8 +46,8 @@ export function Storia() {
             mano artigiana di allora, con processi e materiali di oggi.
           </p>
           <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-avorio/70">
-            Sede produttiva ad Angri (SA), copertura in Lombardia e un servizio attivo in tutta Italia, accanto
-            a chi lavora ogni giorno con il proprio mezzo.
+            Sede produttiva ad Angri (SA), interventi presso il cliente nell&apos;Area Nord – Lombardia e un
+            servizio attivo in tutta Italia, accanto a chi lavora ogni giorno con il proprio mezzo.
           </p>
           {/* < sm: una riga per statistica (numero + etichetta). A 375 px tre colonne
              strette facevano uscire "GENERAZIONE" e "LOMBARDIA" dal box. */}

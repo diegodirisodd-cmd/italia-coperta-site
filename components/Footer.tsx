@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AZIENDA, EMAIL, WHATSAPP_DISPLAY, waLink } from "@/lib/site";
+import { CENTRI_ATTIVI, POLI } from "@/lib/centri";
 
 export function Footer() {
   return (
@@ -29,11 +30,13 @@ export function Footer() {
           </div>
         </div>
         <div>
-          <span className="mb-4 block text-[11px] font-semibold uppercase tracking-[0.2em] text-primary-on-dark">Sedi</span>
-          <div className="text-sm leading-loose text-avorio/75">
-            <Link href="/centri" className="no-underline">Angri (SA) — Sede principale</Link>
-            <br />
-            <Link href="/centri" className="no-underline">Lombardia — Area Nord</Link>
+          <span className="mb-4 block text-[11px] font-semibold uppercase tracking-[0.2em] text-primary-on-dark">I nostri {POLI}</span>
+          <div className="flex flex-col text-sm leading-loose text-avorio/75">
+            {CENTRI_ATTIVI.map((c) => (
+              <Link key={c.id} href="/centri" className="no-underline">
+                {c.citta} · {c.tipo.toLowerCase()}
+              </Link>
+            ))}
           </div>
         </div>
         <div>

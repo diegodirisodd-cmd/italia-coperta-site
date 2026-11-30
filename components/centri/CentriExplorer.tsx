@@ -136,7 +136,7 @@ function MapPin({ centro, active, onSelect }: { centro: Centro; active: boolean;
         <span className="absolute left-1/2 top-[44%] h-[5px] w-[5px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-black" />
       </span>
       <span className="absolute bottom-[calc(100%+6px)] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-primary px-2.5 py-1 font-display text-xs font-semibold uppercase tracking-[0.04em] text-white">
-        {centro.citta}
+        {centro.breve}
       </span>
     </button>
   );

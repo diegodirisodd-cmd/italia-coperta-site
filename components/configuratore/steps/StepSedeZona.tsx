@@ -30,7 +30,10 @@ export function StepSedeZona() {
               label={z.label}
               desc={z.desc}
               selected={s.sede === z.id}
-              onClick={() => set({ sede: z.id })}
+              onClick={() =>
+                // Area Nord = sempre presso il cliente: niente montaggio "in sede".
+                set(z.id === "lombardia" ? { sede: z.id, preferenzaMontaggio: "presso-cliente" } : { sede: z.id })
+              }
             />
           ))}
         </div>
@@ -55,11 +58,13 @@ export function StepSedeZona() {
       <fieldset className="mt-8">
         <Legend>Preferenza montaggio</Legend>
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-          <OptionButton
-            label="Presso sede Di Riso"
-            selected={s.preferenzaMontaggio === "sede-di-riso"}
-            onClick={() => set({ preferenzaMontaggio: "sede-di-riso" })}
-          />
+          {s.sede !== "lombardia" && (
+            <OptionButton
+              label="Presso sede Di Riso (Angri)"
+              selected={s.preferenzaMontaggio === "sede-di-riso"}
+              onClick={() => set({ preferenzaMontaggio: "sede-di-riso" })}
+            />
+          )}
           <OptionButton
             label="Presso il cliente"
             selected={s.preferenzaMontaggio === "presso-cliente"}

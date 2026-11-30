@@ -11,8 +11,8 @@ const STATS = [
   { value: "3ª", label: "Generazione in azienda", aria: "Terza generazione in azienda" },
   {
     value: String(CENTRI_ATTIVI.length),
-    label: "Poli operativi · Angri & Lombardia",
-    aria: `${CENTRI_ATTIVI.length} poli operativi: Angri e Lombardia`,
+    label: "Poli · Angri & Area Nord",
+    aria: `${CENTRI_ATTIVI.length} poli: Angri e Area Nord – Lombardia`,
   },
   {
     value: `${itThousands(ANNUAL_PVC_SQM)} m²`,
