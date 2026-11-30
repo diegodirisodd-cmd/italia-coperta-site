@@ -1,9 +1,10 @@
 import Image from "next/image";
 import { SectionKicker } from "@/components/SectionKicker";
-import { TarpReveal } from "@/components/motion/TarpReveal";
+import { Telo } from "@/components/motion/Telo";
 import { CountUp } from "@/components/motion/CountUp";
 import { yearsOfExperience } from "@/lib/stats";
 import { CENTRI_ATTIVI } from "@/lib/centri";
+import { Parole } from "@/components/motion/Parole";
 
 const STATS = [
   { value: String(yearsOfExperience), label: "Anni di attività", aria: `${yearsOfExperience} anni di attività` },
@@ -20,7 +21,7 @@ export function Storia() {
     <section id="storia" className="bg-ink px-6 py-24 md:px-10 md:py-32">
       <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-[0.9fr_1.1fr]">
         <div className="relative">
-          <TarpReveal trigger="scrub" className="relative h-[380px] w-full overflow-hidden rounded-2xl md:h-[480px]">
+          <Telo className="h-[380px] w-full rounded-2xl md:h-[480px]">
             <Image
               src="/images/fondatore-storica.jpg"
               alt="Il fondatore di Di Riso Teloni negli anni '50, agli inizi dell'attività"
@@ -28,7 +29,7 @@ export function Storia() {
               sizes="(max-width: 768px) 100vw, 45vw"
               className="object-cover"
             />
-          </TarpReveal>
+          </Telo>
           <div className="absolute bottom-4 left-4 rounded-xl bg-primary px-5 py-3.5 font-display font-bold text-white shadow-[0_10px_30px_rgba(0,0,0,0.4)]">
             <span className="block text-[34px] leading-none">1950</span>
             <span className="mt-0.5 block text-[11px] font-semibold tracking-[0.16em]">ANNO DI FONDAZIONE</span>
@@ -36,8 +37,8 @@ export function Storia() {
         </div>
         <div>
           <SectionKicker label="Dal 1950 · Terza generazione" />
-          <h2 className="font-display text-4xl font-bold uppercase leading-[0.98] text-avorio md:text-5xl">
-            Una famiglia, tre generazioni sulla strada
+          <h2 data-reveal="titolo" className="font-display text-4xl font-bold uppercase leading-[0.98] text-avorio md:text-5xl">
+            <Parole>{"Una famiglia, tre generazioni sulla strada"}</Parole>
           </h2>
           <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-avorio/80">
             Dal 1950 la famiglia Di Riso cuce teloni per camion pensati per resistere al tempo e ai chilometri.

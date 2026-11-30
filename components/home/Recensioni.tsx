@@ -3,6 +3,7 @@ import { SectionKicker } from "@/components/SectionKicker";
 import { Reveal } from "@/components/motion/Reveal";
 import { RecensioniCarousel } from "@/components/recensioni/RecensioniCarousel";
 import { reviews, googleReviewUrl } from "@/data/reviews";
+import { Parole } from "@/components/motion/Parole";
 
 /** Home "Dicono di noi" section: carousel + CTAs. */
 export function Recensioni() {
@@ -11,8 +12,8 @@ export function Recensioni() {
       <div className="mx-auto max-w-6xl">
         <div className="mb-10 max-w-2xl">
           <SectionKicker label="La voce dei clienti" />
-          <h2 className="font-display text-4xl font-bold uppercase leading-none text-avorio md:text-5xl">
-            Dicono di noi
+          <h2 data-reveal="titolo" className="font-display text-4xl font-bold uppercase leading-none text-avorio md:text-5xl">
+            <Parole>{"Dicono di noi"}</Parole>
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-avorio/70">
             La qualità del nostro lavoro raccontata da chi ci ha scelto.

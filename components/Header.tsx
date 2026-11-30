@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Menu, X, MessageCircle, Phone } from "lucide-react";
 import { TEL_DISPLAY, waLink } from "@/lib/site";
+import { LineaTricolore } from "@/components/motion/LineaTricolore";
 
 const NAV_LINKS = [
   { href: "/azienda", label: "Azienda" },
@@ -153,6 +154,8 @@ export function Header() {
           </button>
         </div>
       </div>
+
+      <LineaTricolore />
 
       {/* Full-screen panel (< xl) */}
       <div

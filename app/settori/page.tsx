@@ -4,9 +4,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { SectionKicker } from "@/components/SectionKicker";
 import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
-import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { Tilt } from "@/components/motion/Tilt";
 import { SETTORI } from "@/lib/settori";
+import { TeloPannello, teloProps } from "@/components/motion/Telo";
 
 export const metadata: Metadata = pageMeta({
   title: "Settori di applicazione — teloni e coperture su misura",
@@ -30,11 +30,12 @@ export default function SettoriPage() {
           </p>
         </div>
 
-        <Stagger className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {SETTORI.map((settore, i) => (
-            <StaggerItem key={settore.slug} className="h-full">
+            <div key={settore.slug} className="h-full">
               <Link
                 href={`/settori/${settore.slug}`}
+                {...teloProps((i % 3) * 90)}
                 className="group flex h-full flex-col overflow-hidden rounded-lg border border-avorio/[0.14] bg-navy no-underline transition-colors hover:border-primary/60"
               >
                 {settore.image ? (
@@ -47,6 +48,7 @@ export default function SettoriPage() {
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                     />
+                    <TeloPannello />
                   </Tilt>
                 ) : (
                   <PhotoPlaceholder caption={settore.photoCaption} aspect="16 / 10" className="rounded-none border-0 border-b border-dashed" />
@@ -61,9 +63,9 @@ export default function SettoriPage() {
                   </span>
                 </div>
               </Link>
-            </StaggerItem>
+            </div>
           ))}
-        </Stagger>
+        </div>
       </div>
     </main>
   );

@@ -8,6 +8,7 @@ import { Spotlight } from "@/components/motion/Spotlight";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { CookieBanner } from "@/components/cookie/CookieBanner";
 import { MobileContactBar } from "@/components/MobileContactBar";
+import { RevealController } from "@/components/motion/RevealController";
 
 const oswald = Oswald({
   subsets: ["latin"],
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
           <MobileContactBar />
           <CookieBanner />
+          <RevealController />
         </MotionProvider>
       </body>
     </html>

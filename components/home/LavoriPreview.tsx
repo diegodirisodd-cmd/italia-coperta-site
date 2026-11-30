@@ -3,6 +3,8 @@ import { ArrowUpRight } from "lucide-react";
 import { SectionKicker } from "@/components/SectionKicker";
 import { LAVORI } from "@/lib/lavori";
 import { LavoroMedia } from "@/components/LavoroMedia";
+import { Parole } from "@/components/motion/Parole";
+import { TeloPannello, teloProps } from "@/components/motion/Telo";
 
 // Three portrait items read best side by side; the landscape one lives on /lavori.
 const PREVIEW = ["telo-tetto-krone", "eca-teli-laterali", "sostituzione-teli"]
@@ -17,8 +19,8 @@ export function LavoriPreview() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <SectionKicker label="Lavori realizzati" />
-            <h2 className="font-display text-4xl font-bold uppercase leading-none text-avorio md:text-5xl">
-              I nostri teloni, su strada
+            <h2 data-reveal="titolo" className="font-display text-4xl font-bold uppercase leading-none text-avorio md:text-5xl">
+              <Parole>{"I nostri teloni, su strada"}</Parole>
             </h2>
           </div>
           <Link
@@ -29,10 +31,11 @@ export function LavoriPreview() {
           </Link>
         </div>
         <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-3">
-          {PREVIEW.map((l) => (
+          {PREVIEW.map((l, idx) => (
             <Link
               key={l.slug}
               href="/lavori"
+              {...teloProps(idx * 90)}
               className="group relative block aspect-[4/5] overflow-hidden rounded-2xl border border-white/10 no-underline"
             >
               <LavoroMedia
@@ -56,6 +59,7 @@ export function LavoriPreview() {
                   {l.titolo}
                 </span>
               </div>
+              <TeloPannello />
             </Link>
           ))}
         </div>

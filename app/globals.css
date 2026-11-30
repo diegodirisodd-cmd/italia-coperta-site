@@ -25,3 +25,121 @@ body {
 .bg-navy-deep .text-primary {
   color: #ff5a5a;
 }
+
+/* ───────────── Animazioni d'ingresso (RevealController) ─────────────
+   Stato di partenza solo con data-reveal-state="armed" (messo dal JS, prima
+   del paint, ai soli elementi fuori schermo). Senza JS: tutto visibile.
+   Solo transform / opacity / stroke-dashoffset. */
+
+/* Titoli parola per parola */
+.kt-w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* spazio per accenti e discendenti, senza cambiare l'interlinea */
+  padding: 0.12em 0 0.06em;
+  margin: -0.12em 0 -0.06em;
+}
+.kt-i {
+  display: inline-block;
+}
+[data-reveal="titolo"][data-reveal-state="armed"] .kt-i {
+  transform: translateY(110%);
+}
+[data-reveal="titolo"][data-reveal-state="in"] .kt-i {
+  transform: none;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 55ms);
+}
+
+/* Telo che si tende e svela la foto */
+.telo-pannello {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  transform-origin: left center;
+  transform: translateX(-102%); /* di default fuori campo: senza JS non copre nulla */
+  /* telo laterale in PVC rosso: pieghe verticali morbide + lucentezza diagonale */
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.16) 0 1px,
+      rgba(255, 255, 255, 0.05) 2px 3px,
+      transparent 4px 26px
+    ),
+    linear-gradient(105deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.1) 46%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(115deg, #9e0f0f 0%, #e61c1c 48%, #a31111 100%);
+}
+.telo-orlo {
+  /* orlo con fascia chiara e occhielli inox, come sul bordo di un telo vero */
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 16px;
+  background:
+    radial-gradient(circle at 50% 50%, #0b0d18 0 2.4px, #d7dae1 2.8px 4px, transparent 4.4px) 0 0 / 16px 44px repeat-y,
+    linear-gradient(90deg, #c9ccd4, #f3f4f6 50%, #b8bcc6);
+  box-shadow: -8px 0 16px rgba(0, 0, 0, 0.35);
+}
+[data-reveal="telo"][data-reveal-state="armed"] .telo-pannello {
+  transform: none;
+}
+[data-reveal="telo"][data-reveal-state="in"] .telo-pannello {
+  animation: telo-via 1.05s cubic-bezier(0.7, 0, 0.2, 1) var(--telo-delay, 0ms) both;
+}
+@keyframes telo-via {
+  0% {
+    transform: translateX(0) scaleX(1);
+  }
+  /* il telo si tende verso destra prima di essere tirato via */
+  18% {
+    transform: translateX(1.2%) scaleX(1.015);
+  }
+  100% {
+    transform: translateX(-102%) scaleX(1);
+  }
+}
+
+/* Mappa dell'Italia che si disegna */
+[data-reveal="mappa"][data-reveal-state="armed"] .mappa-tratto {
+  stroke-dashoffset: 1;
+  fill-opacity: 0;
+}
+[data-reveal="mappa"][data-reveal-state="armed"] .mappa-pin {
+  opacity: 0;
+}
+[data-reveal="mappa"] .mappa-tratto {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+[data-reveal="mappa"][data-reveal-state="in"] .mappa-tratto {
+  transition:
+    stroke-dashoffset 1.8s cubic-bezier(0.65, 0, 0.35, 1),
+    fill-opacity 0.8s ease 1.3s;
+}
+[data-reveal="mappa"][data-reveal-state="in"] .mappa-pin {
+  transition: opacity 0.6s ease 1.6s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .telo-pannello {
+    display: none;
+  }
+}
+
+/* Cricchetto della barra del configuratore: la leva scatta a ogni step */
+.cricchetto-leva {
+  animation: cricchetto-scatto 0.42s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+@keyframes cricchetto-scatto {
+  0% {
+    transform: rotate(-34deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cricchetto-leva {
+    animation: none;
+  }
+}

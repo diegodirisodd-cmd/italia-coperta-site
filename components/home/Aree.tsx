@@ -2,8 +2,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { SectionKicker } from "@/components/SectionKicker";
-import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { SETTORI } from "@/lib/settori";
+import { Parole } from "@/components/motion/Parole";
+import { TeloPannello, teloProps } from "@/components/motion/Telo";
 
 // Home teaser shows the first four sectors; full list lives at /settori.
 const AREE = SETTORI.slice(0, 4);
@@ -16,8 +17,8 @@ export function Aree() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <SectionKicker label="Cosa realizziamo" />
-            <h2 className="font-display text-4xl font-bold uppercase leading-none text-avorio md:text-5xl">
-              Le nostre aree di lavorazione
+            <h2 data-reveal="titolo" className="font-display text-4xl font-bold uppercase leading-none text-avorio md:text-5xl">
+              <Parole>{"Le nostre aree di lavorazione"}</Parole>
             </h2>
           </div>
           <Link
@@ -27,11 +28,12 @@ export function Aree() {
             Tutti i settori <ArrowUpRight size={14} />
           </Link>
         </div>
-        <Stagger className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {AREE.map((area) => (
-            <StaggerItem key={area.slug} className="h-full">
+        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {AREE.map((area, idx) => (
+            <div key={area.slug} className="h-full">
               <Link
                 href={`/settori/${area.slug}`}
+                {...teloProps(idx * 90)}
                 className="group relative flex aspect-[4/3] h-full flex-col justify-end overflow-hidden rounded-2xl border border-white/10 no-underline sm:aspect-[3/4]"
               >
                 {area.image && (
@@ -64,10 +66,11 @@ export function Aree() {
                     />
                   </span>
                 </div>
+                <TeloPannello />
               </Link>
-            </StaggerItem>
+            </div>
           ))}
-        </Stagger>
+        </div>
       </div>
     </section>
   );
