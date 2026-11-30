@@ -62,7 +62,7 @@ export function OptionButton({
           (variant === "radio" ? (
             <span className="h-2 w-2 rounded-full bg-primary" />
           ) : (
-            <span className="text-[11px] font-bold leading-none text-primary">✓</span>
+            <span className="text-[11px] font-bold leading-none text-primary-on-dark">✓</span>
           ))}
       </span>
       <span className="min-w-0">
@@ -92,7 +92,7 @@ export function TextField({
     <label className="block">
       <span className="mb-1.5 block text-xs uppercase tracking-[0.14em] text-avorio/60">
         {label}
-        {required && <span className="text-primary"> *</span>}
+        {required && <span className="text-primary-on-dark"> *</span>}
       </span>
       <input
         type={type}
@@ -153,7 +153,7 @@ export function CheckboxRow({
       />
       <span className="text-sm text-avorio">
         {label}
-        {required && <span className="text-primary"> *</span>}
+        {required && <span className="text-primary-on-dark"> *</span>}
       </span>
     </label>
   );

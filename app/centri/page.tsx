@@ -75,7 +75,7 @@ export default function CentriPage() {
               >
                 <div className="font-display text-lg font-semibold uppercase text-avorio">{c.citta}</div>
                 <div className="mt-1 text-sm text-avorio/60">{c.area}</div>
-                <div className="mt-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
+                <div className="mt-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary-on-dark">
                   Diventa partner →
                 </div>
               </Link>

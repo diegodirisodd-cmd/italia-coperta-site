@@ -57,8 +57,7 @@ export function CentriExplorer({ footerHref }: { footerHref?: string }) {
                   </span>
                 </span>
                 <span
-                  className="text-[11px] uppercase tracking-[0.12em]"
-                  style={{ color: attivo ? "#E61C1C" : "rgba(243,233,204,.55)" }}
+                  className={`text-[11px] uppercase tracking-[0.12em] ${attivo ? "text-primary-on-dark" : "text-avorio/55"}`}
                 >
                   {attivo ? c.tipo : "Cerchiamo partner"}
                 </span>
@@ -68,7 +67,7 @@ export function CentriExplorer({ footerHref }: { footerHref?: string }) {
         </div>
 
         <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-navy-deep/70 to-ink p-7">
-          <span className="mb-4 block text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
+          <span className="mb-4 block text-[11px] font-semibold uppercase tracking-[0.2em] text-primary-on-dark">
             {isAttivo ? active.tipo : "Cerchiamo partner"}
           </span>
           <h2 className="mb-3.5 font-display text-3xl font-bold uppercase text-avorio">{active.citta}</h2>
@@ -76,7 +75,7 @@ export function CentriExplorer({ footerHref }: { footerHref?: string }) {
           {isAttivo ? (
             <div className="flex flex-col gap-2.5 text-[15px] text-avorio/80">
               <div>{active.indirizzo}</div>
-              <div className="font-semibold text-primary">{active.servizi}</div>
+              <div className="font-semibold text-primary-on-dark">{active.servizi}</div>
               <div className="font-display text-xl font-semibold tracking-[0.03em] text-avorio">{active.tel}</div>
               <div className="mt-3 flex flex-wrap gap-3">
                 <a
@@ -98,13 +97,13 @@ export function CentriExplorer({ footerHref }: { footerHref?: string }) {
           ) : (
             <div className="flex flex-col gap-3 text-[15px] text-avorio/80">
               <div>
-                Stiamo ampliando la rete <span className="text-primary">Italia Coperta</span> in{" "}
+                Stiamo ampliando la rete <span className="text-primary-on-dark">Italia Coperta</span> in{" "}
                 <strong className="text-avorio">{active.area}</strong>. Nel frattempo, serviamo tutta l&apos;area
                 dalla sede di Angri (SA) e dalla copertura in Lombardia.
               </div>
               <Link
                 href="/diventa-centro"
-                className="mt-1 inline-block w-fit rounded-md border-[1.5px] border-primary/50 px-5 py-2.5 font-display text-[13px] font-semibold uppercase tracking-[0.05em] text-primary no-underline"
+                className="mt-1 inline-block w-fit rounded-md border-[1.5px] border-primary/50 px-5 py-2.5 font-display text-[13px] font-semibold uppercase tracking-[0.05em] text-primary-on-dark no-underline"
               >
                 Diventa centro qui →
               </Link>
@@ -114,7 +113,7 @@ export function CentriExplorer({ footerHref }: { footerHref?: string }) {
           {footerHref && (
             <Link
               href={footerHref}
-              className="mt-5 inline-block text-xs font-semibold uppercase tracking-[0.14em] text-primary no-underline"
+              className="mt-5 inline-block text-xs font-semibold uppercase tracking-[0.14em] text-primary-on-dark no-underline"
             >
               Vedi tutti i centri →
             </Link>

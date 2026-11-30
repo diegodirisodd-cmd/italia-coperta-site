@@ -177,7 +177,7 @@ export default function AziendaPage() {
       <section className="border-b border-white/[0.06] bg-navy px-6 py-20 md:px-10">
         <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2">
           <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-8">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary-on-dark">
               Sede principale
             </span>
             <h3 className="mt-3 font-display text-2xl font-bold uppercase text-avorio">Angri (SA)</h3>
@@ -188,7 +188,7 @@ export default function AziendaPage() {
             </p>
           </div>
           <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-8">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">Area Nord</span>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary-on-dark">Area Nord</span>
             <h3 className="mt-3 font-display text-2xl font-bold uppercase text-avorio">Lombardia</h3>
             <p className="mt-3 text-[15px] leading-relaxed text-avorio/75">
               Area di copertura — Nord Italia

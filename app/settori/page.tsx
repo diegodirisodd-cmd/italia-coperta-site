@@ -56,7 +56,7 @@ export default function SettoriPage() {
                     {settore.cardTitle}
                   </h2>
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-avorio/65">{settore.tagline}</p>
-                  <span className="mt-5 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+                  <span className="mt-5 text-xs font-semibold uppercase tracking-[0.14em] text-primary-on-dark">
                     Scopri di più →
                   </span>
                 </div>

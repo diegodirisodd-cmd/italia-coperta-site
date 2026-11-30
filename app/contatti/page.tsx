@@ -73,10 +73,10 @@ export default function ContattiPage() {
           <div className="flex flex-col gap-5">
             {SEDI.map((s) => (
               <div key={s.nome} className="rounded-lg border border-primary/25 bg-navy p-7">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">{s.ruolo}</span>
+                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary-on-dark">{s.ruolo}</span>
                 <h2 className="mt-2 font-display text-2xl font-bold uppercase text-avorio">{s.nome}</h2>
                 <p className="mt-3 text-[15px] leading-relaxed text-avorio/80">{s.indirizzo}</p>
-                <p className="mt-1 text-[14px] text-primary">{s.servizi}</p>
+                <p className="mt-1 text-[14px] text-primary-on-dark">{s.servizi}</p>
                 <div className="mt-4 flex flex-wrap gap-3">
                   <a
                     href={`tel:${s.tel.replace(/\s/g, "")}`}

@@ -45,7 +45,7 @@ export default function GuidaTeloniPage() {
             </h2>
             <p className="mt-5 text-[17px] leading-[1.7] text-avorio/80">
               Tra le tipologie più diffuse c&apos;è il{" "}
-              <Link href="/settori/teloni-automezzi" className="text-primary no-underline hover:underline">
+              <Link href="/settori/teloni-automezzi" className="text-primary-on-dark underline underline-offset-2 hover:text-avorio">
                 telone laterale
               </Link>
               , che copre i lati del mezzo ed è spesso removibile o scorrevole per facilitare le operazioni di
@@ -54,19 +54,19 @@ export default function GuidaTeloniPage() {
             </p>
             <p className="mt-4 text-[17px] leading-[1.7] text-avorio/80">
               Oltre al trasporto su strada, lavoriamo{" "}
-              <Link href="/settori/coperture-pvc" className="text-primary no-underline hover:underline">
+              <Link href="/settori/coperture-pvc" className="text-primary-on-dark underline underline-offset-2 hover:text-avorio">
                 coperture in PVC generiche
               </Link>
               , pensate per cantieristica, agricoltura e strutture temporanee, e{" "}
               <Link
                 href="/settori/tensostrutture-industriali"
-                className="text-primary no-underline hover:underline"
+                className="text-primary-on-dark underline underline-offset-2 hover:text-avorio"
               >
                 tensostrutture industriali
               </Link>
               , coperture di grandi dimensioni per capannoni e spazi industriali. Chi vuole invece trasformare
               il proprio mezzo in uno spazio pubblicitario mobile può orientarsi verso i{" "}
-              <Link href="/settori/teloni-pubblicitari" className="text-primary no-underline hover:underline">
+              <Link href="/settori/teloni-pubblicitari" className="text-primary-on-dark underline underline-offset-2 hover:text-avorio">
                 teloni pubblicitari
               </Link>
               , con stampa digitale ad alta definizione direttamente sul PVC.
@@ -91,7 +91,7 @@ export default function GuidaTeloniPage() {
             </h2>
             <p className="mt-5 text-[17px] leading-[1.7] text-avorio/80">
               Un telone danneggiato non sempre va sostituito interamente — spesso una{" "}
-              <Link href="/riparazione-rapida" className="text-primary no-underline hover:underline">
+              <Link href="/riparazione-rapida" className="text-primary-on-dark underline underline-offset-2 hover:text-avorio">
                 riparazione rapida
               </Link>{" "}
               mirata su lacerazioni, cuciture o ganci risolve il problema a un costo molto inferiore.
@@ -104,7 +104,7 @@ export default function GuidaTeloniPage() {
             </h2>
             <p className="mt-5 text-[17px] leading-[1.7] text-avorio/80">
               Il modo più rapido è il nostro{" "}
-              <Link href="/configuratore" className="text-primary no-underline hover:underline">
+              <Link href="/configuratore" className="text-primary-on-dark underline underline-offset-2 hover:text-avorio">
                 configuratore online
               </Link>
               , che ti guida passo passo nella scelta di mezzo, colore e misure. In alternativa puoi richiedere

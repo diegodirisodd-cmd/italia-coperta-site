@@ -70,7 +70,7 @@ export default function TenditoreCricchettoPage() {
         <div className="mx-auto max-w-6xl">
           <Link
             href="/"
-            className="text-xs font-semibold uppercase tracking-[0.14em] text-primary no-underline"
+            className="text-xs font-semibold uppercase tracking-[0.14em] text-primary-on-dark no-underline"
           >
             ← Torna alla home
           </Link>

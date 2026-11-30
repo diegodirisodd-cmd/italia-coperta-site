@@ -60,7 +60,7 @@ export function Aree() {
                     Scopri di più
                     <ArrowUpRight
                       size={14}
-                      className="text-primary transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      className="text-primary-on-dark transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                     />
                   </span>
                 </div>

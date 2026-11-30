@@ -23,13 +23,13 @@ export function Footer() {
             <a href={`mailto:${EMAIL}`} className="text-avorio/75 no-underline">
               {EMAIL}
             </a>
-            <a href={waLink("Ciao Di Riso Teloni,")} target="_blank" rel="noopener noreferrer" className="text-primary no-underline">
+            <a href={waLink("Ciao Di Riso Teloni,")} target="_blank" rel="noopener noreferrer" className="text-primary-on-dark no-underline">
               WhatsApp {WHATSAPP_DISPLAY}
             </a>
           </div>
         </div>
         <div>
-          <span className="mb-4 block text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">Sedi</span>
+          <span className="mb-4 block text-[11px] font-semibold uppercase tracking-[0.2em] text-primary-on-dark">Sedi</span>
           <div className="text-sm leading-loose text-avorio/75">
             <Link href="/centri" className="no-underline">Angri (SA) — Sede principale</Link>
             <br />
@@ -37,7 +37,7 @@ export function Footer() {
           </div>
         </div>
         <div>
-          <span className="mb-4 block text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">Servizi</span>
+          <span className="mb-4 block text-[11px] font-semibold uppercase tracking-[0.2em] text-primary-on-dark">Servizi</span>
           <div className="text-sm leading-loose text-avorio/75">
             <Link href="/configuratore" className="no-underline">Teloni su misura</Link><br />
             <Link href="/configuratore" className="no-underline">Configuratore online</Link><br />

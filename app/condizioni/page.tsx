@@ -31,11 +31,11 @@ export default function CondizioniPage() {
         </p>
         <p>
           PEC:{" "}
-          <a href={`mailto:${AZIENDA.pec}`} className="text-primary no-underline hover:underline">
+          <a href={`mailto:${AZIENDA.pec}`} className="text-primary-on-dark underline underline-offset-2 hover:text-avorio">
             {AZIENDA.pec}
           </a>{" "}
           — Email:{" "}
-          <a href={`mailto:${EMAIL}`} className="text-primary no-underline hover:underline">
+          <a href={`mailto:${EMAIL}`} className="text-primary-on-dark underline underline-offset-2 hover:text-avorio">
             {EMAIL}
           </a>
         </p>
@@ -67,7 +67,7 @@ export default function CondizioniPage() {
           consumatore (persona fisica che agisce per scopi estranei alla propria attività professionale), hai
           diritto di recedere dal contratto entro 14 giorni dal ricevimento del prodotto, senza necessità di
           motivazione, ai sensi degli artt. 52-59 del Codice del Consumo. Per esercitare il recesso scrivi a{" "}
-          <a href={`mailto:${EMAIL}`} className="text-primary no-underline hover:underline">
+          <a href={`mailto:${EMAIL}`} className="text-primary-on-dark underline underline-offset-2 hover:text-avorio">
             {EMAIL}
           </a>
           . Il prodotto va restituito integro, nella confezione originale se possibile; le spese di
@@ -78,7 +78,7 @@ export default function CondizioniPage() {
           <strong className="font-semibold text-avorio/90">4.4 Garanzia legale di conformità.</strong> Tutti i
           prodotti venduti sono coperti dalla garanzia legale di conformità di 24 mesi prevista dagli artt.
           128-135 del Codice del Consumo per i consumatori. Per difetti riscontrati, contatta{" "}
-          <a href={`mailto:${EMAIL}`} className="text-primary no-underline hover:underline">
+          <a href={`mailto:${EMAIL}`} className="text-primary-on-dark underline underline-offset-2 hover:text-avorio">
             {EMAIL}
           </a>
           .
@@ -141,7 +141,7 @@ export default function CondizioniPage() {
       <LegalSection heading="11. Contatti">
         <p>
           Per qualsiasi domanda su questi termini:{" "}
-          <a href={`mailto:${EMAIL}`} className="text-primary no-underline hover:underline">
+          <a href={`mailto:${EMAIL}`} className="text-primary-on-dark underline underline-offset-2 hover:text-avorio">
             {EMAIL}
           </a>
         </p>

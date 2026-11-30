@@ -130,24 +130,24 @@ export default function RiparazioneRapidaPage() {
       <section className="border-b border-white/[0.06] bg-ink-soft px-6 py-20 md:px-10">
         <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2">
           <div className="rounded-lg border border-primary/25 bg-navy p-8">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">Per le aziende</span>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary-on-dark">Per le aziende</span>
             <h3 className="mt-3 font-display text-2xl font-bold uppercase text-avorio">Convenzione flotte</h3>
             <p className="mt-3 text-[15px] leading-relaxed text-avorio/75">
               Se gestisci più mezzi, con la convenzione flotte hai priorità sugli interventi, tariffe dedicate e
               un referente unico per tutte le riparazioni. Meno fermi, costi prevedibili.
             </p>
-            <Link href="/contatti" className="mt-5 inline-block text-xs font-semibold uppercase tracking-[0.14em] text-primary no-underline">
+            <Link href="/contatti" className="mt-5 inline-block text-xs font-semibold uppercase tracking-[0.14em] text-primary-on-dark no-underline">
               Richiedi la convenzione →
             </Link>
           </div>
           <div className="rounded-lg border border-avorio/[0.14] bg-navy p-8">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">Per le urgenze</span>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary-on-dark">Per le urgenze</span>
             <h3 className="mt-3 font-display text-2xl font-bold uppercase text-avorio">Kit riparazione</h3>
             <p className="mt-3 text-[15px] leading-relaxed text-avorio/75">
               Per le piccole emergenze in viaggio, il kit riparazione fai-da-te ti permette di tamponare uno
               strappo e proseguire in sicurezza, in attesa dell&apos;intervento in sede.
             </p>
-            <Link href="/contatti" className="mt-5 inline-block text-xs font-semibold uppercase tracking-[0.14em] text-primary no-underline">
+            <Link href="/contatti" className="mt-5 inline-block text-xs font-semibold uppercase tracking-[0.14em] text-primary-on-dark no-underline">
               Chiedi informazioni →
             </Link>
           </div>

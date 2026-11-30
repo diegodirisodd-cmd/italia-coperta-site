@@ -16,7 +16,7 @@ export function ProgressBar() {
   return (
     <nav aria-label="Avanzamento configuratore" className="mb-8">
       <div className="mb-3 flex items-center justify-between">
-        <span className="font-display text-sm font-bold uppercase tracking-[0.05em] text-primary">
+        <span className="font-display text-sm font-bold uppercase tracking-[0.05em] text-primary-on-dark">
           Step {stepIndex + 1} di {total}
         </span>
         <span className="text-[13px] text-avorio/60">

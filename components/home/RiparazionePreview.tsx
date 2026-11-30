@@ -24,7 +24,7 @@ export function RiparazionePreview() {
           <div className="mt-8 flex flex-col gap-3.5">
             {STEPS.map((step, i) => (
               <div key={step} className="flex items-center gap-3.5">
-                <span className="w-6 font-display text-lg font-bold text-primary">
+                <span className="w-6 font-display text-lg font-bold text-primary-on-dark">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="text-[15px] text-avorio/80">{step}</span>

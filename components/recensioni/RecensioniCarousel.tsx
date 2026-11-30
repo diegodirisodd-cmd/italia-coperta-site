@@ -119,7 +119,7 @@ function ArrowButton({ dir, onClick }: { dir: "prev" | "next"; onClick: () => vo
       type="button"
       onClick={onClick}
       aria-label={dir === "prev" ? "Recensioni precedenti" : "Recensioni successive"}
-      className="flex h-10 w-10 items-center justify-center rounded-md border-[1.5px] border-avorio/30 text-avorio transition-colors hover:border-primary/70 hover:text-primary focus-visible:border-primary"
+      className="flex h-10 w-10 items-center justify-center rounded-md border-[1.5px] border-avorio/30 text-avorio transition-colors hover:border-primary/70 hover:text-primary-on-dark focus-visible:border-primary"
     >
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d={dir === "prev" ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6"} />

@@ -36,7 +36,7 @@ export default function CookiePolicyPage() {
               href="https://stripe.com/privacy"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-primary no-underline hover:underline"
+              className="text-primary-on-dark underline underline-offset-2 hover:text-avorio"
             >
               stripe.com/privacy
             </a>
@@ -56,7 +56,7 @@ export default function CookiePolicyPage() {
         <div className="mx-auto max-w-3xl text-center">
           <Link
             href="/preferenze-cookie"
-            className="inline-block rounded-md border-[1.5px] border-primary/50 px-6 py-3 font-display text-[13px] font-semibold uppercase tracking-[0.05em] text-primary no-underline transition-colors hover:border-primary"
+            className="inline-block rounded-md border-[1.5px] border-primary/50 px-6 py-3 font-display text-[13px] font-semibold uppercase tracking-[0.05em] text-primary-on-dark no-underline transition-colors hover:border-primary"
           >
             Gestisci le preferenze cookie
           </Link>

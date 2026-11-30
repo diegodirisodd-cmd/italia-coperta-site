@@ -22,13 +22,13 @@ export default function PrivacyPage() {
         </p>
         <p>
           PEC:{" "}
-          <a href={`mailto:${AZIENDA.pec}`} className="text-primary no-underline hover:underline">
+          <a href={`mailto:${AZIENDA.pec}`} className="text-primary-on-dark underline underline-offset-2 hover:text-avorio">
             {AZIENDA.pec}
           </a>
         </p>
         <p>
           Email:{" "}
-          <a href={`mailto:${EMAIL}`} className="text-primary no-underline hover:underline">
+          <a href={`mailto:${EMAIL}`} className="text-primary-on-dark underline underline-offset-2 hover:text-avorio">
             {EMAIL}
           </a>
         </p>
@@ -116,7 +116,7 @@ export default function PrivacyPage() {
         <p>
           Hai diritto di accedere ai tuoi dati, richiederne la rettifica, la cancellazione, la limitazione del
           trattamento, la portabilità, e di opporti al trattamento, scrivendo a{" "}
-          <a href={`mailto:${EMAIL}`} className="text-primary no-underline hover:underline">
+          <a href={`mailto:${EMAIL}`} className="text-primary-on-dark underline underline-offset-2 hover:text-avorio">
             {EMAIL}
           </a>
           . Hai inoltre diritto di proporre reclamo al Garante per la Protezione dei Dati Personali (
@@ -124,7 +124,7 @@ export default function PrivacyPage() {
             href="https://www.garanteprivacy.it"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-primary no-underline hover:underline"
+            className="text-primary-on-dark underline underline-offset-2 hover:text-avorio"
           >
             www.garanteprivacy.it
           </a>

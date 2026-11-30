@@ -34,7 +34,7 @@ export default function RecensioniPage() {
               href={googleReviewUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm font-semibold uppercase tracking-[0.12em] text-primary no-underline hover:underline"
+              className="text-sm font-semibold uppercase tracking-[0.12em] text-primary-on-dark no-underline hover:underline"
             >
               Vedi la scheda Google →
             </a>

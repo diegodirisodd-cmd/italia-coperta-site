@@ -57,7 +57,7 @@ export default function PreventivoPage() {
               </p>
               <Link
                 href="/configuratore"
-                className="mt-4 inline-block rounded-md border-[1.5px] border-primary/50 px-5 py-2.5 font-display text-[13px] font-semibold uppercase tracking-[0.05em] text-primary no-underline"
+                className="mt-4 inline-block rounded-md border-[1.5px] border-primary/50 px-5 py-2.5 font-display text-[13px] font-semibold uppercase tracking-[0.05em] text-primary-on-dark no-underline"
               >
                 Apri il configuratore →
               </Link>

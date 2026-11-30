@@ -39,7 +39,7 @@ export function ConfermaContent() {
       </p>
       {reference && (
         <p className="mt-2 text-sm text-avorio/50">
-          Riferimento richiesta: <span className="text-primary">{reference}</span>
+          Riferimento richiesta: <span className="text-primary-on-dark">{reference}</span>
         </p>
       )}
 

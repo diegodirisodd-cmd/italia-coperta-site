@@ -122,7 +122,7 @@ export function Configuratore() {
                 <span
                   className={[
                     "font-display text-sm font-bold",
-                    active ? "text-primary" : done ? "text-primary/70" : "text-avorio/55",
+                    active ? "text-primary-on-dark" : done ? "text-primary-on-dark/80" : "text-avorio/55",
                   ].join(" ")}
                 >
                   {String(i + 1).padStart(2, "0")}
@@ -220,10 +220,10 @@ export function Configuratore() {
             </label>
             {centro && (
               <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.04] p-5">
-                <span className="text-[11px] uppercase tracking-[0.2em] text-primary">Centro assegnato</span>
+                <span className="text-[11px] uppercase tracking-[0.2em] text-primary-on-dark">Centro assegnato</span>
                 <div className="mt-1 font-display text-xl font-bold uppercase text-avorio">{centro.citta}</div>
                 <div className="mt-1 text-sm text-avorio/70">{centro.indirizzo}</div>
-                <div className="mt-1 text-sm text-primary">{centro.servizi}</div>
+                <div className="mt-1 text-sm text-primary-on-dark">{centro.servizi}</div>
               </div>
             )}
           </StepShell>
@@ -320,7 +320,7 @@ export function Configuratore() {
 
         {centro && (
           <div className="mt-4 rounded-lg border border-avorio/[0.14] bg-navy p-5">
-            <span className="text-[11px] uppercase tracking-[0.2em] text-primary">Centro più vicino</span>
+            <span className="text-[11px] uppercase tracking-[0.2em] text-primary-on-dark">Centro più vicino</span>
             <div className="mt-1 font-display text-lg font-bold uppercase text-avorio">{centro.citta}</div>
             <div className="mt-1 text-sm text-avorio/70">{centro.tel}</div>
           </div>
@@ -372,7 +372,7 @@ function OptionGrid({
               </span>
               {withDesc && opt.desc && <span className="mt-1 block text-[13px] text-avorio/60">{opt.desc}</span>}
               {sel && !withDesc && (
-                <span className="mt-2 block text-[10.5px] font-semibold uppercase tracking-[0.18em] text-primary">
+                <span className="mt-2 block text-[10.5px] font-semibold uppercase tracking-[0.18em] text-primary-on-dark">
                   Selezionato
                 </span>
               )}
@@ -460,7 +460,7 @@ function Confirmation({
       <p className="mt-2 text-avorio/75">
         Grazie {dati.nome || ""}! Ti ricontattiamo a breve con il preventivo su misura.
       </p>
-      <p className="mt-1 text-sm text-avorio/50">Riferimento richiesta: <span className="text-primary">{reference}</span></p>
+      <p className="mt-1 text-sm text-avorio/50">Riferimento richiesta: <span className="text-primary-on-dark">{reference}</span></p>
 
       <div className="mt-8 space-y-3 text-left">
         <div className="flex items-center justify-between rounded-xl border border-avorio/12 bg-white/[0.04] px-5 py-4">

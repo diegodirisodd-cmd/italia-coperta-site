@@ -80,7 +80,7 @@ export function Prenotazione() {
         <h3 className="mt-5 font-display text-2xl font-bold uppercase text-avorio">Richiesta inviata</h3>
         <p className="mt-2 text-avorio/75">Ti richiamiamo per confermare l&apos;appuntamento.</p>
         <p className="mt-1 text-sm text-avorio/50">
-          Riferimento: <span className="text-primary">{reference}</span>
+          Riferimento: <span className="text-primary-on-dark">{reference}</span>
         </p>
         <div className="mx-auto mt-6 max-w-sm overflow-hidden rounded-lg border border-avorio/12 text-left">
           <Row k="Intervento" v={labelIntervento(intervento)} />
@@ -204,7 +204,7 @@ export function Prenotazione() {
         href={waLink(waText)}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-3 block rounded-md border-[1.5px] border-primary/50 px-6 py-3.5 text-center font-display text-[14px] font-semibold uppercase tracking-[0.05em] text-primary no-underline"
+        className="mt-3 block rounded-md border-[1.5px] border-primary/50 px-6 py-3.5 text-center font-display text-[14px] font-semibold uppercase tracking-[0.05em] text-primary-on-dark no-underline"
       >
         Oppure scrivici su WhatsApp
       </a>

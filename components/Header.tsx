@@ -167,11 +167,11 @@ export function Header() {
               onClick={() => setOpen(false)}
               aria-current={isActive(link.href) ? "page" : undefined}
               className={`flex min-h-[56px] items-center justify-between border-b border-avorio/10 font-display text-2xl font-semibold uppercase tracking-[0.03em] no-underline ${
-                isActive(link.href) ? "text-primary" : "text-avorio"
+                isActive(link.href) ? "text-primary-on-dark" : "text-avorio"
               }`}
             >
               {link.label}
-              <span aria-hidden className="text-primary">→</span>
+              <span aria-hidden className="text-primary-on-dark">→</span>
             </Link>
           ))}
           <Link
