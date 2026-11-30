@@ -1,0 +1,42 @@
+{
+  "_note": "Tutte le chiavi sono facoltative: se le togli vale il default. Le chiavi che iniziano con _ sono commenti.",
+
+  "_modello": "auto = l'unico file (o i due: trattore + semirimorchio) nella cartella modello/. Oppure il nome del file.",
+  "modello": "auto",
+  "_fronte": "auto = il muso e' dalla parte dei vetri/fari. Se l'ispezione mostra il camion al contrario metti l'asse del muso nel file originale: \"+X\", \"-X\", \"+Y\", \"-Y\", \"+Z\", \"-Z\".",
+  "fronte": "auto",
+  "_alto": "auto = dalla parte opposta alle ruote. Se il camion esce sottosopra o di lato: \"+Z\", \"+Y\", ...",
+  "alto": "auto",
+  "_lunghezza_m": "auto = riconosce metri/centimetri/millimetri. Oppure la lunghezza totale del bilico in metri, es. 16.5",
+  "lunghezza_m": "auto",
+  "_sovrapposizione_m": "solo con due file: quanto il semirimorchio sta sopra il trattore (ralla)",
+  "sovrapposizione_m": 1.3,
+
+  "_colori": "aspetto dell'immagine di riferimento",
+  "colore_cabina": "#2A3A9C",
+  "colore_telo": "#1C2B5C",
+  "colore_cinghie": "#18244C",
+  "colore_portale": "#B3141B",
+  "colore_telaio": "#2A2C30",
+  "_logo_u": "posizione del logo sul telo, dal davanti (0) al retro (1)",
+  "logo_u": 0.8,
+  "_sfondo": "scuro = gradiente nero-blu del sito (testi bianchi leggibili); chiaro = studio grigio come nel riferimento",
+  "sfondo": "scuro",
+  "carico": true,
+
+  "_hdri": "HDRI CC0 di Poly Haven (luce e riflessi). Nome come nell'indirizzo polyhaven.com/a/NOME",
+  "hdri": "studio_small_09",
+  "hdri_intensita": 0.6,
+  "hdri_rotazione": 120,
+
+  "campioni": 128,
+  "motion_blur": 0.25,
+  "_camera_distanza": "1 = come progettato. 1.1 allontana del 10% le inquadrature larghe, 0.9 le avvicina",
+  "camera_distanza": 1.0,
+
+  "_telo": "zona del telo laterale in metri (y lungo il camion, z altezza, x fianco). auto = dal telo del modello",
+  "telo": { "y": "auto", "z": "auto", "x": "auto" },
+
+  "_regole": "correzioni ai ruoli dei pezzi, prima di quelle automatiche: [\"parte del nome\", \"ruolo\"]. Ruoli in uscita/ispezione/ruoli.txt",
+  "regole": []
+}

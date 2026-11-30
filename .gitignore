@@ -12,3 +12,11 @@ tools/hero3d/work/
 
 # Materiale audit/video (non versionato)
 /presentazione-sito
+
+# Hero 3D premium: modello acquistato (licenza: niente ridistribuzione, il repo è pubblico) e file di lavoro
+tools/hero3d/premium/modello/*
+!tools/hero3d/premium/modello/LEGGIMI.txt
+tools/hero3d/premium/lavoro/
+tools/hero3d/premium/uscita/
+tools/hero3d/premium/.pydeps/
+tools/hero3d/premium/**/__pycache__/
