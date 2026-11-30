@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
 import Link from "next/link";
 import { LegalArticle, LegalSection } from "@/components/legal/LegalArticle";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Cookie Policy",
-  description: "Come Di Riso Teloni / Italia Coperta usa i cookie e come gestire il consenso.",
-  robots: { index: false, follow: true },
-  alternates: { canonical: "/cookie-policy" },
-};
+  description:
+    "Come Di Riso Teloni / Italia Coperta usa i cookie e come gestire il consenso.",
+  path: "/cookie-policy",
+  noindex: true,
+});
 
 export default function CookiePolicyPage() {
   return (

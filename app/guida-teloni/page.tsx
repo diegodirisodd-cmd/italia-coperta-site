@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
 import Link from "next/link";
 import { SectionKicker } from "@/components/SectionKicker";
 
-export const metadata: Metadata = {
-  title: { absolute: "Tipi di Teloni per Camion: Guida Completa | Di Riso Teloni" },
+export const metadata: Metadata = pageMeta({
+  title: "Tipi di Teloni per Camion: Guida Completa | Di Riso Teloni",
   description:
     "Guida completa ai teloni per camion e veicoli industriali: tipi, materiali, misure e come scegliere quello giusto. Dal 1950, esperienza artigianale su misura.",
-  alternates: { canonical: "/guida-teloni" },
-};
+  path: "/guida-teloni",
+  absoluteTitle: true,
+});
 
 export default function GuidaTeloniPage() {
   return (

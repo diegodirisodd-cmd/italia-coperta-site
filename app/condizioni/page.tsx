@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
 import { LegalArticle, LegalSection } from "@/components/legal/LegalArticle";
 import { AZIENDA, EMAIL } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Condizioni d'uso",
-  description: "Condizioni d'uso del sito Di Riso Teloni / Italia Coperta.",
-  robots: { index: false, follow: true },
-  alternates: { canonical: "/condizioni" },
-};
+  description:
+    "Condizioni d'uso del sito Di Riso Teloni / Italia Coperta.",
+  path: "/condizioni",
+  noindex: true,
+});
 
 export default function CondizioniPage() {
   return (

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
 import Link from "next/link";
 import Image from "next/image";
 import { SectionKicker } from "@/components/SectionKicker";
@@ -31,12 +32,12 @@ const SCHEDA_TECNICA = [
   { label: "Marchio", value: "LoadLok" },
 ];
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Tenditore a cricchetto 9 m per camion — acquista online",
   description:
     "Tenditore a cricchetto standard: cricchetto in acciaio inox, cinghia in poliestere, gancio aperto zincato. Robusto e affidabile per il fissaggio del carico.",
-  alternates: { canonical: "/negozio/tenditore-cricchetto" },
-};
+  path: "/negozio/tenditore-cricchetto",
+});
 
 export default function TenditoreCricchettoPage() {
   return (

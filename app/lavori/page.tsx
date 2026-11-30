@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
 import Link from "next/link";
 import { SectionKicker } from "@/components/SectionKicker";
 import { LAVORI } from "@/lib/lavori";
@@ -6,12 +7,12 @@ import { LavoroMedia } from "@/components/LavoroMedia";
 import { breadcrumbSchema, jsonLdScriptProps } from "@/lib/seo/schema";
 import { waLink } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Lavori realizzati — teloni per camion e semirimorchi",
   description:
     "Foto reali dei nostri lavori: teli laterali personalizzati con logo, teli lucidi, montaggio sul mezzo. Teloni per camion su misura dal 1950, Di Riso Teloni.",
-  alternates: { canonical: "/lavori" },
-};
+  path: "/lavori",
+});
 
 export default function LavoriPage() {
   return (

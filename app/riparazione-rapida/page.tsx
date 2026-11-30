@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
 import Link from "next/link";
 import { SectionKicker } from "@/components/SectionKicker";
 import { Faq } from "@/components/Faq";
@@ -8,12 +9,12 @@ import { waLink } from "@/lib/site";
 import { serviceSchema, faqPageSchema, jsonLdScriptProps } from "@/lib/seo/schema";
 import { ProvaSociale } from "@/components/recensioni/ProvaSociale";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Riparazione rapida teloni per camion — prenotazione online",
   description:
     "Riparazione rapida di teloni per camion: strappi, occhielli, teli tetto. Prenota online ad Angri (SA) o in Lombardia, o scrivici su WhatsApp. Un telo fermo è un mezzo fermo.",
-  alternates: { canonical: "/riparazione-rapida" },
-};
+  path: "/riparazione-rapida",
+});
 
 const COME_FUNZIONA = [
   { n: "01", t: "Scegli intervento e sede", d: "Dicci cos'è successo al telo e dove ti è più comodo: Angri (SA) o Lombardia." },

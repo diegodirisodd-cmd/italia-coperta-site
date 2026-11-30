@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
 import { LegalArticle, LegalSection } from "@/components/legal/LegalArticle";
 import { AZIENDA, EMAIL } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Privacy Policy",
-  description: "Informativa sul trattamento dei dati personali di Di Riso Teloni / Italia Coperta.",
-  robots: { index: false, follow: true },
-  alternates: { canonical: "/privacy" },
-};
+  description:
+    "Informativa sul trattamento dei dati personali di Di Riso Teloni / Italia Coperta.",
+  path: "/privacy",
+  noindex: true,
+});
 
 export default function PrivacyPage() {
   return (

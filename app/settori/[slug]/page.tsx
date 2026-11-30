@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -18,11 +19,15 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const settore = getSettore(params.slug);
   if (!settore) return {};
-  return {
+  return pageMeta({
     title: settore.metaTitle,
     description: settore.metaDescription,
-    alternates: { canonical: `/settori/${settore.slug}` },
-  };
+    path: `/settori/${settore.slug}`,
+    image: {
+      url: `/settori/${settore.slug}/opengraph-image`,
+      alt: `${settore.cardTitle} — Di Riso Teloni`,
+    },
+  });
 }
 
 export default function SettoreSlugPage({ params }: { params: { slug: string } }) {

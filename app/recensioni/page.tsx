@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
 import Link from "next/link";
 import { SectionKicker } from "@/components/SectionKicker";
 import { RecensioniList } from "./RecensioniList";
 import { googleReviewUrl } from "@/data/reviews";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Recensioni clienti",
   description:
     "Leggi le recensioni dei clienti Di Riso Teloni su produzione, riparazione, personalizzazione e montaggio di teloni per camion e veicoli industriali.",
-  alternates: { canonical: "/recensioni" },
-};
+  path: "/recensioni",
+});
 
 // NB: nessun markup strutturato Review/AggregateRating riferito a Di Riso Teloni
 // (recensioni autopubblicate non vanno segnalate come rich snippet). Restano

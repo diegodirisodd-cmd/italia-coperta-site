@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
 import { SectionKicker } from "@/components/SectionKicker";
 import { CandidaturaForm } from "@/components/diventa/CandidaturaForm";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Diventa Centro Autorizzato Italia Coperta — partner",
   description:
     "Diventa Centro Autorizzato Italia Coperta: fornitura prodotta direttamente da Di Riso Teloni, richieste dal configuratore, listino unico e marketing condiviso. Candidati per la tua zona.",
-  alternates: { canonical: "/diventa-centro" },
-};
+  path: "/diventa-centro",
+});
 
 const VANTAGGI = [
   {

@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
 import Link from "next/link";
 import { SectionKicker } from "@/components/SectionKicker";
 import { RichiestaForm } from "@/components/contatti/RichiestaForm";
 import { ProvaSociale } from "@/components/recensioni/ProvaSociale";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Richiedi un preventivo su misura — teloni e coperture",
   description:
     "Richiedi un preventivo gratuito e senza impegno per teloni per camion, tensostrutture e coperture su misura. Ti ricontattiamo con una proposta concreta, dal 1950.",
-  alternates: { canonical: "/preventivo" },
-};
+  path: "/preventivo",
+});
 
 const PUNTI = [
   "Preventivo su misura, gratuito e senza impegno",

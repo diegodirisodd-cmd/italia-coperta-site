@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
 import Link from "next/link";
 import { SectionKicker } from "@/components/SectionKicker";
 import { CentriExplorer } from "@/components/centri/CentriExplorer";
 import { CENTRI, CENTRI_ATTIVI } from "@/lib/centri";
 import { localBusinessSchema, serviceSchema, jsonLdScriptProps } from "@/lib/seo/schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Centri Autorizzati Italia Coperta — mappa e contatti",
   description:
     "La rete Centri Autorizzati Italia Coperta: sede operativa ad Angri (SA) e copertura in Lombardia, con aperture in arrivo in Piemonte, Nord-Est, Lazio e Puglia. Trova il centro più vicino sulla mappa.",
-  alternates: { canonical: "/centri" },
-};
+  path: "/centri",
+});
 
 const prossime = CENTRI.filter((c) => c.stato === "prossima-apertura");
 

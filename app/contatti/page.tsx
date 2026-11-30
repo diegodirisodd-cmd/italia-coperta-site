@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
 import { SectionKicker } from "@/components/SectionKicker";
 import { RichiestaForm } from "@/components/contatti/RichiestaForm";
 import { WHATSAPP_DISPLAY, TEL_DISPLAY, EMAIL, waLink } from "@/lib/site";
 import { localBusinessSchema, jsonLdScriptProps } from "@/lib/seo/schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Contatti — sede Angri (SA), copertura Lombardia, WhatsApp",
   description:
     "Contatta Di Riso Teloni: sede principale ad Angri (SA), Via dei Goti 183, con copertura in Lombardia. Scrivici su WhatsApp, per email o compila il form.",
-  alternates: { canonical: "/contatti" },
-};
+  path: "/contatti",
+});
 
 const SEDI = [
   {

@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
 import { SectionKicker } from "@/components/SectionKicker";
 import { PreferenzeCookie } from "./PreferenzeCookie";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Preferenze cookie",
-  description: "Gestisci o revoca il consenso ai cookie su Di Riso Teloni / Italia Coperta.",
-  robots: { index: false, follow: true },
-  alternates: { canonical: "/preferenze-cookie" },
-};
+  description:
+    "Gestisci o revoca il consenso ai cookie su Di Riso Teloni / Italia Coperta.",
+  path: "/preferenze-cookie",
+  noindex: true,
+});
 
 export default function PreferenzeCookiePage() {
   return (

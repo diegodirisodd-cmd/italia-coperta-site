@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
 import Link from "next/link";
 import Image from "next/image";
 import { SectionKicker } from "@/components/SectionKicker";
@@ -7,12 +8,12 @@ import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { Tilt } from "@/components/motion/Tilt";
 import { SETTORI } from "@/lib/settori";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Settori di applicazione — teloni e coperture su misura",
   description:
     "I settori Di Riso Teloni: teloni per automezzi, tensostrutture industriali, coperture in PVC, teloni pubblicitari, gazebo e pergole, coperture civili. Su misura, dal 1950.",
-  alternates: { canonical: "/settori" },
-};
+  path: "/settori",
+});
 
 export default function SettoriPage() {
   return (
