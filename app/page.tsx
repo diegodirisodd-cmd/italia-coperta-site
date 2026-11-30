@@ -16,7 +16,7 @@ import { organizationSchema, localBusinessSchema, jsonLdScriptProps } from "@/li
 export const metadata: Metadata = pageMeta({
   title: "Teli per bilico e teloni per camion dal 1950 — Di Riso Teloni",
   description:
-    "Teli per bilico, teloni per camion dal 1950 e tensostrutture industriali su misura. Terza generazione, produzione ad Angri (SA) e Area Nord – Lombardia — Italia Coperta, servizio in tutta Italia.",
+    "Teli per bilico e teloni per camion su misura dal 1950. Terza generazione, sede ad Angri (SA), Area Nord – Lombardia e servizio in tutta Italia.",
   path: "/",
 });
 

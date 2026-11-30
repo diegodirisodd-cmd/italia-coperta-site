@@ -11,7 +11,7 @@ import { SETTORI } from "@/lib/settori";
 export const metadata: Metadata = pageMeta({
   title: "Settori di applicazione — teloni e coperture su misura",
   description:
-    "I settori Di Riso Teloni: teloni per automezzi, tensostrutture industriali, coperture in PVC, teloni pubblicitari, gazebo e pergole, coperture civili. Su misura, dal 1950.",
+    "Teloni per automezzi, tensostrutture, coperture in PVC, teloni pubblicitari, gazebo e coperture civili: tutto su misura, dal 1950.",
   path: "/settori",
 });
 

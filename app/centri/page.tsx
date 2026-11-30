@@ -9,7 +9,7 @@ import { localBusinessSchema, serviceSchema, jsonLdScriptProps } from "@/lib/seo
 export const metadata: Metadata = pageMeta({
   title: "Centri Autorizzati Italia Coperta — mappa e contatti",
   description:
-    "La rete Italia Coperta: sede ad Angri (SA) e Area Nord – Lombardia con interventi presso il cliente. Vendita, montaggio e riparazione di teloni per camion.",
+    "La rete Italia Coperta: sede ad Angri (SA) e Area Nord – Lombardia con interventi presso il cliente. Vendita, montaggio e riparazione.",
   path: "/centri",
 });
 

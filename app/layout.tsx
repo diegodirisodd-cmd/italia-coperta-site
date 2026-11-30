@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     template: "%s · Di Riso Teloni",
   },
   description:
-    "Teli per bilico, teloni per camion e tensostrutture industriali su misura dal 1950. Terza generazione, sede ad Angri (SA) e Area Nord – Lombardia — Italia Coperta.",
+    "Teli per bilico, teloni per camion e tensostrutture su misura dal 1950. Terza generazione, sede ad Angri (SA) e Area Nord – Lombardia.",
   // Default per le pagine senza pageMeta() (es. 404). L'immagine arriva da
   // app/opengraph-image.tsx (usata anche come twitter:image).
   openGraph: { type: "website", locale: "it_IT", siteName: "Di Riso Teloni", images: [OG_IMAGE] },

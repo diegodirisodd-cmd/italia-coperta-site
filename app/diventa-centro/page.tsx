@@ -6,7 +6,7 @@ import { CandidaturaForm } from "@/components/diventa/CandidaturaForm";
 export const metadata: Metadata = pageMeta({
   title: "Diventa Centro Autorizzato Italia Coperta — partner",
   description:
-    "Diventa Centro Autorizzato Italia Coperta: fornitura prodotta direttamente da Di Riso Teloni, richieste dal configuratore, listino unico e marketing condiviso. Candidati per la tua zona.",
+    "Diventa Centro Autorizzato Italia Coperta: fornitura prodotta da Di Riso Teloni, richieste dal configuratore e marketing condiviso.",
   path: "/diventa-centro",
 });
 

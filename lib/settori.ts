@@ -35,7 +35,7 @@ export const SETTORI: Settore[] = [
     tagline: "Teloni su misura per bilici, motrici, rimorchi e furgoni centinati.",
     metaTitle: "Teloni per automezzi su misura — motrici, rimorchi, centinati",
     metaDescription:
-      "Teloni per camion su misura dal 1950: motrici, rimorchi, bilici e furgoni centinati. Produzione propria, montaggio e riparazione ad Angri (SA) e nell'Area Nord – Lombardia.",
+      "Teloni per camion su misura dal 1950: motrici, rimorchi, bilici e centinati. Produzione propria, montaggio e riparazione ad Angri e Area Nord.",
     photoCaption: "Foto reale: telone centinato montato su semirimorchio — da inserire",
     image: "/images/settori/teloni-automezzi.jpg",
     imageAlt: "Teloni per automezzi Di Riso Teloni — cinghie e fibbie di tensionamento su telone",
@@ -61,7 +61,7 @@ export const SETTORI: Settore[] = [
     tagline: "Coperture e capannoni in telo per stoccaggio, produzione e logistica.",
     metaTitle: "Tensostrutture industriali su misura in PVC — dal 1950",
     metaDescription:
-      "Tensostrutture industriali su misura: capannoni in telo, coperture per stoccaggio e logistica in PVC ad alta resistenza. Progettazione e installazione, dal 1950.",
+      "Tensostrutture industriali su misura: capannoni in telo e coperture in PVC ad alta resistenza per stoccaggio e logistica. Dal 1950.",
     photoCaption: "Foto reale: tensostruttura industriale / capannone in telo — da inserire",
     image: "/images/settori/tensostrutture-industriali.jpg",
     imageAlt:
@@ -115,7 +115,7 @@ export const SETTORI: Settore[] = [
     tagline: "Il tuo camion diventa un cartellone: stampa digitale su telo, con Dodi Branding.",
     metaTitle: "Teloni pubblicitari per camion — stampa digitale | Dodi Branding",
     metaDescription:
-      "Teloni pubblicitari per camion e mezzi: stampa digitale su PVC ad alta definizione. Trasforma la flotta in pubblicità dinamica con Dodi Branding, dal 1950.",
+      "Teloni pubblicitari per camion: stampa digitale su PVC ad alta definizione. Trasforma la flotta in pubblicità con Dodi Branding, dal 1950.",
     photoCaption: "Foto reale: telone camion con grafica pubblicitaria stampata — da inserire",
     image: "/images/settori/teloni-pubblicitari-climaconvenienza.jpg",
     imageAlt:

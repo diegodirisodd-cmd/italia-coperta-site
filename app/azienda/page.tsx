@@ -9,7 +9,7 @@ import { organizationSchema, jsonLdScriptProps } from "@/lib/seo/schema";
 export const metadata: Metadata = pageMeta({
   title: "Azienda — Di Riso Teloni, dal 1950 e terza generazione",
   description:
-    "Di Riso Teloni: la nostra storia dal 1950, terza generazione con Domenico e Diego Di Riso. Dal telo cucito a mano al digital printing, sede ad Angri (SA) e Area Nord – Lombardia.",
+    "La storia di Di Riso Teloni dal 1950: tre generazioni, dal telo cucito a mano al digital printing. Sede ad Angri (SA) e Area Nord – Lombardia.",
   path: "/azienda",
 });
 

@@ -6,7 +6,7 @@ import { SectionKicker } from "@/components/SectionKicker";
 export const metadata: Metadata = pageMeta({
   title: "Tipi di Teloni per Camion: Guida Completa | Di Riso Teloni",
   description:
-    "Guida completa ai teloni per camion e veicoli industriali: tipi, materiali, misure e come scegliere quello giusto. Dal 1950, esperienza artigianale su misura.",
+    "Guida ai teloni per camion e veicoli industriali: tipi, materiali, misure e come scegliere quello giusto. Esperienza artigianale dal 1950.",
   path: "/guida-teloni",
   absoluteTitle: true,
 });

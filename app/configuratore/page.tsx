@@ -9,7 +9,7 @@ import { ProvaSociale } from "@/components/recensioni/ProvaSociale";
 export const metadata: Metadata = pageMeta({
   title: "Configuratore teloni per camion su misura — preventivo gratuito",
   description:
-    "Configura il telone per bilico, motrice o rimorchio in 9 passaggi: mezzo, intervento, colore, misure ed extra, anche con foto. Preventivo su misura gratuito e senza impegno.",
+    "Configura online il telone per bilico, motrice o rimorchio in pochi passaggi, anche con foto. Preventivo su misura gratuito e senza impegno.",
   path: "/configuratore",
 });
 

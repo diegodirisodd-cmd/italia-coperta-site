@@ -8,7 +8,7 @@ import { ProvaSociale } from "@/components/recensioni/ProvaSociale";
 export const metadata: Metadata = pageMeta({
   title: "Richiedi un preventivo su misura — teloni e coperture",
   description:
-    "Richiedi un preventivo gratuito e senza impegno per teloni per camion, tensostrutture e coperture su misura. Ti ricontattiamo con una proposta concreta, dal 1950.",
+    "Preventivo gratuito e senza impegno per teloni per camion, tensostrutture e coperture su misura. Ti ricontattiamo con una proposta concreta.",
   path: "/preventivo",
 });
 

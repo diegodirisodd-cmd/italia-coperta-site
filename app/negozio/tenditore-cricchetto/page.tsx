@@ -35,7 +35,7 @@ const SCHEDA_TECNICA = [
 export const metadata: Metadata = pageMeta({
   title: "Tenditore a cricchetto 9 m per camion — acquista online",
   description:
-    "Tenditore a cricchetto standard: cricchetto in acciaio inox, cinghia in poliestere, gancio aperto zincato. Robusto e affidabile per il fissaggio del carico.",
+    "Tenditore a cricchetto 9 m: cricchetto in acciaio inox, cinghia in poliestere da 50 mm, gancio zincato. Acquisto online sicuro con Stripe.",
   path: "/negozio/tenditore-cricchetto",
 });
 

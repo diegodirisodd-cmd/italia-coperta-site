@@ -10,7 +10,7 @@ import { waLink } from "@/lib/site";
 export const metadata: Metadata = pageMeta({
   title: "Lavori realizzati — teloni per camion e semirimorchi",
   description:
-    "Foto reali dei nostri lavori: teli laterali personalizzati con logo, teli lucidi, montaggio sul mezzo. Teloni per camion su misura dal 1950, Di Riso Teloni.",
+    "Foto reali dei nostri lavori: teli laterali con logo, teli lucidi, montaggio sul mezzo. Teloni per camion su misura dal 1950.",
   path: "/lavori",
 });
 
