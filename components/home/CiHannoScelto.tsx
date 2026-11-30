@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { SectionKicker } from "@/components/SectionKicker";
+import { Parole } from "@/components/motion/Parole";
 
 // No real client logos supplied yet — showing the segments served rather
 // than inventing company names/logos. Swap for a real logo strip once
@@ -34,8 +35,8 @@ export function CiHannoScelto() {
       <div className="relative mx-auto max-w-6xl">
         <div className="max-w-xl">
         <SectionKicker label="Un partner per chi lavora su strada" />
-        <h2 className="font-display text-4xl font-bold uppercase leading-none text-white md:text-5xl">
-          Ci scelgono dal 1950
+        <h2 data-reveal="titolo" className="font-display text-4xl font-bold uppercase leading-none text-white md:text-5xl">
+          <Parole>{"Ci scelgono dal 1950"}</Parole>
         </h2>
         <div className="mt-9 flex flex-wrap gap-2.5">
           {SETTORI.map((settore) => (

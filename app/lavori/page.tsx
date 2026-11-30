@@ -6,6 +6,7 @@ import { LAVORI } from "@/lib/lavori";
 import { LavoroMedia } from "@/components/LavoroMedia";
 import { breadcrumbSchema, jsonLdScriptProps } from "@/lib/seo/schema";
 import { waLink } from "@/lib/site";
+import { TeloPannello, teloProps } from "@/components/motion/Telo";
 
 export const metadata: Metadata = pageMeta({
   title: "Lavori realizzati — teloni per camion e semirimorchi",
@@ -42,13 +43,14 @@ export default function LavoriPage() {
               key={l.slug}
               className="group mb-5 break-inside-avoid overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]"
             >
-              <div className="relative overflow-hidden">
+              <div {...teloProps((i % 3) * 90)} className="relative overflow-hidden">
                 <LavoroMedia
                   lavoro={l}
                   priority={i < 2}
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />
+                <TeloPannello />
                 {l.video && (
                   <span className="absolute left-3 top-3 rounded-full bg-black/60 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur">
                     Video

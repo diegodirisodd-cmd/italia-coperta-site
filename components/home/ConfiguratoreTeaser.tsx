@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { SectionKicker } from "@/components/SectionKicker";
 import { MagneticCTA } from "@/components/motion/MagneticCTA";
+import { Parole } from "@/components/motion/Parole";
 
 // Mirrors the real 9-step wizard, grouped into 3 phases for readability.
 const STEPS = [
@@ -54,8 +55,8 @@ export function ConfiguratoreTeaser() {
         </div>
         <div className="max-w-xl">
           <SectionKicker label="Costruisci la tua richiesta" />
-          <h2 className="font-display text-4xl font-bold uppercase leading-none text-white md:text-6xl">
-            Configura il tuo telone
+          <h2 data-reveal="titolo" className="font-display text-4xl font-bold uppercase leading-none text-white md:text-6xl">
+            <Parole>{"Configura il tuo telone"}</Parole>
           </h2>
           <p className="mt-5 text-[17px] leading-relaxed text-white/80">
             Nove passaggi guidati, anche con le foto del tuo mezzo. Ricevi un preventivo su misura: ti

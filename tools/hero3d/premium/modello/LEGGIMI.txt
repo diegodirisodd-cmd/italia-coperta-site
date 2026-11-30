@@ -1,0 +1,13 @@
+Metti qui il file del camion: .glb / .gltf / .fbx / .obj / .blend
+(uno solo con trattore + semirimorchio, oppure due file: trattore e semirimorchio).
+
+Requisiti del modello:
+- licenza che permette di pubblicare i render a uso commerciale (sito aziendale);
+- trattore + semirimorchio centinato (telo laterale scorrevole); il telo del modello viene sostituito dal nostro;
+- nessun marchio di costruttore visibile: i pezzi che si chiamano logo/badge/emblem o col nome di una marca
+  vengono nascosti in automatico, ma un marchio disegnato DENTRO una texture non si puo' riconoscere:
+  controlla le immagini in uscita\ispezione e uscita\prova.
+
+IMPORTANTE: questa cartella NON va su GitHub (e' esclusa da .gitignore). Il repository e' pubblico:
+caricare il modello comprato vorrebbe dire ridistribuirlo, cosa che quasi tutte le licenze vietano.
+I render invece si possono pubblicare.

@@ -16,7 +16,8 @@ export function CentriExplorer({ footerHref }: { footerHref?: string }) {
   return (
     <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-2">
       {/* MAP */}
-      <div className="relative mx-auto w-full max-w-[440px]" style={{ aspectRatio: "260 / 313.3" }}>
+      {/* La sagoma si disegna quando entra in vista (RevealController); i pin compaiono con il riempimento. */}
+      <div data-reveal="mappa" className="relative mx-auto w-full max-w-[440px]" style={{ aspectRatio: "260 / 313.3" }}>
         <svg viewBox="0 0 260 313.3" className="block h-full w-full drop-shadow-[0_16px_32px_rgba(0,0,0,0.4)]" aria-hidden="true">
           <defs>
             <linearGradient id="icMapFill" x1="0" y1="0" x2="0" y2="1">
@@ -24,9 +25,9 @@ export function CentriExplorer({ footerHref }: { footerHref?: string }) {
               <stop offset="1" stopColor="#1A1980" />
             </linearGradient>
           </defs>
-          <path d={ITALY_PATH_MAINLAND} fill="url(#icMapFill)" stroke="#E61C1C" strokeWidth={1.4} />
-          <path d={ITALY_PATH_SICILY} fill="url(#icMapFill)" stroke="#E61C1C" strokeWidth={1.4} />
-          <path d={ITALY_PATH_SARDINIA} fill="url(#icMapFill)" stroke="#E61C1C" strokeWidth={1.4} />
+          <path d={ITALY_PATH_MAINLAND} pathLength={1} className="mappa-tratto" fill="url(#icMapFill)" stroke="#E61C1C" strokeWidth={1.4} />
+          <path d={ITALY_PATH_SICILY} pathLength={1} className="mappa-tratto" fill="url(#icMapFill)" stroke="#E61C1C" strokeWidth={1.4} />
+          <path d={ITALY_PATH_SARDINIA} pathLength={1} className="mappa-tratto" fill="url(#icMapFill)" stroke="#E61C1C" strokeWidth={1.4} />
         </svg>
         {CENTRI_ATTIVI.map((c) => (
           <MapPin key={c.id} centro={c} active={c.id === activeId} onSelect={() => setActiveId(c.id)} />
@@ -122,7 +123,7 @@ function MapPin({ centro, active, onSelect }: { centro: Centro; active: boolean;
       onClick={onSelect}
       aria-label={centro.citta}
       aria-pressed={active}
-      className="absolute -translate-x-1/2 -translate-y-full border-none bg-transparent p-0"
+      className="mappa-pin absolute -translate-x-1/2 -translate-y-full border-none bg-transparent p-0"
       style={{ left: `${centro.x}%`, top: `${centro.y}%`, zIndex: active ? 6 : 4 }}
     >
       <span className="relative block" style={{ width: size, height: size }}>

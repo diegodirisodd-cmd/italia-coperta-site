@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { SectionKicker } from "@/components/SectionKicker";
+import { Parole } from "@/components/motion/Parole";
 
 const STEPS = [
   "Scegli il tipo di intervento e la sede",
@@ -14,8 +15,8 @@ export function RiparazionePreview() {
       <div className="mx-auto grid max-w-6xl items-start gap-14 md:grid-cols-[0.95fr_1.05fr] md:items-center">
         <div>
           <SectionKicker label="Servizio · Intervento in 48h" />
-          <h2 className="font-display text-4xl font-bold uppercase leading-none text-avorio md:text-5xl">
-            Riparazione rapida
+          <h2 data-reveal="titolo" className="font-display text-4xl font-bold uppercase leading-none text-avorio md:text-5xl">
+            <Parole>{"Riparazione rapida"}</Parole>
           </h2>
           <p className="mt-6 max-w-lg text-[17px] leading-relaxed text-avorio/80">
             Strappi, fori, occhielli saltati, cinghie da sostituire: un telo fermo è un mezzo fermo. Prenoti

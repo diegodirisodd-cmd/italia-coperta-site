@@ -43,6 +43,40 @@ export function coverRect(srcW: number, srcH: number, dstW: number, dstH: number
   return { sx: Math.round((srcW - sw) / 2), sy: Math.round((srcH - sh) / 2), sw, sh };
 }
 
-export function frameUrl(series: Serie, i: number): string {
-  return `/sequenze/hero/${series}/${String(i).padStart(4, "0")}.webp`;
+export type Formato = "avif" | "webp";
+
+export function frameUrl(series: Serie, i: number, formato: Formato = "webp"): string {
+  return `/sequenze/hero/${series}/${String(i).padStart(4, "0")}.${formato}`;
+}
+
+/** Fotogrammi da tenere decodificati attorno a `target`: entro `radius`, già scaricati,
+ *  dal più vicino al più lontano (a parità, prima quello in avanti nel verso dello scroll). */
+export function decodeWindow(
+  target: number,
+  radius: number,
+  available: ReadonlySet<number>,
+  direction: 1 | -1 = 1,
+): number[] {
+  const out: number[] = [];
+  if (available.has(target)) out.push(target);
+  for (let d = 1; d <= radius; d++) {
+    for (const i of [target + d * direction, target - d * direction]) if (available.has(i)) out.push(i);
+  }
+  return out;
+}
+
+/** Set ridotto per connessioni lente: un fotogramma ogni `step`, primo e ultimo sempre inclusi. */
+export function reducedFrames(total: number, step: number): number[] {
+  const out: number[] = [];
+  for (let i = 1; i <= total; i += step) out.push(i);
+  if (out[out.length - 1] !== total) out.push(total);
+  return out;
+}
+
+/** Risoluzione del canvas: quella dello schermo × DPR, ma mai oltre i pixel del fotogramma
+ *  (ingrandire non aggiunge dettaglio e moltiplica la memoria delle bitmap). */
+export function canvasBacking(cssW: number, cssH: number, dpr: number, srcW: number, srcH: number) {
+  const cover = Math.max(cssW / srcW, cssH / srcH); // px CSS per px sorgente
+  const eff = Math.max(0.5, Math.min(dpr, 1 / cover));
+  return { w: Math.max(1, Math.round(cssW * eff)), h: Math.max(1, Math.round(cssH * eff)) };
 }

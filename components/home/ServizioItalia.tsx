@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Ruler, Factory, Wrench, MessageCircle } from "lucide-react";
 import { SectionKicker } from "@/components/SectionKicker";
 import { waLink } from "@/lib/site";
+import { Parole } from "@/components/motion/Parole";
 
 const STEPS = [
   {
@@ -32,8 +33,8 @@ export function ServizioItalia() {
       <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[1.1fr_0.9fr]">
         <div>
           <SectionKicker label="In tutta Italia" />
-          <h2 className="font-display text-4xl font-bold uppercase leading-[0.98] text-avorio md:text-6xl">
-            Veniamo noi da te
+          <h2 data-reveal="titolo" className="font-display text-4xl font-bold uppercase leading-[0.98] text-avorio md:text-6xl">
+            <Parole>{"Veniamo noi da te"}</Parole>
           </h2>
           <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-avorio/80">
             Rilievo misure e montaggio dove si trova il tuo mezzo, in tutta Italia. Niente viaggi fino alla nostra

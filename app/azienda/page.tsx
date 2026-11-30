@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { SectionKicker } from "@/components/SectionKicker";
 import { organizationSchema, jsonLdScriptProps } from "@/lib/seo/schema";
+import { Parole } from "@/components/motion/Parole";
 
 export const metadata: Metadata = pageMeta({
   title: "Azienda — Di Riso Teloni, dal 1950 e terza generazione",
@@ -79,8 +80,8 @@ export default function AziendaPage() {
       <section className="border-b border-white/[0.06] bg-ink-soft px-6 py-20 md:px-10">
         <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-[1.1fr_0.9fr]">
           <div>
-            <h2 className="font-display text-3xl font-bold uppercase leading-tight text-avorio md:text-4xl">
-              Dal telo cucito a mano al digital printing
+            <h2 data-reveal="titolo" className="font-display text-3xl font-bold uppercase leading-tight text-avorio md:text-4xl">
+              <Parole>{"Dal telo cucito a mano al digital printing"}</Parole>
             </h2>
             <p className="mt-6 text-[17px] leading-[1.7] text-avorio/80">
               Quando l&apos;attività è cominciata, nel 1950, un telone si costruiva ad ago e filo, misura su
@@ -137,8 +138,8 @@ export default function AziendaPage() {
       <section className="border-b border-white/[0.06] bg-navy px-6 py-20 md:px-10">
         <div className="mx-auto max-w-6xl">
           <SectionKicker label="La nostra storia" />
-          <h2 className="font-display text-3xl font-bold uppercase leading-none text-avorio md:text-4xl">
-            Tre generazioni sulla strada
+          <h2 data-reveal="titolo" className="font-display text-3xl font-bold uppercase leading-none text-avorio md:text-4xl">
+            <Parole>{"Tre generazioni sulla strada"}</Parole>
           </h2>
           <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
             {TIMELINE.map((step) => (
@@ -158,8 +159,8 @@ export default function AziendaPage() {
       <section className="border-b border-white/[0.06] bg-ink-soft px-6 py-20 md:px-10">
         <div className="mx-auto max-w-6xl">
           <SectionKicker label="Perché sceglierci" />
-          <h2 className="font-display text-3xl font-bold uppercase leading-none text-avorio md:text-4xl">
-            Garanzia e assistenza, non promesse
+          <h2 data-reveal="titolo" className="font-display text-3xl font-bold uppercase leading-none text-avorio md:text-4xl">
+            <Parole>{"Garanzia e assistenza, non promesse"}</Parole>
           </h2>
           <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
             {VALORI.map((valore) => (
@@ -195,8 +196,8 @@ export default function AziendaPage() {
       <section className="bg-ink-soft px-6 py-20 md:px-10">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 rounded-lg border border-primary/25 bg-navy-black px-8 py-10 md:flex-row md:items-center md:px-12">
           <div>
-            <h2 className="font-display text-2xl font-bold uppercase leading-tight text-avorio md:text-3xl">
-              Mettici alla prova
+            <h2 data-reveal="titolo" className="font-display text-2xl font-bold uppercase leading-tight text-avorio md:text-3xl">
+              <Parole>{"Mettici alla prova"}</Parole>
             </h2>
             <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-avorio/75">
               Dal 1950, teloni al tuo servizio. Raccontaci cosa ti serve e ti prepariamo un preventivo su
