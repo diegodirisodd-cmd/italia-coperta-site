@@ -48,7 +48,7 @@ export function Footer() {
             <Link href="/guida-teloni" className="no-underline">Guida ai teloni</Link><br />
             <Link href="/riparazione-rapida" className="no-underline">Riparazione rapida</Link><br />
             <Link href="/centri" className="no-underline">Centri autorizzati</Link><br />
-            <Link href="/negozio/tenditore-cricchetto" className="no-underline">Negozio</Link>
+            <Link href="/negozio/tenditore-cricchetto" className="no-underline">Accessori</Link>
           </div>
         </div>
       </div>

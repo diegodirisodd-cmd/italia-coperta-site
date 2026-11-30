@@ -8,12 +8,14 @@ import { TEL_DISPLAY, waLink } from "@/lib/site";
 
 const NAV_LINKS = [
   { href: "/azienda", label: "Azienda" },
-  { href: "/negozio/tenditore-cricchetto", label: "Negozio" },
   { href: "/settori", label: "Settori" },
   { href: "/lavori", label: "Lavori" },
   { href: "/configuratore", label: "Configuratore" },
   { href: "/centri", label: "Centri" },
   { href: "/riparazione-rapida", label: "Riparazione" },
+  // Un solo prodotto oggi: "Accessori", in fondo, non crea l'aspettativa di un
+  // e-commerce. L'URL resta /negozio/... per non rompere link e indicizzazione.
+  { href: "/negozio/tenditore-cricchetto", label: "Accessori" },
 ];
 
 const telHref = `tel:${TEL_DISPLAY.replace(/\s/g, "")}`;

@@ -61,7 +61,7 @@ export default function TenditoreCricchettoPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLdScriptProps(
           breadcrumbSchema([
-            { name: "Negozio", path: "/negozio/tenditore-cricchetto" },
+            { name: "Accessori", path: "/negozio/tenditore-cricchetto" },
           ]),
         )}
       />
@@ -104,7 +104,7 @@ export default function TenditoreCricchettoPage() {
               </div>
             </div>
             <div>
-              <SectionKicker label="Negozio · Accessori" />
+              <SectionKicker label="Accessori per il carico" />
               <h1 className="font-display text-4xl font-bold uppercase leading-[0.98] text-avorio md:text-5xl">
                 Tenditore a cricchetto standard
               </h1>
