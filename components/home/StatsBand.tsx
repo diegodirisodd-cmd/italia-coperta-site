@@ -30,7 +30,7 @@ export function StatsBand() {
           {STATS.map((stat) => (
             <div key={stat.label}>
               <div
-                className="font-display text-4xl font-semibold leading-none text-white md:text-5xl"
+                className="whitespace-nowrap font-display text-[30px] font-semibold leading-none text-white min-[400px]:text-4xl md:text-5xl"
                 aria-hidden="true"
               >
                 <CountUp value={stat.value} />
@@ -39,8 +39,8 @@ export function StatsBand() {
                 <span className="h-px w-4 flex-none bg-primary" />
                 {stat.label}
               </div>
-              {/* Real value for screen readers / SEO — the animated number above
-                  starts from 0, so the true figure lives here. */}
+              {/* Frase completa per gli screen reader (il numero e l'etichetta
+                  sopra sono aria-hidden). */}
               <span className="sr-only">{stat.aria}</span>
             </div>
           ))}
