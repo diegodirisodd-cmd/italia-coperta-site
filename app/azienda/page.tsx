@@ -48,7 +48,7 @@ const VALORI = [
   {
     titolo: "Assistenza su tutto il territorio",
     testo:
-      `${POLI}: la sede di Angri (SA) e l'Area Nord – Lombardia, dove interveniamo presso di te. Rilievo misure gratuito in tutta Italia e riparazione rapida su prenotazione.`,
+      `${POLI}: la sede di Angri (SA) e l'Area Nord – Lombardia, dove interveniamo presso di te. Rilievo misure e montaggio in tutta Italia, riparazione rapida su prenotazione.`,
   },
 ];
 

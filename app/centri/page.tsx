@@ -41,7 +41,7 @@ export default function CentriPage() {
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-avorio/80">
             Sede produttiva ad <strong className="text-avorio">Angri (SA)</strong> e interventi presso il cliente
-            nell&apos;<strong className="text-avorio">Area Nord – Lombardia</strong>, con rilievo misure gratuito in tutta
+            nell&apos;<strong className="text-avorio">Area Nord – Lombardia</strong>, con rilievo misure e montaggio in tutta
             Italia. Tocca un polo sulla mappa per contatti e servizi.
           </p>
         </div>
