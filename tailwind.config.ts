@@ -18,6 +18,11 @@ const config: Config = {
         // indistinguishable.
         primary: "#E61C1C",
         "primary-light": "#FF4D4D",
+        // Rosso per il TESTO piccolo su fondo scuro (< 24 px, o < 18,7 px bold):
+        // #E61C1C su ink fa 4,19:1, su ink-soft 3,9:1, sotto AA. #FF5A5A fa 6,3:1
+        // su ink e 4,6:1 anche su navy-deep. Il rosso pieno resta per titoli
+        // grandi, CTA (bianco su rosso) e superfici.
+        "primary-on-dark": "#FF5A5A",
         // Hover for red buttons with white text (keeps contrast, unlike primary-light).
         "primary-dark": "#C41515",
         indaco: "#3533CD",

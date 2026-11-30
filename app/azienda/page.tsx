@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
+import { CENTRI_ATTIVI, POLI } from "@/lib/centri";
 import Link from "next/link";
 import Image from "next/image";
 import { SectionKicker } from "@/components/SectionKicker";
 import { organizationSchema, jsonLdScriptProps } from "@/lib/seo/schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Azienda — Di Riso Teloni, dal 1950 e terza generazione",
   description:
-    "Di Riso Teloni: la nostra storia dal 1950, terza generazione con Domenico e Diego Di Riso. Dal telo cucito a mano al digital printing, sede ad Angri (SA) e copertura in Lombardia.",
-  alternates: { canonical: "/azienda" },
-};
+    "La storia di Di Riso Teloni dal 1950: tre generazioni, dal telo cucito a mano al digital printing. Sede ad Angri (SA) e Area Nord – Lombardia.",
+  path: "/azienda",
+});
 
 const TIMELINE = [
   {
@@ -28,7 +30,7 @@ const TIMELINE = [
     anno: "Oggi",
     titolo: "Terza generazione: Domenico e Diego",
     testo:
-      "Domenico e Diego Di Riso guidano l'azienda unendo l'artigianato del telo alla stampa digitale e all'installazione moderna, con la sede di Angri (SA) e la copertura in Lombardia.",
+      "Domenico e Diego Di Riso guidano l'azienda unendo l'artigianato del telo alla stampa digitale e all'installazione moderna, con la sede di Angri (SA) e l'Area Nord – Lombardia, dove interveniamo presso il cliente.",
   },
 ];
 
@@ -46,7 +48,7 @@ const VALORI = [
   {
     titolo: "Assistenza su tutto il territorio",
     testo:
-      "Due sedi e la rete di Centri Autorizzati Italia Coperta: se hai un problema in viaggio, il centro più vicino può intervenire.",
+      `${POLI}: la sede di Angri (SA) e l'Area Nord – Lombardia, dove interveniamo presso di te. Rilievo misure gratuito in tutta Italia e riparazione rapida su prenotazione.`,
   },
 ];
 
@@ -104,6 +106,7 @@ export default function AziendaPage() {
                   src="/images/fondatore-storica.jpg"
                   alt="Il fondatore di Di Riso Teloni negli anni '50, agli inizi dell'attività"
                   fill
+                  priority
                   sizes="(max-width: 768px) 100vw, 40vw"
                   className="object-cover"
                 />
@@ -171,29 +174,20 @@ export default function AziendaPage() {
         </div>
       </section>
 
-      {/* sedi */}
+      {/* poli — da lib/centri.ts */}
       <section className="border-b border-white/[0.06] bg-navy px-6 py-20 md:px-10">
         <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2">
-          <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-8">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
-              Sede principale
-            </span>
-            <h3 className="mt-3 font-display text-2xl font-bold uppercase text-avorio">Angri (SA)</h3>
-            <p className="mt-3 text-[15px] leading-relaxed text-avorio/75">
-              Via dei Goti 183, Angri (SA)
-              <br />
-              Produzione · Vendita · Riparazione · Configuratore
-            </p>
-          </div>
-          <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-8">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">Area Nord</span>
-            <h3 className="mt-3 font-display text-2xl font-bold uppercase text-avorio">Lombardia</h3>
-            <p className="mt-3 text-[15px] leading-relaxed text-avorio/75">
-              Area di copertura — Nord Italia
-              <br />
-              Vendita · Montaggio · Riparazione rapida
-            </p>
-          </div>
+          {CENTRI_ATTIVI.map((c) => (
+            <div key={c.id} className="rounded-2xl border border-white/10 bg-white/[0.04] p-8">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary-on-dark">{c.tipo}</span>
+              <h3 className="mt-3 font-display text-2xl font-bold uppercase text-avorio">{c.citta}</h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-avorio/75">
+                {c.indirizzo}
+                <br />
+                {c.servizi}
+              </p>
+            </div>
+          ))}
         </div>
       </section>
 

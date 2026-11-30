@@ -58,7 +58,7 @@ export function localBusinessSchema() {
     url: SITE_URL,
     foundingDate: "1950",
     description:
-      "Teloni per camion su misura dal 1950 — bilici, motrici, rimorchi e furgoni centinati. Terza generazione, sede ad Angri (SA) e copertura in Lombardia.",
+      "Teloni per camion su misura dal 1950 — bilici, motrici, rimorchi e furgoni centinati. Terza generazione, sede ad Angri (SA) e Area Nord – Lombardia con interventi presso il cliente.",
     address: angriAddress,
     telephone: TEL_E164,
     email: EMAIL,

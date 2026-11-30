@@ -8,12 +8,14 @@ import { TEL_DISPLAY, waLink } from "@/lib/site";
 
 const NAV_LINKS = [
   { href: "/azienda", label: "Azienda" },
-  { href: "/negozio/tenditore-cricchetto", label: "Negozio" },
   { href: "/settori", label: "Settori" },
   { href: "/lavori", label: "Lavori" },
   { href: "/configuratore", label: "Configuratore" },
   { href: "/centri", label: "Centri" },
   { href: "/riparazione-rapida", label: "Riparazione" },
+  // Un solo prodotto oggi: "Accessori", in fondo, non crea l'aspettativa di un
+  // e-commerce. L'URL resta /negozio/... per non rompere link e indicizzazione.
+  { href: "/negozio/tenditore-cricchetto", label: "Accessori" },
 ];
 
 const telHref = `tel:${TEL_DISPLAY.replace(/\s/g, "")}`;
@@ -167,11 +169,11 @@ export function Header() {
               onClick={() => setOpen(false)}
               aria-current={isActive(link.href) ? "page" : undefined}
               className={`flex min-h-[56px] items-center justify-between border-b border-avorio/10 font-display text-2xl font-semibold uppercase tracking-[0.03em] no-underline ${
-                isActive(link.href) ? "text-primary" : "text-avorio"
+                isActive(link.href) ? "text-primary-on-dark" : "text-avorio"
               }`}
             >
               {link.label}
-              <span aria-hidden className="text-primary">→</span>
+              <span aria-hidden className="text-primary-on-dark">→</span>
             </Link>
           ))}
           <Link

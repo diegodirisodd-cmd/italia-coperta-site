@@ -3,11 +3,16 @@ import { SectionKicker } from "@/components/SectionKicker";
 import { TarpReveal } from "@/components/motion/TarpReveal";
 import { CountUp } from "@/components/motion/CountUp";
 import { yearsOfExperience } from "@/lib/stats";
+import { CENTRI_ATTIVI } from "@/lib/centri";
 
 const STATS = [
   { value: String(yearsOfExperience), label: "Anni di attività", aria: `${yearsOfExperience} anni di attività` },
   { value: "3ª", label: "Generazione", aria: "Terza generazione" },
-  { value: "2", label: "Poli · Angri & Lombardia", aria: "2 poli: Angri e Lombardia" },
+  {
+    value: String(CENTRI_ATTIVI.length),
+    label: "Poli · Angri & Area Nord",
+    aria: `${CENTRI_ATTIVI.length} poli: Angri e Area Nord – Lombardia`,
+  },
 ];
 
 export function Storia() {
@@ -41,16 +46,21 @@ export function Storia() {
             mano artigiana di allora, con processi e materiali di oggi.
           </p>
           <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-avorio/70">
-            Sede produttiva ad Angri (SA), copertura in Lombardia e un servizio attivo in tutta Italia, accanto
-            a chi lavora ogni giorno con il proprio mezzo.
+            Sede produttiva ad Angri (SA), interventi presso il cliente nell&apos;Area Nord – Lombardia e un
+            servizio attivo in tutta Italia, accanto a chi lavora ogni giorno con il proprio mezzo.
           </p>
-          <div className="mt-9 grid grid-cols-3 gap-3">
+          {/* < sm: una riga per statistica (numero + etichetta). A 375 px tre colonne
+             strette facevano uscire "GENERAZIONE" e "LOMBARDIA" dal box. */}
+          <div className="mt-9 grid grid-cols-1 gap-3 sm:grid-cols-3">
             {STATS.map((stat) => (
-              <div key={stat.label} className="rounded-xl border border-white/10 bg-white/[0.04] px-5 py-6">
-                <div className="font-display text-4xl font-semibold leading-none text-white" aria-hidden="true">
+              <div
+                key={stat.label}
+                className="flex items-center gap-5 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-4 sm:block sm:py-6"
+              >
+                <div className="min-w-[2.5ch] font-display text-4xl font-semibold leading-none text-white" aria-hidden="true">
                   <CountUp value={stat.value} />
                 </div>
-                <div className="mt-1.5 text-xs uppercase tracking-[0.1em] text-avorio/65" aria-hidden="true">
+                <div className="text-xs uppercase tracking-[0.1em] text-avorio/65 sm:mt-1.5" aria-hidden="true">
                   {stat.label}
                 </div>
                 <span className="sr-only">{stat.aria}</span>

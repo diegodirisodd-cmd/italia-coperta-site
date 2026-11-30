@@ -43,7 +43,7 @@ export function CookieBanner() {
       <div className="mx-auto flex max-w-4xl flex-col gap-2.5 rounded-md border border-primary/30 bg-navy-black/95 px-4 py-3 shadow-2xl backdrop-blur sm:flex-row sm:items-center sm:justify-between sm:gap-4">
         <p className="text-[12.5px] leading-snug text-avorio/80 md:text-[13px]">
           Usiamo solo cookie tecnici.{" "}
-          <Link href="/cookie-policy" className="text-primary underline underline-offset-2">
+          <Link href="/cookie-policy" className="text-primary-on-dark underline underline-offset-2">
             Cookie Policy
           </Link>
         </p>

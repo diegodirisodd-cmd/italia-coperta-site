@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { INTERVENTI, SEDI, FASCE, slotDisponibile } from "@/lib/riparazione";
+import { INTERVENTI, SEDI, FASCE, giornoPrenotabile } from "@/lib/riparazione";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import { LIMITE_FORM, rateLimitByIp, troppeRichieste } from "@/lib/rateLimit";
 import { verificaFallita, verificaTurnstile } from "@/lib/turnstile";
@@ -19,7 +19,7 @@ function isValid(p: Partial<Payload>): p is Payload {
     p.intervento && INTERVENTI.some((i) => i.id === p.intervento) &&
       p.sede && SEDI.some((s) => s.id === p.sede) &&
       p.fascia && FASCE.some((f) => f.id === p.fascia) &&
-      p.giorno &&
+      p.giorno && giornoPrenotabile(p.giorno) &&
       p.nome?.trim() &&
       p.telefono?.trim(),
   );
@@ -43,11 +43,6 @@ export async function POST(req: Request) {
 
   if (!isValid(body)) {
     return NextResponse.json({ error: "Dati incompleti" }, { status: 422 });
-  }
-
-  // Re-check availability server-side so a stale client can't book a full slot.
-  if (!slotDisponibile(body.sede, body.giorno, body.fascia)) {
-    return NextResponse.json({ error: "Fascia non più disponibile" }, { status: 409 });
   }
 
   const reference = "RIP-" + Date.now().toString(36).toUpperCase();

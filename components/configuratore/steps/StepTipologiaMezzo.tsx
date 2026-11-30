@@ -106,7 +106,7 @@ function MezzoCardButton({
             "mt-4 flex h-11 w-11 flex-none items-center justify-center self-center rounded-full border-[1.5px] transition-colors",
             selected
               ? "border-primary bg-primary text-white"
-              : "border-primary/70 text-primary group-hover:bg-primary group-hover:text-white",
+              : "border-primary/70 text-primary-on-dark group-hover:bg-primary group-hover:text-white",
           ].join(" ")}
           aria-hidden="true"
         >
@@ -134,7 +134,7 @@ function AltroMezzoFields() {
   const { specifica, note } = state.mezzoAltro;
   return (
     <div className="mx-auto mt-6 max-w-xl rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-      <span className="mb-3 block text-[11px] uppercase tracking-[0.2em] text-primary">
+      <span className="mb-3 block text-[11px] uppercase tracking-[0.2em] text-primary-on-dark">
         Descrivi il mezzo
       </span>
       <label className="block">

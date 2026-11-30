@@ -67,7 +67,7 @@ Vorrei procedere con il preventivo.`;
       <div className="mt-8 space-y-5">
         {sections.map((sec) => (
           <div key={sec.title} className="overflow-hidden rounded-lg border border-avorio/[0.14]">
-            <div className="border-b border-avorio/10 bg-white/[0.06] px-4 py-2.5 font-display text-[13px] font-semibold uppercase tracking-[0.08em] text-primary">
+            <div className="border-b border-avorio/10 bg-white/[0.06] px-4 py-2.5 font-display text-[13px] font-semibold uppercase tracking-[0.08em] text-primary-on-dark">
               {sec.title}
             </div>
             <div>

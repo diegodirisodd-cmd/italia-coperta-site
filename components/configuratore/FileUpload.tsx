@@ -97,7 +97,7 @@ export function FileUpload({
           <button
             type="button"
             onClick={clear}
-            className="flex-none text-[11px] font-semibold uppercase tracking-[0.12em] text-primary hover:text-primary-light"
+            className="flex-none text-[11px] font-semibold uppercase tracking-[0.12em] text-primary-on-dark hover:text-primary-light"
           >
             Rimuovi
           </button>
@@ -140,7 +140,7 @@ function UploadIcon() {
 
 function FileIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="flex-none text-primary">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="flex-none text-primary-on-dark">
       <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
       <path d="M14 2v6h6" />
     </svg>
@@ -149,7 +149,7 @@ function FileIcon() {
 
 function Spinner() {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="animate-spin text-primary">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="animate-spin text-primary-on-dark">
       <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2.5" opacity="0.25" />
       <path d="M21 12a9 9 0 00-9-9" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
     </svg>

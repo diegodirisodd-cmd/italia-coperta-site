@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -18,11 +19,15 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const settore = getSettore(params.slug);
   if (!settore) return {};
-  return {
+  return pageMeta({
     title: settore.metaTitle,
     description: settore.metaDescription,
-    alternates: { canonical: `/settori/${settore.slug}` },
-  };
+    path: `/settori/${settore.slug}`,
+    image: {
+      url: `/settori/${settore.slug}/opengraph-image`,
+      alt: `${settore.cardTitle} — Di Riso Teloni`,
+    },
+  });
 }
 
 export default function SettoreSlugPage({ params }: { params: { slug: string } }) {
@@ -52,7 +57,7 @@ export default function SettoreSlugPage({ params }: { params: { slug: string } }
         <div className="mx-auto max-w-6xl">
           <Link
             href="/settori"
-            className="text-xs font-semibold uppercase tracking-[0.14em] text-primary no-underline"
+            className="text-xs font-semibold uppercase tracking-[0.14em] text-primary-on-dark no-underline"
           >
             ← Tutti i settori
           </Link>
@@ -115,7 +120,7 @@ export default function SettoreSlugPage({ params }: { params: { slug: string } }
             ))}
           </div>
           <aside className="h-fit rounded-lg border border-primary/25 bg-navy p-7">
-            <span className="mb-4 block text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
+            <span className="mb-4 block text-[11px] font-semibold uppercase tracking-[0.2em] text-primary-on-dark">
               In sintesi
             </span>
             <ul className="flex flex-col gap-3.5">

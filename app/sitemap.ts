@@ -16,6 +16,7 @@ const STATIC_ROUTES = [
   "/negozio/tenditore-cricchetto",
   "/guida-teloni",
   "/lavori",
+  "/recensioni",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
 import Link from "next/link";
 import { SectionKicker } from "@/components/SectionKicker";
 import { RichiestaForm } from "@/components/contatti/RichiestaForm";
 import { ProvaSociale } from "@/components/recensioni/ProvaSociale";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Richiedi un preventivo su misura — teloni e coperture",
   description:
-    "Richiedi un preventivo gratuito e senza impegno per teloni per camion, tensostrutture e coperture su misura. Ti ricontattiamo con una proposta concreta, dal 1950.",
-  alternates: { canonical: "/preventivo" },
-};
+    "Preventivo gratuito e senza impegno per teloni per camion, tensostrutture e coperture su misura. Ti ricontattiamo con una proposta concreta.",
+  path: "/preventivo",
+});
 
 const PUNTI = [
   "Preventivo su misura, gratuito e senza impegno",
@@ -52,11 +53,11 @@ export default function PreventivoPage() {
               </h2>
               <p className="mt-2 text-[15px] leading-relaxed text-avorio/70">
                 Usa il configuratore: scegli veicolo, telo, misura ed extra e ottieni una stima istantanea con il
-                centro più vicino.
+                polo più vicino.
               </p>
               <Link
                 href="/configuratore"
-                className="mt-4 inline-block rounded-md border-[1.5px] border-primary/50 px-5 py-2.5 font-display text-[13px] font-semibold uppercase tracking-[0.05em] text-primary no-underline"
+                className="mt-4 inline-block rounded-md border-[1.5px] border-primary/50 px-5 py-2.5 font-display text-[13px] font-semibold uppercase tracking-[0.05em] text-primary-on-dark no-underline"
               >
                 Apri il configuratore →
               </Link>

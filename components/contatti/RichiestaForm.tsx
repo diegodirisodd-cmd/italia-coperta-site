@@ -61,7 +61,7 @@ export function RichiestaForm({ tipo }: { tipo: Tipo }) {
             : "Grazie! Ti rispondiamo il prima possibile."}
         </p>
         <p className="mt-1 text-sm text-avorio/50">
-          Riferimento: <span className="text-primary">{reference}</span>
+          Riferimento: <span className="text-primary-on-dark">{reference}</span>
         </p>
       </div>
     );
