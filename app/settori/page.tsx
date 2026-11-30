@@ -30,7 +30,7 @@ export default function SettoriPage() {
         </div>
 
         <Stagger className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {SETTORI.map((settore) => (
+          {SETTORI.map((settore, i) => (
             <StaggerItem key={settore.slug} className="h-full">
               <Link
                 href={`/settori/${settore.slug}`}
@@ -42,6 +42,7 @@ export default function SettoriPage() {
                       src={settore.image}
                       alt={settore.imageAlt ?? settore.cardTitle}
                       fill
+                      priority={i === 0}
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                     />

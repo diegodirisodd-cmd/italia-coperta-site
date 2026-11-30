@@ -70,6 +70,7 @@ export function RecensioniCarousel({ reviews }: { reviews: Review[] }) {
         ref={trackRef}
         onScroll={onScroll}
         role="group"
+        tabIndex={0}
         aria-roledescription="carosello"
         aria-label="Recensioni dei clienti"
         className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"

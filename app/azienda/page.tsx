@@ -104,6 +104,7 @@ export default function AziendaPage() {
                   src="/images/fondatore-storica.jpg"
                   alt="Il fondatore di Di Riso Teloni negli anni '50, agli inizi dell'attività"
                   fill
+                  priority
                   sizes="(max-width: 768px) 100vw, 40vw"
                   className="object-cover"
                 />

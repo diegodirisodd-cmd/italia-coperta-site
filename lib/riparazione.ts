@@ -68,18 +68,31 @@ export function buildGiorni(from: Date, count: number): Giorno[] {
   while (out.length < count) {
     d.setDate(d.getDate() + 1);
     if (d.getDay() === 0) continue; // skip Sunday
-    out.push({ iso: d.toISOString().slice(0, 10), dow: DOW[d.getDay()], day: String(d.getDate()) });
+    // Data locale, non toISOString(): in Italia (UTC+1/+2) la mezzanotte locale
+    // in UTC cade il giorno prima e la prenotazione veniva salvata sfalsata.
+    out.push({ iso: isoLocale(d), dow: DOW[d.getDay()], day: String(d.getDate()) });
   }
   return out;
 }
 
-/** Deterministic per-centre availability so the "calendario per centro" is
- *  meaningful before Supabase provides real slots. ~1 in 4 slots is full. */
-export function slotDisponibile(sedeId: string, iso: string, fasciaId: string): boolean {
-  const key = `${sedeId}|${iso}|${fasciaId}`;
-  let h = 0;
-  for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
-  return h % 4 !== 0;
+/** yyyy-mm-dd nel fuso locale. */
+export function isoLocale(d: Date): string {
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+/** Il giorno richiesto è una data reale, prenotabile (non domenica) e nella
+ *  finestra mostrata dal calendario (da oggi a 21 giorni). Nessuna
+ *  disponibilità simulata: la fascia viene confermata al telefono. */
+export function giornoPrenotabile(iso: string, oggi = new Date()): boolean {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!m) return false;
+  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  if (isoLocale(d) !== iso || d.getDay() === 0) return false;
+  const base = new Date(oggi.getFullYear(), oggi.getMonth(), oggi.getDate());
+  const diff = Math.round((d.getTime() - base.getTime()) / 86_400_000);
+  // -1 di tolleranza: il server gira in UTC, il browser in Europe/Rome.
+  return diff >= -1 && diff <= 21;
 }
 
 export function labelIntervento(id: string): string {

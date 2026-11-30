@@ -60,7 +60,7 @@ export function RiparazionePreview() {
               Prenota in pochi passi
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-white/75">
-              Scegli intervento, sede, giorno e fascia oraria in tempo reale.
+              Scegli intervento, sede, giorno e fascia oraria: ti richiamiamo per confermare.
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               {["Strappo / foro", "Occhielli e cinghie", "Teli laterali", "Centinato", "Manutenzione"].map(

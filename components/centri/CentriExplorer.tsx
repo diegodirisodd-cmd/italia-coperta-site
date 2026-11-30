@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { CENTRI, type Centro } from "@/lib/centri";
-import { ITALY_PATH_MAINLAND, ITALY_PATH_SICILY, ITALY_PATH_SARDINIA } from "@/components/ItaliaEmblem";
+import { ITALY_PATH_MAINLAND, ITALY_PATH_SICILY, ITALY_PATH_SARDINIA } from "@/lib/italiaPaths";
 import { waLink } from "@/lib/site";
 
 // Shared interactive map + list + detail, used by the home preview and the
@@ -71,7 +71,7 @@ export function CentriExplorer({ footerHref }: { footerHref?: string }) {
           <span className="mb-4 block text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
             {isAttivo ? active.tipo : "Cerchiamo partner"}
           </span>
-          <h3 className="mb-3.5 font-display text-3xl font-bold uppercase text-avorio">{active.citta}</h3>
+          <h2 className="mb-3.5 font-display text-3xl font-bold uppercase text-avorio">{active.citta}</h2>
 
           {isAttivo ? (
             <div className="flex flex-col gap-2.5 text-[15px] text-avorio/80">

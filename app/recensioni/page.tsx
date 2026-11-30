@@ -5,7 +5,7 @@ import { RecensioniList } from "./RecensioniList";
 import { googleReviewUrl } from "@/data/reviews";
 
 export const metadata: Metadata = {
-  title: "Recensioni clienti | Di Riso Teloni",
+  title: "Recensioni clienti",
   description:
     "Leggi le recensioni dei clienti Di Riso Teloni su produzione, riparazione, personalizzazione e montaggio di teloni per camion e veicoli industriali.",
   alternates: { canonical: "/recensioni" },
