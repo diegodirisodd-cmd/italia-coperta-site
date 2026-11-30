@@ -50,18 +50,18 @@ export function Storia() {
             Sede produttiva ad Angri (SA), interventi presso il cliente nell&apos;Area Nord – Lombardia e un
             servizio attivo in tutta Italia, accanto a chi lavora ogni giorno con il proprio mezzo.
           </p>
-          {/* < sm: una riga per statistica (numero + etichetta). A 375 px tre colonne
-             strette facevano uscire "GENERAZIONE" e "LOMBARDIA" dal box. */}
-          <div className="mt-9 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          {/* Una riga per statistica (numero + etichetta) sotto sm e fra md e lg, dove la colonna
+             di testo è stretta: tre colonne facevano uscire "GENERAZIONE" dal box (375 e 768 px). */}
+          <div className="mt-9 grid grid-cols-1 gap-3 sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3">
             {STATS.map((stat) => (
               <div
                 key={stat.label}
-                className="flex items-center gap-5 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-4 sm:block sm:py-6"
+                className="flex items-center gap-5 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-4 sm:block sm:py-6 md:flex md:py-4 lg:block lg:py-6"
               >
                 <div className="min-w-[2.5ch] font-display text-4xl font-semibold leading-none text-white" aria-hidden="true">
                   <CountUp value={stat.value} />
                 </div>
-                <div className="text-xs uppercase tracking-[0.1em] text-avorio/65 sm:mt-1.5" aria-hidden="true">
+                <div className="text-xs uppercase tracking-[0.1em] text-avorio/65 sm:mt-1.5 md:mt-0 lg:mt-1.5" aria-hidden="true">
                   {stat.label}
                 </div>
                 <span className="sr-only">{stat.aria}</span>
