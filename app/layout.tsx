@@ -46,8 +46,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="font-body">
         {/* Organization/LocalBusiness + WebSite su ogni pagina, lato server. */}
         <JsonLd data={siteGraph()} />
-        {/* Senza JavaScript le animazioni di entrata (Framer Motion) lascerebbero il
-            testo a opacity:0: qui lo si rende visibile comunque. */}
+        {/* Senza JavaScript le animazioni di entrata (Framer Motion) restano spostate
+            di qualche pixel: qui le si rimette al loro posto. */}
         <noscript
           dangerouslySetInnerHTML={{
             __html: "<style>[data-reveal]{opacity:1!important;transform:none!important}</style>",
