@@ -52,6 +52,44 @@ export default function CentriPage() {
         </div>
       </section>
 
+      {/* testo: come funziona la rete */}
+      <section className="bg-ink-soft px-6 pb-4 pt-4 md:px-10">
+        <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2">
+          <div>
+            <h2 className="font-display text-2xl font-bold uppercase leading-tight text-avorio md:text-3xl">
+              Montaggio teloni per camion vicino a te
+            </h2>
+            <p className="mt-5 text-[16px] leading-[1.7] text-avorio/80">
+              I centri Italia Coperta sono i punti dove vendiamo, montiamo e ripariamo i{" "}
+              <Link href="/settori/teloni-automezzi" className="text-primary-on-dark underline underline-offset-2 hover:text-avorio">
+                teloni per camion
+              </Link>{" "}
+              prodotti da Di Riso Teloni. Ad Angri (SA) c&apos;è la sede principale con produzione, vendita, riparazione e
+              gestione del configuratore; nell&apos;Area Nord – Lombardia interveniamo presso il cliente per vendita,
+              montaggio e riparazione.
+            </p>
+          </div>
+          <div>
+            <h2 className="font-display text-2xl font-bold uppercase leading-tight text-avorio md:text-3xl">
+              Fuori da queste zone?
+            </h2>
+            <p className="mt-5 text-[16px] leading-[1.7] text-avorio/80">
+              Veniamo noi da te: rilievo misure gratuito e montaggio sul tuo mezzo in tutta Italia. Nel configuratore scegli
+              &laquo;Altro punto in Italia&raquo; e ti assegniamo il polo più vicino; per un intervento su un telo danneggiato
+              puoi prenotare la{" "}
+              <Link href="/riparazione-rapida" className="text-primary-on-dark underline underline-offset-2 hover:text-avorio">
+                riparazione rapida
+              </Link>{" "}
+              o scriverci dalla pagina{" "}
+              <Link href="/contatti" className="text-primary-on-dark underline underline-offset-2 hover:text-avorio">
+                contatti
+              </Link>
+              .
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* diventa centro CTA */}
       <section className="bg-ink-soft px-6 py-20 md:px-10">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 rounded-lg border border-primary/25 bg-navy-black px-8 py-10 md:flex-row md:items-center md:px-12">

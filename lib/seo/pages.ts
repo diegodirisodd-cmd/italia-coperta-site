@@ -11,6 +11,7 @@
  */
 
 import { SETTORI } from "@/lib/settori";
+import { PAGINE_LOCALI } from "@/lib/seo/locali";
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.dirisoteloni1950.com";
 
@@ -79,7 +80,17 @@ const SETTORE_PAGES: PageDef[] = SETTORI.map((s) => ({
   index: true,
 }));
 
-export const PAGES: PageDef[] = [...STATIC_PAGES, ...SETTORE_PAGES];
+// Pagine locali: entrano (in sitemap, breadcrumb…) solo quando sono pubblicate.
+const LOCALI_PAGES: PageDef[] = PAGINE_LOCALI.filter((p) => p.pubblicata).map((p) => ({
+  path: `/${p.slug}`,
+  name: p.regione,
+  lastmod: p.lastmod,
+  changeFrequency: "monthly",
+  priority: 0.7,
+  index: true,
+}));
+
+export const PAGES: PageDef[] = [...STATIC_PAGES, ...SETTORE_PAGES, ...LOCALI_PAGES];
 
 export function getPage(path: string): PageDef | undefined {
   return PAGES.find((p) => p.path === path);

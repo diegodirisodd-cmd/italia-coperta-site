@@ -28,6 +28,10 @@ export const PRODOTTO_TENDITORE = {
       src: "/images/shop/tenditore-cricchetto-03-dettaglio.jpg",
       alt: "Dettaglio della ruota dentata del cricchetto in acciaio",
     },
+    {
+      src: "/images/shop/tenditore-cricchetto-04-etichetta.jpg",
+      alt: "Etichetta LOADLOK del tenditore: lunghezza totale 9,00 m, cinghia lunga 8,60 m, cinghia corta 0,40 m",
+    },
   ],
 } as const;
 

@@ -66,7 +66,7 @@ export default function TenditoreCricchettoPage() {
                   className="object-cover"
                 />
               </div>
-              <div className="mt-3 grid grid-cols-3 gap-3">
+              <div className="mt-3 grid grid-cols-4 gap-3">
                 {galleryImages.map((img) => (
                   <div
                     key={img.src}
@@ -76,7 +76,7 @@ export default function TenditoreCricchettoPage() {
                       src={img.src}
                       alt={img.alt}
                       fill
-                      sizes="(max-width: 768px) 33vw, 15vw"
+                      sizes="(max-width: 768px) 25vw, 12vw"
                       className="object-cover"
                     />
                   </div>
