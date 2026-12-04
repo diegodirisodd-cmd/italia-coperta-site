@@ -15,11 +15,8 @@ export function generateStaticParams() {
   return SETTORI.map((s) => ({ slug: s.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { slug: string };
-}): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const settore = getSettore(params.slug);
   if (!settore) return {};
   return pageMeta({
@@ -37,7 +34,8 @@ export async function generateMetadata({
 const prose =
   "[&_a]:text-primary-on-dark [&_a]:underline [&_a]:underline-offset-2 hover:[&_a]:text-avorio [&_strong]:font-semibold [&_strong]:text-avorio";
 
-export default function SettoreSlugPage({ params }: { params: { slug: string } }) {
+export default async function SettoreSlugPage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const settore = getSettore(params.slug);
   if (!settore) notFound();
   const path = `/settori/${settore.slug}`;

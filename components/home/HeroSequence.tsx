@@ -55,6 +55,7 @@ export function HeroSequence() {
     gen: 0,
   });
 
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- connessione e riduci-movimento esistono solo nel browser
   useEffect(() => setModo(rileva(reduced)), [reduced]);
 
   // Disegno: solo se il fotogramma cambia e la sezione è visibile.

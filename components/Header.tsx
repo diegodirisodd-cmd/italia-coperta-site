@@ -38,6 +38,7 @@ export function Header() {
 
   // Close on navigation.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- chiude il pannello quando cambia pagina
     setOpen(false);
   }, [pathname]);
 
