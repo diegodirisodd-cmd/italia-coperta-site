@@ -94,7 +94,7 @@ export function HeroOverlay({ p, statico }: { p: MotionValue<number>; statico: b
             className="font-display text-4xl font-bold uppercase leading-[0.95] text-white md:text-6xl lg:text-[64px]"
             style={{ textShadow: textShadowSoft }}
           >
-            {"Teli per bilico completi e professionali — dal 1950"}
+            {"Teloni per camion e teli per bilico — dal 1950"}
           </h1>
           <p className="mt-4 font-display text-2xl font-semibold uppercase tracking-[0.02em] text-white" style={{ textShadow: textShadowSoft }}>
             Italia Coperta

@@ -193,7 +193,7 @@ export function HeroSequence() {
     <section
       ref={sectionRef}
       id="top"
-      aria-label="Di Riso Teloni — teli per bilico dal 1950"
+      aria-label="Di Riso Teloni — teloni per camion e teli per bilico dal 1950"
       className={sequenza ? "relative h-[300svh] motion-reduce:h-auto" : "relative"}
     >
       <div className="sticky top-0 h-[100svh] min-h-[560px] overflow-hidden bg-black">

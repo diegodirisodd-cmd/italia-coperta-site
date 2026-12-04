@@ -19,6 +19,7 @@ export function Reveal({ children, className, delay = 0, y = 24 }: RevealProps) 
   if (reduced) return <div className={className}>{children}</div>;
   return (
     <m.div
+      data-reveal=""
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -52,7 +53,7 @@ export function StaggerItem({ children, className }: { children: ReactNode; clas
   const reduced = useReducedMotion();
   if (reduced) return <div className={className}>{children}</div>;
   return (
-    <m.div className={className} variants={revealItem}>
+    <m.div data-reveal="" className={className} variants={revealItem}>
       {children}
     </m.div>
   );

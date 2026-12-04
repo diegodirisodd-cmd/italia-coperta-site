@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Oswald, Inter } from "next/font/google";
 import "./globals.css";
 import { OG_IMAGE } from "@/lib/seo/meta";
+import { SITE_URL } from "@/lib/seo/pages";
+import { siteGraph } from "@/lib/seo/schema";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Spotlight } from "@/components/motion/Spotlight";
@@ -23,16 +26,14 @@ const inter = Inter({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.dirisoteloni1950.com";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Di Riso Teloni — Teli per bilico e teloni per camion dal 1950",
-    template: "%s · Di Riso Teloni",
+    default: "Di Riso Teloni — Teloni per camion e teli per bilico dal 1950",
+    template: "%s | Di Riso Teloni",
   },
   description:
-    "Teli per bilico, teloni per camion e tensostrutture su misura dal 1950. Terza generazione, sede ad Angri (SA) e Area Nord – Lombardia.",
+    "Teloni per camion e teli per bilico su misura dal 1950. Terza generazione, sede ad Angri (SA) e Area Nord – Lombardia. Preventivo gratuito su WhatsApp.",
   // Default per le pagine senza pageMeta() (es. 404). L'immagine arriva da
   // app/opengraph-image.tsx (usata anche come twitter:image).
   openGraph: { type: "website", locale: "it_IT", siteName: "Di Riso Teloni", images: [OG_IMAGE] },
@@ -43,6 +44,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="it" className={`${oswald.variable} ${inter.variable}`}>
       <body className="font-body">
+        {/* Organization/LocalBusiness + WebSite su ogni pagina, lato server. */}
+        <JsonLd data={siteGraph()} />
+        {/* Senza JavaScript le animazioni di entrata (Framer Motion) lascerebbero il
+            testo a opacity:0: qui lo si rende visibile comunque. */}
+        <noscript
+          dangerouslySetInnerHTML={{
+            __html: "<style>[data-reveal]{opacity:1!important;transform:none!important}</style>",
+          }}
+        />
         <MotionProvider>
           <Spotlight />
           <div className="w-full overflow-x-clip">

@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMeta({
 export default function CookiePolicyPage() {
   return (
     <>
-      <LegalArticle title="Cookie Policy" lastUpdated="30 novembre 2026">
+      <LegalArticle path="/cookie-policy" title="Cookie Policy" lastUpdated="30 novembre 2026">
         <p className="text-[15px] leading-relaxed text-avorio/70">
           Questo sito utilizza cookie tecnici necessari al funzionamento del sito stesso e, dove presenti,
           cookie di terze parti strettamente funzionali ai servizi integrati.

@@ -4,26 +4,40 @@ import Link from "next/link";
 import { SectionKicker } from "@/components/SectionKicker";
 import { LAVORI } from "@/lib/lavori";
 import { LavoroMedia } from "@/components/LavoroMedia";
-import { breadcrumbSchema, jsonLdScriptProps } from "@/lib/seo/schema";
+import { videoObjectSchema } from "@/lib/seo/schema";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { waLink } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "Lavori realizzati — teloni per camion e semirimorchi",
+  title: "Lavori realizzati: teloni per semirimorchi",
   description:
-    "Foto reali dei nostri lavori: teli laterali con logo, teli lucidi, montaggio sul mezzo. Teloni per camion su misura dal 1950.",
+    "Foto e video reali dei nostri teloni per camion: teli laterali con logo, teli tetto, finiture lucide e montaggio sul mezzo. Chiedi il preventivo per il tuo.",
   path: "/lavori",
 });
 
 export default function LavoriPage() {
   return (
     <main>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={jsonLdScriptProps(breadcrumbSchema([{ name: "Lavori realizzati", path: "/lavori" }]))}
-      />
+      {LAVORI.filter((l) => l.video && l.videoMeta).map((l) => (
+        <JsonLd
+          key={l.slug}
+          data={videoObjectSchema({
+            name: l.cliente ? `${l.titolo} — ${l.cliente}` : l.titolo,
+            description: l.descrizione,
+            thumbnail: l.image,
+            contentUrl: l.video!,
+            uploadDate: l.videoMeta!.uploadDate,
+            durationSeconds: l.videoMeta!.durationSeconds,
+            width: l.width,
+            height: l.height,
+          })}
+        />
+      ))}
 
       <section className="bg-ink px-6 pb-12 pt-20 md:px-10 md:pt-24">
         <div className="mx-auto max-w-6xl">
+          <Breadcrumbs path="/lavori" />
           <SectionKicker label="Lavori realizzati" />
           <h1 className="max-w-3xl font-display text-4xl font-bold uppercase leading-[0.98] text-avorio md:text-6xl">
             I nostri teloni, su strada

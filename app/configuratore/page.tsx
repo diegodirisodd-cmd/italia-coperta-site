@@ -3,13 +3,15 @@ import { pageMeta } from "@/lib/seo/meta";
 import { SectionKicker } from "@/components/SectionKicker";
 import { ConfiguratoreProvider } from "@/components/configuratore/ConfiguratoreProvider";
 import { WizardShell } from "@/components/configuratore/WizardShell";
-import { serviceSchema, breadcrumbSchema, jsonLdScriptProps } from "@/lib/seo/schema";
+import { serviceSchema } from "@/lib/seo/schema";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { ProvaSociale } from "@/components/recensioni/ProvaSociale";
 
 export const metadata: Metadata = pageMeta({
-  title: "Configuratore teloni per camion su misura — preventivo gratuito",
+  title: "Configuratore online: preventivo telone camion",
   description:
-    "Configura online il telone per bilico, motrice o rimorchio in pochi passaggi, anche con foto. Preventivo su misura gratuito e senza impegno.",
+    "Preventivo telone camion online: scegli mezzo, tipo di telo, colore e misure in pochi passaggi, anche con foto. Gratuito e senza impegno, rispondiamo noi.",
   path: "/configuratore",
 });
 
@@ -17,20 +19,16 @@ export default function ConfiguratorePage() {
   return (
     <main className="bg-ink-soft px-6 py-20 md:px-10">
       <div className="mx-auto max-w-6xl">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={jsonLdScriptProps(
-            serviceSchema({
-              name: "Configuratore telone su misura",
-              description:
-                "Configuratore online per teloni per camion in 9 passaggi: tipo di mezzo, intervento, colore, misure ed extra, con richiesta di preventivo gratuita.",
-            }),
-          )}
+        <JsonLd
+          data={serviceSchema({
+            name: "Preventivo telone per camion su misura",
+            serviceType: "Preventivo teloni per camion",
+            description:
+              "Configuratore online per teloni per camion in 9 passaggi: tipo di mezzo, intervento, colore, misure ed extra, con richiesta di preventivo gratuita.",
+            path: "/configuratore",
+          })}
         />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={jsonLdScriptProps(breadcrumbSchema([{ name: "Configuratore", path: "/configuratore" }]))}
-        />
+        <Breadcrumbs path="/configuratore" />
         <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
           <div>
             <SectionKicker label="Costruisci la tua richiesta" />

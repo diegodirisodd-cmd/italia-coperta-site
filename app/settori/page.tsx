@@ -7,11 +7,12 @@ import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
 import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { Tilt } from "@/components/motion/Tilt";
 import { SETTORI } from "@/lib/settori";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 
 export const metadata: Metadata = pageMeta({
-  title: "Settori di applicazione — teloni e coperture su misura",
+  title: "Settori: teloni e coperture in PVC su misura",
   description:
-    "Teloni per automezzi, tensostrutture, coperture in PVC, teloni pubblicitari, gazebo e coperture civili: tutto su misura, dal 1950.",
+    "Teloni per camion, tensostrutture, teli in PVC, teloni pubblicitari, gazebo e coperture per piscine: tutto su misura dal 1950. Scegli il tuo settore.",
   path: "/settori",
 });
 
@@ -20,6 +21,7 @@ export default function SettoriPage() {
     <main className="bg-ink-soft px-6 py-24 md:px-10">
       <div className="mx-auto max-w-6xl">
         <div className="max-w-2xl">
+          <Breadcrumbs path="/settori" />
           <SectionKicker label="Settori di applicazione" />
           <h1 className="font-display text-4xl font-bold uppercase leading-none text-avorio md:text-5xl">
             Un telo su misura per ogni settore
@@ -27,6 +29,15 @@ export default function SettoriPage() {
           <p className="mt-6 text-lg leading-relaxed text-avorio/80">
             Dal telone da camion alla copertura industriale, dalla pubblicità sui mezzi al gazebo di casa: dal
             1950 lavoriamo il PVC su misura per chi ha bisogno di coprire, proteggere e durare.
+          </p>
+          <p className="mt-4 text-[16px] leading-relaxed text-avorio/70">
+            Il cuore del nostro lavoro sono i{" "}
+            <Link href="/settori/teloni-automezzi" className="text-primary-on-dark underline underline-offset-2 hover:text-avorio">
+              teloni per camion su misura
+            </Link>
+            : teli laterali per bilico, centinati, motrici e rimorchi, con rilievo misure e montaggio in tutta Italia. Con
+            lo stesso PVC e la stessa cura realizziamo coperture industriali, teli tecnici, pubblicità su strada e
+            coperture per esterni e spazi privati. Ogni telo viene prodotto nella nostra sede di Angri (SA).
           </p>
         </div>
 

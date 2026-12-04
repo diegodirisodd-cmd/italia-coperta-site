@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo/meta";
 import { SectionKicker } from "@/components/SectionKicker";
 import { CandidaturaForm } from "@/components/diventa/CandidaturaForm";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 
 export const metadata: Metadata = pageMeta({
-  title: "Diventa Centro Autorizzato Italia Coperta — partner",
+  title: "Diventa centro autorizzato Italia Coperta",
   description:
-    "Diventa Centro Autorizzato Italia Coperta: fornitura prodotta da Di Riso Teloni, richieste dal configuratore e marketing condiviso.",
+    "Hai un'officina o una teloneria? Diventa centro autorizzato Italia Coperta: teli prodotti da Di Riso Teloni e richieste dalla tua zona. Invia la candidatura.",
   path: "/diventa-centro",
 });
 
@@ -50,6 +51,7 @@ export default function DiventaCentroPage() {
       {/* hero */}
       <section className="border-b border-white/[0.06] bg-navy px-6 py-20 md:px-10">
         <div className="mx-auto max-w-6xl">
+          <Breadcrumbs path="/diventa-centro" />
           <SectionKicker label="Reclutamento partner" />
           <h1 className="max-w-3xl font-display text-4xl font-bold uppercase leading-[0.98] text-avorio md:text-6xl">
             Diventa Centro Autorizzato Italia Coperta

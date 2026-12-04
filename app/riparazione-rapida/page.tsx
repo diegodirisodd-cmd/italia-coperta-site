@@ -6,13 +6,15 @@ import { Faq } from "@/components/Faq";
 import { Prenotazione } from "@/components/riparazione/Prenotazione";
 import { TEMPI, FAQ_RIPARAZIONE } from "@/lib/riparazione";
 import { waLink } from "@/lib/site";
-import { serviceSchema, faqPageSchema, jsonLdScriptProps } from "@/lib/seo/schema";
+import { serviceSchema, faqPageSchema } from "@/lib/seo/schema";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { ProvaSociale } from "@/components/recensioni/ProvaSociale";
 
 export const metadata: Metadata = pageMeta({
-  title: "Riparazione rapida teloni per camion — prenotazione online",
+  title: "Riparazione teloni camion: prenota online",
   description:
-    "Riparazione teloni per camion: strappi, occhielli, teli tetto. Prenota online in sede ad Angri (SA) o presso di te in Lombardia, o via WhatsApp.",
+    "Riparazione teloni camion: strappi, occhielli, cinghie e teli tetto. In sede ad Angri (SA) o presso di te in Lombardia. Prenota online o scrivici su WhatsApp.",
   path: "/riparazione-rapida",
 });
 
@@ -25,24 +27,21 @@ const COME_FUNZIONA = [
 export default function RiparazioneRapidaPage() {
   return (
     <main>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={jsonLdScriptProps(
-          serviceSchema({
-            name: "Riparazione rapida teloni per camion",
-            description:
-              "Servizio di riparazione rapida di teloni per camion con prenotazione online: strappi, occhielli, cinghie, sostituzione teli tetto.",
-          }),
-        )}
+      <JsonLd
+        data={serviceSchema({
+          name: "Riparazione rapida teloni per camion",
+          serviceType: "Riparazione teloni per camion",
+          description:
+            "Servizio di riparazione rapida di teloni per camion con prenotazione online: strappi, occhielli, cinghie, sostituzione teli tetto.",
+          path: "/riparazione-rapida",
+        })}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={jsonLdScriptProps(faqPageSchema(FAQ_RIPARAZIONE))}
-      />
+      <JsonLd data={faqPageSchema(FAQ_RIPARAZIONE)} />
 
       {/* hero */}
       <section className="border-b border-white/[0.06] bg-navy px-6 py-20 md:px-10">
         <div className="mx-auto max-w-6xl">
+          <Breadcrumbs path="/riparazione-rapida" />
           <SectionKicker label="Servizio · Intervento rapido" />
           <div className="grid items-start gap-10 md:grid-cols-[1.05fr_0.95fr]">
             <div>

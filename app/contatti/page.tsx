@@ -4,14 +4,15 @@ import { CENTRI_ATTIVI } from "@/lib/centri";
 import { SectionKicker } from "@/components/SectionKicker";
 import { RichiestaForm } from "@/components/contatti/RichiestaForm";
 import { WHATSAPP_DISPLAY, EMAIL, waLink } from "@/lib/site";
-import { localBusinessSchema, jsonLdScriptProps } from "@/lib/seo/schema";
+import { contactPageSchema } from "@/lib/seo/schema";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 
-export const metadata: Metadata = pageMeta({
-  title: "Contatti — Angri (SA), Area Nord – Lombardia, WhatsApp",
-  description:
-    "Contatta Di Riso Teloni: sede ad Angri (SA), Via dei Goti 183, e Area Nord – Lombardia con interventi presso il cliente. WhatsApp, email o form.",
-  path: "/contatti",
-});
+const TITLE = "Contatti e preventivi — Angri (SA), Lombardia";
+const DESCRIPTION =
+  "Contatta Di Riso Teloni: sede ad Angri (SA), Via dei Goti 183, e interventi presso il cliente in Lombardia. Scrivici su WhatsApp per un preventivo gratuito.";
+
+export const metadata: Metadata = pageMeta({ title: TITLE, description: DESCRIPTION, path: "/contatti" });
 
 // Una sola fonte: lib/centri.ts.
 const SEDI = CENTRI_ATTIVI.map((c) => ({
@@ -25,14 +26,12 @@ const SEDI = CENTRI_ATTIVI.map((c) => ({
 export default function ContattiPage() {
   return (
     <main>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={jsonLdScriptProps(localBusinessSchema())}
-      />
+      <JsonLd data={contactPageSchema("/contatti", TITLE, DESCRIPTION)} />
 
       {/* hero */}
       <section className="border-b border-white/[0.06] bg-navy px-6 py-20 md:px-10">
         <div className="mx-auto max-w-6xl">
+          <Breadcrumbs path="/contatti" />
           <SectionKicker label="Parliamone" />
           <h1 className="font-display text-4xl font-bold uppercase leading-none text-avorio md:text-6xl">
             Contatti
