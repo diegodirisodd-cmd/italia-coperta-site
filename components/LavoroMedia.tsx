@@ -44,7 +44,7 @@ export function LavoroMedia({
       <video
         ref={ref}
         src={lavoro.video}
-        poster={lavoro.image}
+        poster={lavoro.poster ?? lavoro.image}
         muted
         loop
         playsInline

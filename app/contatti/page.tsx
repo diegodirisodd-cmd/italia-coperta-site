@@ -24,7 +24,7 @@ const PASSI = [
   {
     n: "01",
     t: "Ci scrivi o compili il configuratore",
-    d: "Su WhatsApp, al telefono, per email o con il form qui sotto. Per un telone per camion il configuratore ti guida in 9 passaggi: mezzo, tipo di intervento, colore, misure ed extra, con la possibilità di allegare foto.",
+    d: "Su WhatsApp, al telefono, per email o con il form di questa pagina. Per un telone per camion il configuratore ti guida in 9 passaggi: mezzo, tipo di intervento, colore, misure ed extra, con la possibilità di allegare foto.",
   },
   {
     n: "02",

@@ -73,24 +73,39 @@ export async function renderOg({ kicker, title, photo }: { kicker?: string; titl
               {kicker ?? "Teloni per camion · dal 1950"}
             </div>
           </div>
-          <div
-            style={{
-              fontFamily: "Oswald",
-              fontSize: title ? titleSize : 84,
-              lineHeight: 1.02,
-              textTransform: "uppercase",
-              marginTop: 18,
-              display: "flex",
-              flexWrap: "wrap",
-            }}
-          >
-            {title ?? (
-              <>
-                <span style={{ marginRight: 22 }}>Il telo che copre</span>
-                <span style={{ color: "#FF5A5A" }}>l&apos;Italia</span>
-              </>
-            )}
-          </div>
+          {/* Niente textTransform: satori misura il testo prima di metterlo in
+              maiuscolo e non va a capo (il titolo sconfinava sulla foto).
+              Le stringhe arrivano già in maiuscolo. */}
+          {/* Con la foto la colonna è stretta: il claim va su due righe, come
+              blocchi fratelli nella colonna padre. Niente Fragment: satori lo
+              tratta come un flex in riga e rimetteva "l'Italia" sopra la foto. */}
+          {img && !title && (
+            <div style={{ display: "flex", width: 556, fontFamily: "Oswald", fontSize: 76, lineHeight: 1.02, marginTop: 18 }}>
+              {"Il telo che copre".toUpperCase()}
+            </div>
+          )}
+          {img && !title && (
+            <div style={{ display: "flex", fontFamily: "Oswald", fontSize: 76, lineHeight: 1.02, color: "#FF5A5A" }}>
+              {"l'Italia".toUpperCase()}
+            </div>
+          )}
+          {!(img && !title) && (
+            <div
+              style={{
+                fontFamily: "Oswald",
+                fontSize: title ? titleSize : 84,
+                lineHeight: 1.02,
+                marginTop: 18,
+                display: "flex",
+                flexWrap: "wrap",
+                width: img ? 556 : 1056,
+              }}
+            >
+              {title ? title.toUpperCase() : null}
+              {title ? null : <span style={{ marginRight: 22 }}>{"Il telo che copre".toUpperCase()}</span>}
+              {title ? null : <span style={{ color: "#FF5A5A" }}>{"l'Italia".toUpperCase()}</span>}
+            </div>
+          )}
           <div style={{ marginTop: 26, fontSize: 24, color: "rgba(243,233,204,0.85)" }}>
             {img ? "dirisoteloni1950.com" : "dirisoteloni1950.com · WhatsApp +39 352 033 1778"}
           </div>
