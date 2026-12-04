@@ -58,21 +58,5 @@ export const schemaPrenotazione = z.object({
   telefono,
 });
 
-/**
- * Configuratore: lo stato del wizard è annidato e le regole di completezza
- * restano quelle del wizard (canLeaveStep). Qui si mettono solo i tetti
- * generici: nessuna stringa oltre la lunghezza di un messaggio, nessuna lista
- * oltre 60 elementi, profondità limitata.
- */
-export function statoConfiguratoreEntroLimiti(valore: unknown, profondita = 0): boolean {
-  if (profondita > 8) return false;
-  if (typeof valore === "string") return valore.length <= LIMITI.messaggio;
-  if (Array.isArray(valore)) {
-    return valore.length <= 60 && valore.every((v) => statoConfiguratoreEntroLimiti(v, profondita + 1));
-  }
-  if (valore && typeof valore === "object") {
-    const voci = Object.entries(valore);
-    return voci.length <= 80 && voci.every(([, v]) => statoConfiguratoreEntroLimiti(v, profondita + 1));
-  }
-  return true;
-}
+// Tetti generici dello stato del configuratore: condivisi col client.
+export { statoConfiguratoreEntroLimiti } from "@/lib/limiti";

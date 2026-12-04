@@ -5,6 +5,7 @@
 
 import { useId, type ReactNode } from "react";
 import { PROVINCE, provinciaValida } from "@/lib/validazione";
+import { LIMITI } from "@/lib/limiti";
 
 export function StepHeader({ title, sub }: { title: string; sub: string }) {
   return (
@@ -106,6 +107,7 @@ export function TextField({
       <input
         type={type}
         value={value}
+        maxLength={LIMITI.messaggio}
         onChange={(e) => onChange(e.target.value)}
         onBlur={onBlur}
         placeholder={placeholder}
@@ -180,6 +182,7 @@ export function TextAreaField({
       <span className="mb-1.5 block text-xs uppercase tracking-[0.14em] text-avorio/60">{label}</span>
       <textarea
         value={value}
+        maxLength={LIMITI.messaggio}
         onChange={(e) => onChange(e.target.value)}
         rows={rows}
         placeholder={placeholder}

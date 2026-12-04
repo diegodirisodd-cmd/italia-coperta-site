@@ -10,6 +10,7 @@ import { mezzoLabel } from "@/lib/configuratore/mezzi";
 import { macroLabel } from "@/lib/configuratore/richiesta";
 import { waLink, WHATSAPP_NUMBER } from "@/lib/site";
 import { Turnstile } from "@/components/Turnstile";
+import { LIMITI, statoConfiguratoreEntroLimiti } from "@/lib/limiti";
 
 const STORAGE_KEY = "italiacoperta.configuratore.v1";
 
@@ -34,6 +35,12 @@ Richiesta: ${macroLabel(state.macroCategoria)}
 Vorrei procedere con il preventivo.`;
 
   async function submit(openWhatsApp: boolean) {
+    // Stesso controllo del server (lib/limiti.ts): meglio dirlo qui che
+    // ricevere un 422 senza spiegazioni (p.es. una bozza vecchia ripristinata).
+    if (!statoConfiguratoreEntroLimiti(state)) {
+      setError(`Alcuni testi sono troppo lunghi: le note possono avere al massimo ${LIMITI.messaggio} caratteri. Torna indietro e accorciale.`);
+      return;
+    }
     setSubmitting(true);
     setError("");
     try {
@@ -42,7 +49,15 @@ Vorrei procedere con il preventivo.`;
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ state, turnstileToken }),
       });
-      if (!res.ok) throw new Error("Invio non riuscito");
+      if (!res.ok) {
+        throw new Error(
+          res.status === 422 || res.status === 413
+            ? "Alcuni dati non sono validi o sono troppo lunghi: controlla i passaggi precedenti, oppure scrivici su WhatsApp."
+            : res.status === 429
+              ? "Troppi invii in poco tempo: riprova tra qualche minuto."
+              : "Invio non riuscito: riprova, oppure scrivici su WhatsApp.",
+        );
+      }
       const json = (await res.json()) as { reference: string };
       if (openWhatsApp) window.open(waLink(waMessage), "_blank", "noopener");
       try {
