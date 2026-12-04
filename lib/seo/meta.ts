@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getPage } from "@/lib/seo/pages";
 
 export const SITE_NAME = "Di Riso Teloni";
 
@@ -30,13 +31,17 @@ export function pageMeta({
   title: string;
   description: string;
   path: string;
-  /** true = title usato così com'è, senza il suffisso " · Di Riso Teloni". */
+  /** true = title usato così com'è, senza il suffisso " | Di Riso Teloni". */
   absoluteTitle?: boolean;
+  /** Forza il noindex. Di default lo decide lib/seo/pages.ts (`index: false`). */
   noindex?: boolean;
   /** Percorso di un'immagine OG diversa da quella di default (es. il settore). */
-  image?: { url: string; alt: string };
+  image?: { url: string; alt: string; width?: number; height?: number };
 }): Metadata {
   const img = image ? { ...OG_IMAGE, ...image } : OG_IMAGE;
+  // Una sola fonte per l'indicizzazione: se la pagina è `index: false` in
+  // lib/seo/pages.ts esce noindex,follow (e resta fuori dalla sitemap).
+  const isNoindex = noindex || getPage(path)?.index === false;
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
@@ -51,6 +56,6 @@ export function pageMeta({
       images: [img],
     },
     twitter: { card: "summary_large_image", title, description, images: [img.url] },
-    ...(noindex ? { robots: { index: false, follow: true } } : {}),
+    robots: isNoindex ? { index: false, follow: true } : { index: true, follow: true },
   };
 }

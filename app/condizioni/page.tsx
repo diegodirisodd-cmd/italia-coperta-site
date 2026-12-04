@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMeta({
 
 export default function CondizioniPage() {
   return (
-    <LegalArticle title="Termini e Condizioni" lastUpdated="15 luglio 2026">
+    <LegalArticle path="/condizioni" title="Termini e Condizioni" lastUpdated="15 luglio 2026">
       <LegalSection heading="1. Oggetto">
         <p>
           Le presenti condizioni regolano l&apos;utilizzo del sito dirisoteloni1950.com e i rapporti tra{" "}

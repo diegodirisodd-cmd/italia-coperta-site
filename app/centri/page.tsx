@@ -4,12 +4,14 @@ import Link from "next/link";
 import { SectionKicker } from "@/components/SectionKicker";
 import { CentriExplorer } from "@/components/centri/CentriExplorer";
 import { CENTRI_ATTIVI } from "@/lib/centri";
-import { localBusinessSchema, serviceSchema, jsonLdScriptProps } from "@/lib/seo/schema";
+import { serviceSchema } from "@/lib/seo/schema";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 
 export const metadata: Metadata = pageMeta({
-  title: "Centri Autorizzati Italia Coperta — mappa e contatti",
+  title: "Centri montaggio teloni camion Italia Coperta",
   description:
-    "La rete Italia Coperta: sede ad Angri (SA) e Area Nord – Lombardia con interventi presso il cliente. Vendita, montaggio e riparazione.",
+    "Centri di montaggio teloni per camion Italia Coperta: sede ad Angri (SA) e Area Nord – Lombardia presso il cliente. Vendita e riparazione: trova il polo.",
   path: "/centri",
 });
 
@@ -17,24 +19,20 @@ export const metadata: Metadata = pageMeta({
 export default function CentriPage() {
   return (
     <main>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={jsonLdScriptProps(localBusinessSchema())}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={jsonLdScriptProps(
-          serviceSchema({
-            name: "Rete Centri Autorizzati Italia Coperta",
-            description:
-              "Vendita, montaggio e riparazione di teloni per camion presso i centri autorizzati Italia Coperta in tutta Italia.",
-          }),
-        )}
+      <JsonLd
+        data={serviceSchema({
+          name: "Rete Centri Autorizzati Italia Coperta",
+          serviceType: "Montaggio teloni per camion",
+          description:
+            "Vendita, montaggio e riparazione di teloni per camion presso i centri autorizzati Italia Coperta: sede di Angri (SA) e Area Nord – Lombardia con interventi presso il cliente.",
+          path: "/centri",
+        })}
       />
 
       {/* hero */}
       <section className="border-b border-white/[0.06] bg-navy px-6 py-20 md:px-10">
         <div className="mx-auto max-w-6xl text-center">
+          <Breadcrumbs path="/centri" className="flex justify-center" />
           <SectionKicker label="Presenti in tutta Italia" center />
           <h1 className="font-display text-4xl font-bold uppercase leading-none text-avorio md:text-6xl">
             Centri Autorizzati Italia Coperta
@@ -51,6 +49,44 @@ export default function CentriPage() {
       <section className="border-b border-white/[0.06] bg-ink-soft px-6 py-20 md:px-10">
         <div className="mx-auto max-w-6xl">
           <CentriExplorer />
+        </div>
+      </section>
+
+      {/* testo: come funziona la rete */}
+      <section className="bg-ink-soft px-6 pb-4 pt-4 md:px-10">
+        <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2">
+          <div>
+            <h2 className="font-display text-2xl font-bold uppercase leading-tight text-avorio md:text-3xl">
+              Montaggio teloni per camion vicino a te
+            </h2>
+            <p className="mt-5 text-[16px] leading-[1.7] text-avorio/80">
+              I centri Italia Coperta sono i punti dove vendiamo, montiamo e ripariamo i{" "}
+              <Link href="/settori/teloni-automezzi" className="text-primary-on-dark underline underline-offset-2 hover:text-avorio">
+                teloni per camion
+              </Link>{" "}
+              prodotti da Di Riso Teloni. Ad Angri (SA) c&apos;è la sede principale con produzione, vendita, riparazione e
+              gestione del configuratore; nell&apos;Area Nord – Lombardia interveniamo presso il cliente per vendita,
+              montaggio e riparazione.
+            </p>
+          </div>
+          <div>
+            <h2 className="font-display text-2xl font-bold uppercase leading-tight text-avorio md:text-3xl">
+              Fuori da queste zone?
+            </h2>
+            <p className="mt-5 text-[16px] leading-[1.7] text-avorio/80">
+              Veniamo noi da te: rilievo misure gratuito e montaggio sul tuo mezzo in tutta Italia. Nel configuratore scegli
+              &laquo;Altro punto in Italia&raquo; e ti assegniamo il polo più vicino; per un intervento su un telo danneggiato
+              puoi prenotare la{" "}
+              <Link href="/riparazione-rapida" className="text-primary-on-dark underline underline-offset-2 hover:text-avorio">
+                riparazione rapida
+              </Link>{" "}
+              o scriverci dalla pagina{" "}
+              <Link href="/contatti" className="text-primary-on-dark underline underline-offset-2 hover:text-avorio">
+                contatti
+              </Link>
+              .
+            </p>
+          </div>
         </div>
       </section>
 

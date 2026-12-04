@@ -12,26 +12,20 @@ import { CentriMapPreview } from "@/components/home/CentriMapPreview";
 import { Finanziamento } from "@/components/home/Finanziamento";
 import { Recensioni } from "@/components/home/Recensioni";
 import { CiHannoScelto } from "@/components/home/CiHannoScelto";
-import { organizationSchema, localBusinessSchema, jsonLdScriptProps } from "@/lib/seo/schema";
 
 export const metadata: Metadata = pageMeta({
-  title: "Teli per bilico e teloni per camion dal 1950 — Di Riso Teloni",
+  // Il title della home inizia con il marchio (ricerche "di riso teloni").
+  title: "Di Riso Teloni — Teloni per camion e teli per bilico dal 1950",
   description:
-    "Teli per bilico e teloni per camion su misura dal 1950. Veniamo noi da te in tutta Italia: rilievo misure e montaggio sul tuo mezzo. Sede ad Angri (SA).",
+    "Teloni per camion e teli per bilico su misura dal 1950. Rilievo misure e montaggio in tutta Italia, produzione ad Angri (SA). Chiedi un preventivo gratuito.",
   path: "/",
+  absoluteTitle: true,
 });
 
 export default function HomePage() {
   return (
+    // Organization/LocalBusiness + WebSite arrivano dal layout (su tutte le pagine).
     <main>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={jsonLdScriptProps(organizationSchema())}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={jsonLdScriptProps(localBusinessSchema())}
-      />
       <HeroSequence />
       <StatsBand />
       <ServizioItalia />

@@ -4,14 +4,15 @@ import { CENTRI_ATTIVI, POLI } from "@/lib/centri";
 import Link from "next/link";
 import Image from "next/image";
 import { SectionKicker } from "@/components/SectionKicker";
-import { organizationSchema, jsonLdScriptProps } from "@/lib/seo/schema";
+import { aboutPageSchema } from "@/lib/seo/schema";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 
-export const metadata: Metadata = pageMeta({
-  title: "Azienda — Di Riso Teloni, dal 1950 e terza generazione",
-  description:
-    "La storia di Di Riso Teloni dal 1950: tre generazioni, dal telo cucito a mano al digital printing. Sede ad Angri (SA) e Area Nord – Lombardia.",
-  path: "/azienda",
-});
+const TITLE = "Chi siamo: teloni dal 1950, terza generazione";
+const DESCRIPTION =
+  "Di Riso Teloni dal 1950: tre generazioni della stessa famiglia, dal telo cucito a mano alla stampa digitale. Sede ad Angri (SA). Scopri la nostra storia.";
+
+export const metadata: Metadata = pageMeta({ title: TITLE, description: DESCRIPTION, path: "/azienda" });
 
 const TIMELINE = [
   {
@@ -55,14 +56,12 @@ const VALORI = [
 export default function AziendaPage() {
   return (
     <main>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={jsonLdScriptProps(organizationSchema())}
-      />
+      <JsonLd data={aboutPageSchema("/azienda", TITLE, DESCRIPTION)} />
 
       {/* hero */}
       <section className="border-b border-white/[0.06] bg-navy px-6 py-20 md:px-10">
         <div className="mx-auto max-w-6xl">
+          <Breadcrumbs path="/azienda" />
           <SectionKicker label="Dal 1950 · Terza generazione" />
           <h1 className="max-w-3xl font-display text-4xl font-bold uppercase leading-[0.98] text-avorio md:text-6xl">
             Tre generazioni di teli, una sola famiglia

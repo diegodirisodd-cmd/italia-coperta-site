@@ -23,6 +23,13 @@ export type Settore = {
   images?: { src: string; alt: string }[];
   /** Where the final CTA points and its label. */
   cta: { href: "/preventivo" | "/configuratore"; label: string };
+  /** serviceType dello schema Service (keyword del servizio). */
+  serviceType: string;
+  /** Sezioni di approfondimento dopo il corpo: H2 + paragrafi (+ elenco opzionale).
+   *  I paragrafi possono contenere link interni in HTML. */
+  sections?: { h2: string; paragraphs: string[]; list?: { t: string; d: string }[] }[];
+  /** FAQ visibili in pagina (stessi dati del FAQPage JSON-LD). */
+  faq?: { question: string; answer: string }[];
 };
 
 // All 6 sectors are real Di Riso lines of business (brief Fase 2). Copy is
@@ -30,19 +37,20 @@ export type Settore = {
 export const SETTORI: Settore[] = [
   {
     slug: "teloni-automezzi",
-    h1: "Teloni per automezzi: motrici, rimorchi e centinati",
+    h1: "Teloni per camion su misura: bilici, motrici, rimorchi e centinati",
     cardTitle: "Teloni per automezzi",
-    tagline: "Teloni su misura per bilici, motrici, rimorchi e furgoni centinati.",
-    metaTitle: "Teloni per automezzi su misura — motrici, rimorchi, centinati",
+    tagline: "Teloni per camion su misura per bilici, motrici, rimorchi e furgoni centinati.",
+    metaTitle: "Teloni per camion su misura e teli centinati",
     metaDescription:
-      "Teloni per camion su misura dal 1950: motrici, rimorchi, bilici e centinati. Produzione propria, montaggio e riparazione ad Angri e Area Nord.",
+      "Teloni per camion su misura dal 1950: teli laterali per bilico, centinati, motrici e rimorchi. Rilievo misure e montaggio in tutta Italia. Chiedi un preventivo.",
+    serviceType: "Teloni per camion su misura",
     photoCaption: "Foto reale: telone centinato montato su semirimorchio — da inserire",
     image: "/images/settori/teloni-automezzi.jpg",
-    imageAlt: "Teloni per automezzi Di Riso Teloni — cinghie e fibbie di tensionamento su telone",
+    imageAlt: "Telone per camion Di Riso Teloni: cinghie e fibbie di tensionamento sul telo laterale",
     body: [
       "Il telone di un automezzo lavora ogni giorno: sole, pioggia, vento a 100 all'ora, carico e scarico continui. Per questo dal 1950 costruiamo teloni per camion pensati per durare, non per essere sostituiti dopo una stagione. Ogni telo nasce su misura del tuo mezzo — motrice, rimorchio, bilico o furgone centinato — con il PVC spalmato che scegliamo in base al tipo di trasporto e alle sollecitazioni reali della tua tratta.",
       "Realizziamo teloni per centinati alla francese e a soffietto, cappotte ad archi, teli tetto scorrevoli, sponde laterali e teli fissi ad alta tenuta. Curiamo i dettagli che fanno la differenza sul lavoro: occhielli rinforzati in acciaio inox che non saltano, cinghie e tenditori robusti, bande rifrangenti a norma, angoli e cuciture ad alta frequenza dove il telo lavora di più. Se serve, integriamo tasche portadocumenti e rinforzi antivento.",
-      "La differenza rispetto a chi rivende teli di terzi è che qui il telo lo produciamo noi: controlliamo materiale, misure e finiture, e se un domani serve una riparazione o una modifica sappiamo esattamente com'è fatto. Il montaggio lo facciamo direttamente nella nostra sede di Angri (SA) oppure presso di te nell'Area Nord – Lombardia, così il tuo mezzo resta fermo il meno possibile.",
+      "La differenza rispetto a chi rivende teli di terzi è che qui il telo lo produciamo noi: controlliamo materiale, misure e finiture, e se un domani serve una riparazione o una modifica sappiamo esattamente com'è fatto. Il montaggio lo facciamo nella nostra sede di Angri (SA) oppure direttamente presso di te, in tutta Italia, così il tuo mezzo resta fermo il meno possibile.",
       "Ogni telone è coperto da garanzia sui materiali PVC e da assistenza in tutta Italia: se hai un problema in viaggio, scrivici su WhatsApp e organizziamo l'intervento. Per gli strappi e i fori improvvisi mettiamo a disposizione anche il servizio di riparazione rapida, con prenotazione online.",
       "Non sai da dove partire? Con il configuratore costruisci la richiesta passo passo — mezzo, tipo di telo, misura ed extra — e ricevi un preventivo su misura senza impegno.",
     ],
@@ -53,15 +61,110 @@ export const SETTORI: Settore[] = [
       "Garanzia materiali PVC + assistenza su tutto il territorio",
     ],
     cta: { href: "/configuratore", label: "Configura il tuo telone" },
+    sections: [
+      {
+        h2: "Teloni per ogni tipo di camion",
+        paragraphs: [
+          "Ogni mezzo ha una sagoma diversa e un modo diverso di caricare e scaricare: per questo non esistono teloni per camion \"standard\". Realizziamo il telo sulle misure reali del tuo veicolo, che si tratti di un singolo mezzo o di una flotta.",
+        ],
+        list: [
+          { t: "Bilico e semirimorchio centinato", d: "Motrice e semirimorchio con telone ad archi apribile a soffietto: teli laterali per bilico, telo tetto e telo posteriore." },
+          { t: "Motrice telonata", d: "Camion rigido con cabina e cassone telonato, dal telo completo alla sola sponda laterale." },
+          { t: "Rimorchio telonato", d: "Rimorchio con timone e corpo telonato, abbinabile alla motrice con la stessa finitura." },
+          { t: "Semirimorchio collo d'oca", d: "Pianale ribassato per trasporti eccezionali: il telo segue la sagoma del mezzo." },
+          { t: "Furgone centinato", d: "Furgone leggero con cassone centinato e telo su misura." },
+          { t: "Mezzi speciali", d: "Se il tuo mezzo non è in elenco lo descrivi nel configuratore, anche con le foto." },
+        ],
+      },
+      {
+        h2: "Materiali: PVC spalmato, colori e finiture",
+        paragraphs: [
+          "Lavoriamo PVC spalmato in diverse grammature e scegliamo quella giusta in base al tipo di trasporto: per chi ha bisogno di più resistenza è disponibile il PVC ad alta grammatura. Ogni anno lavoriamo circa 70.000 m² di PVC, tagliati, saldati e cuciti su misura.",
+          "Il telo può essere bianco, grigio chiaro o scuro, nero, blu, blu navy, rosso, verde, giallo o beige, oppure in un colore personalizzato da definire insieme. La finitura può essere lucida od opaca, in tinta unita, con il logo aziendale o con una grafica stampata in digitale: per la pubblicità su strada c'è la linea dei <a href=\"/settori/teloni-pubblicitari\">teloni pubblicitari per camion</a>.",
+          "Dove il telo lavora di più si possono aggiungere saldature e cuciture rinforzate e una bordatura perimetrale, così gli angoli e i bordi reggono anche a carico e scarico continui.",
+        ],
+      },
+      {
+        h2: "Tenditori, cricchetti e accessori",
+        paragraphs: [
+          "Un buon telone è fatto anche dei suoi fissaggi. Su richiesta completiamo il telo con occhielli, cinghie verticali e longitudinali, cricchetti, tenditori inox e ganci, carrucole di scorrimento, rinforzi su piantoni e travetti-compassi e bande riflettenti lineari o angolari.",
+          "Se ti serve solo un ricambio per il fissaggio del carico trovi il <a href=\"/negozio/tenditore-cricchetto\">tenditore a cricchetto da 9 m</a> acquistabile online.",
+        ],
+      },
+      {
+        h2: "Rilievo misure e montaggio in tutta Italia",
+        paragraphs: [
+          "Il camion non deve venire da noi: veniamo dove si trova il tuo mezzo, prendiamo le misure, produciamo il telo nella sede di Angri (SA) e torniamo a montarlo sul posto. Il rilievo misure è gratuito in tutta Italia. Puoi anche portare il mezzo in sede ad Angri, mentre nell'Area Nord – Lombardia interveniamo presso il cliente.",
+          "Nel rilievo misuriamo lunghezza e altezza del telo, larghezza del mezzo, altezza da terra, numero di centine o piantoni, travetti del tetto e tipo di chiusura posteriore. Se preferisci prendere le misure da solo puoi inserirle nel <a href=\"/configuratore\">configuratore</a> e allegare le foto del mezzo e del telo attuale. Su richiesta smontiamo e smaltiamo anche il vecchio telo, oppure prepariamo il materiale pronto per la spedizione.",
+        ],
+      },
+      {
+        h2: "Riparare o sostituire il telone?",
+        paragraphs: [
+          "Non sempre un telo danneggiato va rifatto. Strappi e fori, occhielli e cinghie saltate e cuciture aperte si riparano con saldatura ad alta frequenza e PVC compatibile con il telo originale: con la <a href=\"/riparazione-rapida\">riparazione rapida</a> uno strappo richiede in genere circa 45 minuti e la sostituzione di un telo tetto circa 2 ore (tempi indicativi, confermati alla prenotazione).",
+          "Se il danno è troppo esteso o il telo è arrivato a fine vita te lo diciamo subito, prima di intervenire, e ti prepariamo il preventivo per il telone nuovo. Per orientarti tra le diverse soluzioni c'è anche la nostra <a href=\"/guida-teloni\">guida ai tipi di teloni per camion</a>.",
+        ],
+      },
+      {
+        h2: "Perché Di Riso Teloni, dal 1950",
+        paragraphs: [
+          "Facciamo teloni dal 1950: prima cuciti a mano, poi con la saldatura ad alta frequenza introdotta dalla seconda generazione, oggi con la stampa digitale e l'installazione moderna guidate da Domenico e Diego Di Riso, la terza generazione della famiglia.",
+          "Il telo lo produciamo noi, non lo rivendiamo: per questo diamo garanzia sui materiali PVC e sappiamo ripararlo anche dopo anni. Alcuni esempi sono nella pagina dei <a href=\"/lavori\">lavori realizzati</a>, con teli laterali personalizzati per aziende di trasporto e logistica.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Quanto costa un telone per camion su misura?",
+        answer:
+          "Dipende dal mezzo, dal tipo di telo, dalle misure, dal colore e dagli accessori scelti. Il preventivo è gratuito e senza impegno: puoi richiederlo dal configuratore online, dal form preventivo o su WhatsApp.",
+      },
+      {
+        question: "Venite voi a prendere le misure del mezzo?",
+        answer:
+          "Sì. Il rilievo misure è gratuito in tutta Italia: veniamo dove si trova il tuo mezzo. In alternativa puoi venire nella sede di Angri (SA); nell'Area Nord – Lombardia interveniamo presso il cliente.",
+      },
+      {
+        question: "Per quali mezzi realizzate i teloni?",
+        answer:
+          "Bilici e semirimorchi centinati, motrici telonate, rimorchi telonati, furgoni centinati e semirimorchi collo d'oca. Per i mezzi speciali basta descriverli nel configuratore, anche con le foto.",
+      },
+      {
+        question: "Posso avere il telone con il logo della mia azienda?",
+        answer:
+          "Sì: applichiamo il logo o stampiamo in digitale la grafica direttamente sul PVC. Nella pagina dei lavori realizzati trovi teli laterali con logo e contatti fatti per aziende di trasporto e logistica.",
+      },
+      {
+        question: "Di che colore può essere il telone?",
+        answer:
+          "Bianco, grigio chiaro, grigio scuro, nero, blu, blu navy, rosso, verde, giallo o beige, con finitura lucida od opaca. Si può anche scegliere un colore personalizzato o definirlo insieme a un consulente.",
+      },
+      {
+        question: "Montate voi il telone sul camion?",
+        answer:
+          "Sì. Il montaggio lo facciamo sul posto, dove lavora il mezzo, oppure nella sede di Angri. Su richiesta smontiamo e smaltiamo anche il vecchio telo.",
+      },
+      {
+        question: "Conviene riparare o sostituire il telone?",
+        answer:
+          "Strappi, fori, occhielli e cuciture si riparano quasi sempre, con saldatura ad alta frequenza. Se il danno è troppo esteso te lo diciamo prima di intervenire e ti proponiamo il telo nuovo.",
+      },
+      {
+        question: "Ho il mezzo fermo: potete intervenire con urgenza?",
+        answer:
+          "Nel configuratore puoi indicare l'urgenza, fino a \"mezzo fermo\". Per strappi e piccoli danni c'è la riparazione rapida su prenotazione, con conferma anche in giornata per le urgenze.",
+      },
+    ],
   },
   {
     slug: "tensostrutture-industriali",
-    h1: "Tensostrutture industriali su misura",
+    h1: "Teloni per tensostrutture industriali su misura",
     cardTitle: "Tensostrutture industriali",
     tagline: "Coperture e capannoni in telo per stoccaggio, produzione e logistica.",
-    metaTitle: "Tensostrutture industriali su misura in PVC — dal 1950",
+    metaTitle: "Teloni per tensostrutture e capannoni in PVC",
     metaDescription:
-      "Tensostrutture industriali su misura: capannoni in telo e coperture in PVC ad alta resistenza per stoccaggio e logistica. Dal 1950.",
+      "Teloni per tensostrutture industriali su misura: capannoni in telo e coperture in PVC ad alta resistenza per stoccaggio e logistica. Richiedi un sopralluogo.",
+    serviceType: "Teloni per tensostrutture",
     photoCaption: "Foto reale: tensostruttura industriale / capannone in telo — da inserire",
     image: "/images/settori/tensostrutture-industriali.jpg",
     imageAlt:
@@ -83,12 +186,13 @@ export const SETTORI: Settore[] = [
   },
   {
     slug: "coperture-pvc",
-    h1: "Coperture in PVC su misura",
+    h1: "Teli in PVC su misura per coperture tecniche",
     cardTitle: "Coperture in PVC",
     tagline: "Teli tecnici per proteggere merci, cantieri e stoccaggio all'aperto.",
-    metaTitle: "Coperture in PVC su misura — teli tecnici di protezione",
+    metaTitle: "Teli in PVC su misura: coperture tecniche",
     metaDescription:
-      "Coperture in PVC su misura: teli tecnici per protezione merci, cantieri, macchinari e stoccaggio all'aperto. Materiali ad alta tenuta, dal 1950.",
+      "Teli in PVC su misura per proteggere merci, cantieri, macchinari e stoccaggio all'aperto. Tutte le grammature, colore a scelta. Chiedi un preventivo gratuito.",
+    serviceType: "Teli in PVC su misura",
     photoCaption: "Foto reale: telo tecnico in PVC su bancali / cantiere — da inserire",
     image: "/images/settori/coperture-pvc.jpg",
     imageAlt:
@@ -110,12 +214,13 @@ export const SETTORI: Settore[] = [
   },
   {
     slug: "teloni-pubblicitari",
-    h1: "Teloni pubblicitari per mezzi (Dodi Branding)",
+    h1: "Teloni pubblicitari per camion (Dodi Branding)",
     cardTitle: "Teloni pubblicitari",
     tagline: "Il tuo camion diventa un cartellone: stampa digitale su telo, con Dodi Branding.",
-    metaTitle: "Teloni pubblicitari per camion — stampa digitale | Dodi Branding",
+    metaTitle: "Teloni pubblicitari per camion: stampa su PVC",
     metaDescription:
-      "Teloni pubblicitari per camion: stampa digitale su PVC ad alta definizione. Trasforma la flotta in pubblicità con Dodi Branding, dal 1950.",
+      "Teloni pubblicitari per camion con stampa digitale HD su PVC: il tuo mezzo diventa un cartellone in movimento, con Dodi Branding. Chiedi un preventivo.",
+    serviceType: "Teloni pubblicitari per camion",
     photoCaption: "Foto reale: telone camion con grafica pubblicitaria stampata — da inserire",
     image: "/images/settori/teloni-pubblicitari-climaconvenienza.jpg",
     imageAlt:
@@ -137,12 +242,13 @@ export const SETTORI: Settore[] = [
   },
   {
     slug: "gazebo-pergole",
-    h1: "Gazebo e pergole in telo",
+    h1: "Teli per gazebo e pergole su misura",
     cardTitle: "Gazebo e pergole",
     tagline: "Coperture in telo per esterni, eventi e attività commerciali.",
-    metaTitle: "Gazebo e pergole in telo su misura — coperture per esterni",
+    metaTitle: "Teli per gazebo e pergole su misura",
     metaDescription:
-      "Gazebo e pergole in telo su misura: coperture per dehors, eventi, cortili e attività commerciali. Teli in PVC resistenti e su misura, dal 1950.",
+      "Teli per gazebo e pergole su misura: coperture e chiusure laterali in PVC per dehors, cortili ed eventi, anche con logo. Chiedi un preventivo gratuito.",
+    serviceType: "Teli per gazebo e pergole",
     photoCaption: "Foto reale: pergola / gazebo con copertura in telo su misura — da inserire",
     image: "/images/settori/tettoia-pergola-gazebo.jpg",
     imageAlt: "Tettoia in legno con copertura su misura Di Riso Teloni — cantiere pergola vista d'insieme",
@@ -169,12 +275,13 @@ export const SETTORI: Settore[] = [
   },
   {
     slug: "coperture-civili",
-    h1: "Coperture civili: piscine e terrazzi",
+    h1: "Coperture civili: teli per piscine e terrazzi",
     cardTitle: "Coperture civili",
     tagline: "Teli su misura per piscine, terrazzi e spazi privati.",
-    metaTitle: "Coperture civili in telo — piscine e terrazzi su misura",
+    metaTitle: "Teli per piscine e terrazzi su misura",
     metaDescription:
-      "Coperture civili su misura: teli per piscine, terrazzi e spazi privati in PVC resistente. Protezione e durata con la qualità Di Riso, dal 1950.",
+      "Teli di copertura su misura per piscine, terrazzi e spazi privati, in PVC resistente con perimetro tensionato. Dicci le misure e chiedi un preventivo gratuito.",
+    serviceType: "Teli di copertura per piscine e terrazzi",
     photoCaption: "Foto reale: copertura in telo per piscina / terrazzo — da inserire",
     image: "/images/settori/coperture-civili.jpg",
     imageAlt:

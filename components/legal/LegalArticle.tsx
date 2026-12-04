@@ -1,19 +1,24 @@
 import type { ReactNode } from "react";
 import { SectionKicker } from "@/components/SectionKicker";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 
 /** Shared layout for the legal pages (privacy, cookie policy) with real content. */
 export function LegalArticle({
   title,
   lastUpdated,
+  path,
   children,
 }: {
   title: string;
   lastUpdated: string;
+  /** Percorso della pagina, per la breadcrumb (lib/seo/pages.ts). */
+  path?: string;
   children: ReactNode;
 }) {
   return (
     <main className="bg-ink-soft px-6 py-24 md:px-10">
       <div className="mx-auto max-w-3xl">
+        {path && <Breadcrumbs path={path} />}
         <SectionKicker label="Note legali" />
         <h1 className="font-display text-4xl font-bold uppercase leading-none text-avorio md:text-5xl">
           {title}

@@ -49,6 +49,25 @@ export default function NotFound() {
             Scrivici su WhatsApp
           </a>
         </div>
+        <nav aria-label="Pagine utili" className="mt-12 border-t border-avorio/10 pt-8">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary-on-dark">Forse cercavi</span>
+          <ul className="mt-4 grid gap-x-8 gap-y-2 text-[15px] sm:grid-cols-2">
+            {[
+              { href: "/settori/teloni-automezzi", t: "Teloni per camion su misura" },
+              { href: "/riparazione-rapida", t: "Riparazione teloni" },
+              { href: "/lavori", t: "Lavori realizzati" },
+              { href: "/guida-teloni", t: "Guida ai teloni per camion" },
+              { href: "/settori", t: "Tutti i settori" },
+              { href: "/contatti", t: "Contatti" },
+            ].map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="text-avorio/80 underline-offset-2 hover:text-avorio hover:underline">
+                  {l.t}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </main>
   );

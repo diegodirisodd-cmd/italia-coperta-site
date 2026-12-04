@@ -1,94 +1,156 @@
 /**
- * Typed JSON-LD builders shared across pages. Render with:
- *   <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+ * Builder dei dati strutturati (JSON-LD) condivisi dal sito.
+ * Si renderizzano con <JsonLd data={...} /> (components/seo/JsonLd.tsx).
+ *
+ * Regole:
+ * - Nessun dato inventato: ogni valore viene da lib/site.ts, lib/settori.ts,
+ *   lib/lavori.ts, data/reviews.ts o dalle pagine legali. Dove un dato manca c'è
+ *   un "TODO DIEGO" e il campo NON viene emesso.
+ * - Niente aggregateRating/review autoreferenziali sul LocalBusiness: Google le
+ *   ignora o le considera spam per le recensioni "self-serving".
+ * - L'organizzazione ha un @id stabile (#organization): tutte le altre entità
+ *   (WebSite, Service, Product, pagine) la richiamano per riferimento.
  */
 
 import { AZIENDA, EMAIL, TEL_DISPLAY } from "@/lib/site";
+import { googleReviewUrl } from "@/data/reviews";
+import { SITE_URL, absoluteUrl, type Crumb } from "@/lib/seo/pages";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.dirisoteloni1950.com";
 const TEL_E164 = `+${TEL_DISPLAY.replace(/\D/g, "")}`;
+export const ORG_ID = `${SITE_URL}/#organization`;
+export const WEBSITE_ID = `${SITE_URL}/#website`;
+const orgRef = { "@id": ORG_ID };
 
-type PostalAddress = {
-  "@type": "PostalAddress";
-  streetAddress: string;
-  addressLocality: string;
-  addressRegion: string;
-  postalCode?: string;
-  addressCountry: string;
-};
+/**
+ * Profili ufficiali del marchio. Oggi nel codice c'è solo il profilo Google
+ * (link recensioni).
+ * TODO DIEGO: aggiungere qui i link reali di Facebook, Instagram, TikTok,
+ * YouTube, LinkedIn e della scheda Google Business (URL maps.google / g.page).
+ */
+const SAME_AS: string[] = [googleReviewUrl];
 
-export function organizationSchema() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Di Riso Teloni",
-    alternateName: "Italia Coperta",
-    url: SITE_URL,
-    // /logo.png never existed; the 512px brand icon is the real square logo.
-    logo: `${SITE_URL}/icon-512.png`,
-    foundingDate: "1950",
-    slogan: "Italia Coperta",
-    legalName: AZIENDA.ragioneSociale,
-    vatID: `IT${AZIENDA.piva}`,
-    email: EMAIL,
-    telephone: TEL_E164,
-  };
-}
-
-const angriAddress: PostalAddress = {
+const ADDRESS_ANGRI = {
   "@type": "PostalAddress",
   streetAddress: "Via dei Goti 183",
   addressLocality: "Angri",
   addressRegion: "SA",
   postalCode: "84012",
   addressCountry: "IT",
-};
+} as const;
 
-// NB: Angri is the only physical sede with a street address, so it is the only
-// one carrying a full PostalAddress. Lombardia is a coverage area (no fixed
-// address) and is mentioned by name in the description text only.
-
-export function localBusinessSchema() {
+/**
+ * Organization + LocalBusiness in un unico nodo, presente in tutte le pagine
+ * (dal layout). La sede con indirizzo è solo Angri: la Lombardia è un'area di
+ * copertura senza sede fissa e compare solo nella description.
+ *
+ * TODO DIEGO: orari di apertura (openingHoursSpecification) e coordinate (geo)
+ * non sono nel codice → campi non emessi. Le fasce "mattina 8–13 / pomeriggio
+ * 14–18" di lib/riparazione.ts sono fasce di prenotazione, NON orari di sede.
+ */
+export function organizationNode() {
   return {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "@id": `${SITE_URL}/#organization`,
+    "@type": ["Organization", "LocalBusiness"],
+    "@id": ORG_ID,
     name: "Di Riso Teloni",
-    alternateName: "Italia Coperta",
-    url: SITE_URL,
-    foundingDate: "1950",
+    alternateName: ["Italia Coperta", "DiRiso Teloni", "Di Riso Teloni 1950"],
+    legalName: AZIENDA.ragioneSociale,
     description:
-      "Teloni per camion su misura dal 1950 — bilici, motrici, rimorchi e furgoni centinati. Terza generazione, sede ad Angri (SA) e Area Nord – Lombardia con interventi presso il cliente.",
-    address: angriAddress,
+      "Teloni per camion e teli per bilico su misura dal 1950: produzione propria ad Angri (SA), rilievo misure e montaggio in tutta Italia, Area Nord – Lombardia con interventi presso il cliente. Terza generazione della famiglia Di Riso.",
+    slogan: "Il telo che copre l'Italia",
+    foundingDate: "1950",
+    url: SITE_URL,
+    logo: [
+      { "@type": "ImageObject", url: `${SITE_URL}/icon-512.png`, width: 512, height: 512 },
+      `${SITE_URL}/images/logo-diriso-teloni.svg`,
+    ],
+    image: [
+      `${SITE_URL}/images/home/bilico-diriso-strada.jpg`,
+      `${SITE_URL}/images/hero-telone-rosso.jpg`,
+    ],
     telephone: TEL_E164,
     email: EMAIL,
-    image: `${SITE_URL}/images/hero-telone-rosso.jpg`,
-    logo: `${SITE_URL}/icon-512.png`,
-    legalName: AZIENDA.ragioneSociale,
     vatID: `IT${AZIENDA.piva}`,
-    areaServed: { "@type": "Country", name: "Italia" },
-    location: [
-      {
-        "@type": "Place",
-        name: "Di Riso Teloni — Sede principale, Angri (SA)",
-        address: angriAddress,
-      },
-    ],
+    address: ADDRESS_ANGRI,
+    areaServed: { "@type": "Country", name: "Italia", identifier: "IT" },
+    hasMap: googleReviewUrl,
+    sameAs: SAME_AS,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      telephone: TEL_E164,
+      email: EMAIL,
+      areaServed: "IT",
+      availableLanguage: "it",
+    },
+  };
+}
+
+export function websiteNode() {
+  return {
+    "@type": "WebSite",
+    "@id": WEBSITE_ID,
+    url: SITE_URL,
+    name: "Di Riso Teloni",
+    alternateName: "Italia Coperta",
+    inLanguage: "it-IT",
+    publisher: orgRef,
+  };
+}
+
+/** Grafo del layout: organizzazione + sito, su ogni pagina. */
+export function siteGraph() {
+  return { "@context": "https://schema.org", "@graph": [organizationNode(), websiteNode()] };
+}
+
+/** Pagina "Chi siamo" e pagina contatti: puntano all'organizzazione. */
+export function aboutPageSchema(path: string, name: string, description: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "@id": `${absoluteUrl(path)}#webpage`,
+    url: absoluteUrl(path),
+    name,
+    description,
+    inLanguage: "it-IT",
+    isPartOf: { "@id": WEBSITE_ID },
+    about: orgRef,
+    mainEntity: orgRef,
+  };
+}
+
+export function contactPageSchema(path: string, name: string, description: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "@id": `${absoluteUrl(path)}#webpage`,
+    url: absoluteUrl(path),
+    name,
+    description,
+    inLanguage: "it-IT",
+    isPartOf: { "@id": WEBSITE_ID },
+    about: orgRef,
+    mainEntity: orgRef,
   };
 }
 
 export function serviceSchema(opts: {
   name: string;
   description: string;
-  areaServed?: string;
+  serviceType: string;
+  path: string;
+  image?: string;
 }) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    provider: { "@type": "LocalBusiness", "@id": `${SITE_URL}/#organization`, name: "Di Riso Teloni" },
+    "@id": `${absoluteUrl(opts.path)}#service`,
     name: opts.name,
+    serviceType: opts.serviceType,
     description: opts.description,
-    areaServed: opts.areaServed ?? "IT",
+    url: absoluteUrl(opts.path),
+    ...(opts.image ? { image: `${SITE_URL}${opts.image}` } : {}),
+    provider: orgRef,
+    areaServed: { "@type": "Country", name: "Italia", identifier: "IT" },
   };
 }
 
@@ -99,22 +161,22 @@ export function faqPageSchema(items: { question: string; answer: string }[]) {
     mainEntity: items.map((item) => ({
       "@type": "Question",
       name: item.question,
-      acceptedAnswer: { "@type": "Answer", text: item.answer },
+      // Le risposte possono contenere <strong>: in JSON-LD solo testo.
+      acceptedAnswer: { "@type": "Answer", text: item.answer.replace(/<[^>]+>/g, "") },
     })),
   };
 }
 
-/** Breadcrumb trail. `items` excludes Home, which is always prepended. */
-export function breadcrumbSchema(items: { name: string; path: string }[]) {
-  const trail = [{ name: "Home", path: "/" }, ...items];
+/** BreadcrumbList dalla catena di lib/seo/pages.ts (deve combaciare con quella visibile). */
+export function breadcrumbSchema(trail: Crumb[]) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: trail.map((item, i) => ({
+    itemListElement: trail.map((c, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      name: item.name,
-      item: `${SITE_URL}${item.path === "/" ? "" : item.path}`,
+      name: c.name,
+      item: absoluteUrl(c.path),
     })),
   };
 }
@@ -125,25 +187,77 @@ export function productSchema(opts: {
   path: string;
   images: string[];
   brand: string;
+  material: string;
+  color: string;
   price: number;
-  paymentUrl: string;
+  shippingCost: number;
 }) {
   return {
     "@context": "https://schema.org",
     "@type": "Product",
+    "@id": `${absoluteUrl(opts.path)}#product`,
     name: opts.name,
     description: opts.description,
     image: opts.images.map((src) => `${SITE_URL}${src}`),
     brand: { "@type": "Brand", name: opts.brand },
-    url: `${SITE_URL}${opts.path}`,
+    material: opts.material,
+    color: opts.color,
+    url: absoluteUrl(opts.path),
+    // TODO DIEGO: codice prodotto (sku) / GTIN-EAN se presente sulla confezione.
     offers: {
       "@type": "Offer",
+      url: absoluteUrl(opts.path),
       price: opts.price.toFixed(2),
       priceCurrency: "EUR",
       availability: "https://schema.org/InStock",
-      url: opts.paymentUrl,
-      seller: { "@id": `${SITE_URL}/#organization` },
+      itemCondition: "https://schema.org/NewCondition",
+      seller: orgRef,
+      shippingDetails: {
+        "@type": "OfferShippingDetails",
+        shippingRate: { "@type": "MonetaryAmount", value: opts.shippingCost.toFixed(2), currency: "EUR" },
+        // TODO DIEGO: confermare che si spedisce solo in Italia e indicare i tempi
+        // di preparazione/consegna (deliveryTime) — non sono nel codice.
+        shippingDestination: { "@type": "DefinedRegion", addressCountry: "IT" },
+      },
+      // Dalle Condizioni d'uso (/condizioni, punto 4.3): recesso del consumatore
+      // entro 14 giorni dal ricevimento, spese di restituzione a carico del
+      // cliente, rimborso entro 14 giorni dal reso.
+      hasMerchantReturnPolicy: {
+        "@type": "MerchantReturnPolicy",
+        applicableCountry: "IT",
+        returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+        merchantReturnDays: 14,
+        returnMethod: "https://schema.org/ReturnByMail",
+        returnFees: "https://schema.org/ReturnFeesCustomerResponsibility",
+        merchantReturnLink: `${SITE_URL}/condizioni`,
+      },
     },
+  };
+}
+
+export function videoObjectSchema(opts: {
+  name: string;
+  description: string;
+  thumbnail: string;
+  contentUrl: string;
+  uploadDate: string;
+  durationSeconds: number;
+  width: number;
+  height: number;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: opts.name,
+    description: opts.description,
+    thumbnailUrl: `${SITE_URL}${opts.thumbnail}`,
+    contentUrl: `${SITE_URL}${opts.contentUrl}`,
+    uploadDate: opts.uploadDate,
+    duration: `PT${Math.round(opts.durationSeconds)}S`,
+    width: opts.width,
+    height: opts.height,
+    inLanguage: "it-IT",
+    publisher: orgRef,
   };
 }
 

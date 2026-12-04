@@ -15,6 +15,11 @@ export type Lavoro = {
   height: number;
   /** Video breve (mp4 H.264, senza audio, muto in loop). `image` fa da copertina. */
   video?: string;
+  /** Dati reali del video per VideoObject e sitemap video: data di pubblicazione
+   *  sul sito (commit che l'ha aggiunto) e durata letta con ffprobe. */
+  videoMeta?: { uploadDate: string; durationSeconds: number };
+  /** Poster del <video> in WebP (più leggero); `image` resta il JPG per sitemap e JSON-LD. */
+  poster?: string;
 };
 
 export const LAVORI: Lavoro[] = [
@@ -23,7 +28,9 @@ export const LAVORI: Lavoro[] = [
     titolo: "Telo tetto nuovo",
     descrizione: "Il nuovo telo tetto bianco steso su tutta la lunghezza del semirimorchio, con l'adesivo Di Riso Teloni sull'angolo.",
     image: "/images/lavori/telo-tetto-krone-poster.jpg",
+    poster: "/images/lavori/telo-tetto-krone-poster.webp",
     video: "/videos/telo-tetto-krone.mp4",
+    videoMeta: { uploadDate: "2026-11-13T18:14:30+01:00", durationSeconds: 16.1 },
     alt: "Video: telo tetto bianco nuovo montato su un semirimorchio blu, con adesivo Di Riso Teloni",
     width: 720,
     height: 1280,
@@ -63,7 +70,9 @@ export const LAVORI: Lavoro[] = [
     cliente: "Ragone Logistics Group",
     descrizione: "Più semirimorchi con teli laterali grigi e il logo Ragone Logistics Group.",
     image: "/images/lavori/ragone-logistics-poster.jpg",
+    poster: "/images/lavori/ragone-logistics-poster.webp",
     video: "/videos/ragone-logistics.mp4",
+    videoMeta: { uploadDate: "2026-11-13T18:21:31+01:00", durationSeconds: 12.5 },
     alt: "Video: semirimorchi con teli laterali grigi e logo Ragone Logistics Group",
     width: 720,
     height: 1280,

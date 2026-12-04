@@ -4,11 +4,12 @@ import Link from "next/link";
 import { SectionKicker } from "@/components/SectionKicker";
 import { RecensioniList } from "./RecensioniList";
 import { googleReviewUrl } from "@/data/reviews";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 
 export const metadata: Metadata = pageMeta({
-  title: "Recensioni clienti",
+  title: "Recensioni clienti sui nostri teloni",
   description:
-    "Leggi le recensioni dei clienti Di Riso Teloni su produzione, riparazione, personalizzazione e montaggio di teloni per camion e veicoli industriali.",
+    "Le recensioni Google dei clienti Di Riso Teloni su produzione, riparazione e montaggio di teloni per camion. Leggile e chiedi anche tu un preventivo.",
   path: "/recensioni",
 });
 
@@ -21,6 +22,7 @@ export default function RecensioniPage() {
     <main className="bg-ink-soft px-6 py-24 md:px-10">
       <div className="mx-auto max-w-6xl">
         <div className="max-w-2xl">
+          <Breadcrumbs path="/recensioni" />
           <SectionKicker label="La voce dei clienti" />
           <h1 className="font-display text-4xl font-bold uppercase leading-none text-avorio md:text-6xl">
             Recensioni clienti

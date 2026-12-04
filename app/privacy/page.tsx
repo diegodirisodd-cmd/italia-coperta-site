@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMeta({
 
 export default function PrivacyPage() {
   return (
-    <LegalArticle title="Privacy Policy" lastUpdated="30 novembre 2026">
+    <LegalArticle path="/privacy" title="Privacy Policy" lastUpdated="30 novembre 2026">
       <LegalSection heading="Titolare del trattamento">
         <p>{AZIENDA.ragioneSociale}</p>
         <p>Sede: {AZIENDA.sedeLegale}</p>

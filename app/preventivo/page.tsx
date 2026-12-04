@@ -4,11 +4,12 @@ import Link from "next/link";
 import { SectionKicker } from "@/components/SectionKicker";
 import { RichiestaForm } from "@/components/contatti/RichiestaForm";
 import { ProvaSociale } from "@/components/recensioni/ProvaSociale";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 
 export const metadata: Metadata = pageMeta({
-  title: "Richiedi un preventivo su misura — teloni e coperture",
+  title: "Preventivo teloni e coperture su misura",
   description:
-    "Preventivo gratuito e senza impegno per teloni per camion, tensostrutture e coperture su misura. Ti ricontattiamo con una proposta concreta.",
+    "Preventivo gratuito e senza impegno per teloni per camion, tensostrutture, coperture in PVC e gazebo su misura. Compila il form: ti ricontattiamo noi.",
   path: "/preventivo",
 });
 
@@ -24,6 +25,7 @@ export default function PreventivoPage() {
       {/* hero */}
       <section className="border-b border-white/[0.06] bg-navy px-6 py-20 md:px-10">
         <div className="mx-auto max-w-6xl">
+          <Breadcrumbs path="/preventivo" />
           <SectionKicker label="Senza impegno" />
           <h1 className="max-w-3xl font-display text-4xl font-bold uppercase leading-[0.98] text-avorio md:text-6xl">
             Richiedi un preventivo su misura

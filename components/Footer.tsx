@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { AZIENDA, EMAIL, WHATSAPP_DISPLAY, waLink } from "@/lib/site";
-import { CENTRI_ATTIVI, POLI } from "@/lib/centri";
+import { POLI } from "@/lib/centri";
+import { SETTORI } from "@/lib/settori";
 
 export function Footer() {
   return (
     <footer className="border-t border-primary/20 bg-navy-black px-6 pb-28 pt-14 md:px-10 md:pb-10">
-      <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-6xl gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <div className="mb-4 flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -29,28 +30,28 @@ export function Footer() {
             </a>
           </div>
         </div>
-        <div>
-          <span className="mb-4 block text-[11px] font-semibold uppercase tracking-[0.2em] text-primary-on-dark">I nostri {POLI}</span>
-          <div className="flex flex-col text-sm leading-loose text-avorio/75">
-            {CENTRI_ATTIVI.map((c) => (
-              <Link key={c.id} href="/centri" className="no-underline">
-                {c.citta} · {c.tipo.toLowerCase()}
-              </Link>
-            ))}
-          </div>
-        </div>
-        <div>
-          <span className="mb-4 block text-[11px] font-semibold uppercase tracking-[0.2em] text-primary-on-dark">Servizi</span>
-          <div className="text-sm leading-loose text-avorio/75">
-            <Link href="/configuratore" className="no-underline">Teloni su misura</Link><br />
-            <Link href="/configuratore" className="no-underline">Configuratore online</Link><br />
-            <Link href="/lavori" className="no-underline">Lavori realizzati</Link><br />
-            <Link href="/guida-teloni" className="no-underline">Guida ai teloni</Link><br />
-            <Link href="/riparazione-rapida" className="no-underline">Riparazione rapida</Link><br />
-            <Link href="/centri" className="no-underline">Centri autorizzati</Link><br />
-            <Link href="/negozio/tenditore-cricchetto" className="no-underline">Accessori</Link>
-          </div>
-        </div>
+        <FooterCol title="Settori">
+          {SETTORI.map((s) => (
+            <FooterLink key={s.slug} href={`/settori/${s.slug}`}>
+              {s.cardTitle}
+            </FooterLink>
+          ))}
+        </FooterCol>
+        <FooterCol title="Servizi">
+          <FooterLink href="/configuratore">Configuratore online</FooterLink>
+          <FooterLink href="/preventivo">Richiedi un preventivo</FooterLink>
+          <FooterLink href="/riparazione-rapida">Riparazione teloni</FooterLink>
+          <FooterLink href="/guida-teloni">Guida ai teloni</FooterLink>
+          <FooterLink href="/negozio/tenditore-cricchetto">Accessori: tenditore a cricchetto</FooterLink>
+        </FooterCol>
+        <FooterCol title="Di Riso Teloni">
+          <FooterLink href="/azienda">Chi siamo</FooterLink>
+          <FooterLink href="/lavori">Lavori realizzati</FooterLink>
+          <FooterLink href="/recensioni">Recensioni</FooterLink>
+          <FooterLink href="/centri">Centri autorizzati ({POLI})</FooterLink>
+          <FooterLink href="/diventa-centro">Diventa centro</FooterLink>
+          <FooterLink href="/contatti">Contatti</FooterLink>
+        </FooterCol>
       </div>
       {/* Informazioni legali / societarie */}
       <div className="mx-auto mt-9 max-w-6xl border-t border-avorio/10 pt-6 text-xs leading-relaxed text-avorio/55">
@@ -79,5 +80,24 @@ export function Footer() {
         <span className="uppercase tracking-[0.14em]">Italia Coperta</span>
       </div>
     </footer>
+  );
+}
+
+function FooterCol({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <nav aria-label={title}>
+      <span className="mb-4 block text-[11px] font-semibold uppercase tracking-[0.2em] text-primary-on-dark">{title}</span>
+      <ul className="flex flex-col gap-1.5 text-sm leading-relaxed text-avorio/75">{children}</ul>
+    </nav>
+  );
+}
+
+function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <li>
+      <Link href={href} className="no-underline hover:text-avorio">
+        {children}
+      </Link>
+    </li>
   );
 }
