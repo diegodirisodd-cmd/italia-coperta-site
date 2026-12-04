@@ -147,7 +147,7 @@ export function ConfiguratoreProvider({ children }: { children: ReactNode }) {
     }
 
     return () => ac.abort();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, []);
 
   // Persist on every change — senza PII e con il timestamp per il TTL.

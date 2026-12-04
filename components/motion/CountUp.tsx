@@ -41,7 +41,7 @@ export function CountUp({ value, className, duration = 1.4 }: CountUpProps) {
     if (visible) return;
     setDisplay(`${match[1]}0${match[3]}`);
     setArmed(true);
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, []);  
 
   useEffect(() => {
     if (!match || reduced || !armed || !inView) return;

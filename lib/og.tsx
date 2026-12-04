@@ -16,16 +16,19 @@ export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_CONTENT_TYPE = "image/png";
 export const OG_ALT = "Di Riso Teloni — Il telo che copre l'Italia. Teloni per camion dal 1950.";
 
-const root = process.cwd();
-const asset = (p: string) => readFile(path.join(root, p));
-const dataUri = async (p: string, mime: string) => `data:${mime};base64,${(await asset(p)).toString("base64")}`;
+// Percorsi limitati a cartelle precise (assets/og e public/images): con un
+// path.join generico Turbopack includerebbe l'intero progetto nel server.
+const ogFont = (name: string) => readFile(path.join(process.cwd(), "assets", "og", name));
+const publicImage = (rel: string) => readFile(path.join(process.cwd(), "public", "images", rel));
+const dataUri = async (buf: Promise<Buffer>, mime: string) => `data:${mime};base64,${(await buf).toString("base64")}`;
 
 export async function renderOg({ kicker, title, photo }: { kicker?: string; title?: string; photo?: string }) {
   const [oswald, inter, logo, img] = await Promise.all([
-    asset("assets/og/Oswald-SemiBold.ttf"),
-    asset("assets/og/Inter-Medium.ttf"),
-    dataUri("public/images/logo-diriso-teloni.svg", "image/svg+xml"),
-    photo ? dataUri(path.join("public", photo), "image/jpeg") : Promise.resolve(null),
+    ogFont("Oswald-SemiBold.ttf"),
+    ogFont("Inter-Medium.ttf"),
+    dataUri(publicImage("logo-diriso-teloni.svg"), "image/svg+xml"),
+    // `photo` è un percorso pubblico tipo "/images/settori/x.jpg".
+    photo ? dataUri(publicImage(photo.replace(/^\/images\//, "")), "image/jpeg") : Promise.resolve(null),
   ]);
 
   const titleSize = title && title.length > 34 ? 58 : 68;

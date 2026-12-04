@@ -1,17 +1,17 @@
 /**
  * Security headers — vedi SECURITY-AUDIT.md, finding S-05 e S-12.
  *
- * CSP **enforced** dal Blocco B (prima era Report-Only), e **senza nonce**.
- * Next 14.2.35 ha un advisory XSS aperto proprio sull'App Router con i nonce
- * CSP (GHSA-ffhc-5mcf-pf4q) e il ramo 14.x non riceverà altre patch (S-01),
- * quindi i nonce qui aumenterebbero il rischio invece di ridurlo. Finché non
- * si sale a Next 15/16 la strada è 'unsafe-inline' per gli stili e per i
- * blocchi JSON-LD inline.
+ * CSP **enforced** e **senza nonce**. Fino a dicembre 2026 il sito era su
+ * Next 14.2, che aveva un advisory XSS aperto proprio sui nonce CSP con l'App
+ * Router (GHSA-ffhc-5mcf-pf4q) e nessuna patch futura: per questo la strada
+ * scelta era 'unsafe-inline' per stili e blocchi JSON-LD inline.
  *
- * Con 'unsafe-inline' attivo questa CSP NON protegge dall'XSS inline: quello
- * che dà è frame-ancestors, object-src, base-uri, form-action e il
- * confinamento delle destinazioni di rete. La protezione XSS vera arriva con
- * l'upgrade a Next 15/16 e i nonce.
+ * Ora il sito è su Next 16. I nonce sono possibili, ma richiedono un `proxy.ts`
+ * che generi un nonce per ogni richiesta e rendono dinamiche tutte le pagine
+ * (oggi sono statiche e servite dalla CDN): è una scelta da fare a parte,
+ * valutando il costo in velocità. Con 'unsafe-inline' questa CSP NON protegge
+ * dall'XSS inline: dà frame-ancestors, object-src, base-uri, form-action e il
+ * confinamento delle destinazioni di rete.
  */
 
 const isDev = process.env.NODE_ENV === "development";

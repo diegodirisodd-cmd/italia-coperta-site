@@ -16,7 +16,9 @@ export function PreferenzeCookie() {
 
   useEffect(() => {
     const sync = () => setAnalytics(getConsent() === "accepted");
+     
     sync();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- idem: il pannello si mostra solo dopo aver letto il consenso
     setReady(true);
     window.addEventListener(CONSENT_CHANGED_EVENT, sync);
     return () => window.removeEventListener(CONSENT_CHANGED_EVENT, sync);

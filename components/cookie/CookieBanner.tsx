@@ -15,6 +15,7 @@ export function CookieBanner() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- il consenso sta in localStorage: si legge solo nel browser, dopo il montaggio
     if (getConsent() === null) setVisible(true);
     const reopen = () => setVisible(true);
     window.addEventListener(OPEN_CONSENT_EVENT, reopen);

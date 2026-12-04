@@ -40,6 +40,7 @@ export function Prenotazione() {
   // freezes build-day dates and there's no SSR/timezone hydration mismatch.
   const [giorni, setGiorni] = useState<Giorno[]>([]);
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- la data di oggi va presa nel browser, non al momento della build
     setGiorni(buildGiorni(new Date(), 6));
   }, []);
 

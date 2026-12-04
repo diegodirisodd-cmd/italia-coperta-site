@@ -11,7 +11,9 @@ export function generateStaticParams() {
   return SETTORI.map((s) => ({ slug: s.slug }));
 }
 
-export default function Image({ params }: { params: { slug: string } }) {
-  const s = getSettore(params.slug);
+// Next 15+: params è una Promise anche per le immagini OG.
+export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const s = getSettore(slug);
   return renderOg({ kicker: "Settori · Di Riso Teloni", title: s?.cardTitle ?? "Teloni su misura", photo: s?.image });
 }
