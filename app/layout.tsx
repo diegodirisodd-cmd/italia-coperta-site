@@ -12,16 +12,17 @@ import { MotionProvider } from "@/components/motion/MotionProvider";
 import { CookieBanner } from "@/components/cookie/CookieBanner";
 import { MobileContactBar } from "@/components/MobileContactBar";
 
+// Font variabili: un solo file per famiglia copre tutti i pesi (400–700).
+// Prima erano 8 file statici da precaricare (139 KB), ora 2 (circa 76 KB):
+// meno richieste ad alta priorità all'apertura della pagina, stessa resa.
 const oswald = Oswald({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   variable: "--font-oswald",
   display: "swap",
 });
 
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   variable: "--font-inter",
   display: "swap",
 });
