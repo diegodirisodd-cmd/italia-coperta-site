@@ -6,6 +6,12 @@ export function emailValida(v: string): boolean {
   return s.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);
 }
 
+/** Telefono plausibile: cifre, spazi e separatori usuali, almeno 6 cifre. */
+export function telefonoValido(v: string): boolean {
+  const s = v.trim();
+  return s.length <= 30 && /^[0-9+()./\s-]+$/.test(s) && s.replace(/\D/g, "").length >= 6;
+}
+
 /** Sigle automobilistiche delle province italiane (107 + le sigle della
  *  riforma sarda: CI, OG, OT, VS accanto a SU, per non rifiutare chi le usa). */
 export const PROVINCE: { sigla: string; nome: string }[] = [

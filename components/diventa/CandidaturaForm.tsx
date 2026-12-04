@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { REGIONI } from "@/lib/regioni";
 import { Turnstile } from "@/components/Turnstile";
+import { LIMITI } from "@/lib/limiti";
+import { emailValida, telefonoValido } from "@/lib/validazione";
 
 type Form = {
   azienda: string;
@@ -24,7 +26,8 @@ export function CandidaturaForm() {
   const [turnstileToken, setTurnstileToken] = useState("");
 
   const set = (k: keyof Form, v: string) => setForm((f) => ({ ...f, [k]: v }));
-  const valid = form.azienda.trim() && form.referente.trim() && form.telefono.trim() && form.email.trim() && form.zona;
+  // Stesse regole del server (lib/api/schemi.ts).
+  const valid = form.azienda.trim() && form.referente.trim() && telefonoValido(form.telefono) && emailValida(form.email) && form.zona;
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -69,10 +72,10 @@ export function CandidaturaForm() {
         Candidati come centro
       </h3>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <Field label="Azienda *" value={form.azienda} onChange={(v) => set("azienda", v)} />
-        <Field label="Referente *" value={form.referente} onChange={(v) => set("referente", v)} />
-        <Field label="Telefono *" type="tel" value={form.telefono} onChange={(v) => set("telefono", v)} />
-        <Field label="Email *" type="email" value={form.email} onChange={(v) => set("email", v)} />
+        <Field label="Azienda *" maxLength={LIMITI.azienda} value={form.azienda} onChange={(v) => set("azienda", v)} />
+        <Field label="Referente *" maxLength={LIMITI.nome} value={form.referente} onChange={(v) => set("referente", v)} />
+        <Field label="Telefono *" type="tel" maxLength={LIMITI.telefono} value={form.telefono} onChange={(v) => set("telefono", v)} />
+        <Field label="Email *" type="email" maxLength={LIMITI.email} value={form.email} onChange={(v) => set("email", v)} />
       </div>
 
       <label className="mt-4 block">
@@ -95,6 +98,7 @@ export function CandidaturaForm() {
         <FieldLabel>Attività attuale</FieldLabel>
         <input
           value={form.attivita}
+          maxLength={LIMITI.attivita}
           onChange={(e) => set("attivita", e.target.value)}
           placeholder="Es. officina, gommista, carrozzeria, teloneria…"
           className="w-full rounded-xl border-[1.5px] border-avorio/20 bg-white/[0.04] px-4 py-3 text-avorio placeholder:text-avorio/30 outline-none focus:border-primary"
@@ -105,6 +109,7 @@ export function CandidaturaForm() {
         <FieldLabel>Messaggio</FieldLabel>
         <textarea
           value={form.messaggio}
+          maxLength={LIMITI.messaggio}
           onChange={(e) => set("messaggio", e.target.value)}
           rows={3}
           className="w-full rounded-xl border-[1.5px] border-avorio/20 bg-white/[0.04] px-4 py-3 text-avorio outline-none focus:border-primary"
@@ -135,11 +140,13 @@ function Field({
   value,
   onChange,
   type = "text",
+  maxLength,
 }: {
   label: string;
   value: string;
   onChange: (v: string) => void;
   type?: string;
+  maxLength?: number;
 }) {
   return (
     <label className="block">
@@ -148,6 +155,7 @@ function Field({
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
+        maxLength={maxLength}
         className="w-full rounded-xl border-[1.5px] border-avorio/20 bg-white/[0.04] px-4 py-3 text-avorio outline-none focus:border-primary"
       />
     </label>

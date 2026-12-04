@@ -3,6 +3,7 @@ import { fileTypeFromBuffer } from "file-type";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import { isValidReference } from "@/lib/reference";
 import { LIMITE_UPLOAD, rateLimitByIp, troppeRichieste } from "@/lib/rateLimit";
+import { logErrore } from "@/lib/api/richiesta";
 
 export const runtime = "nodejs";
 
@@ -144,7 +145,7 @@ export async function POST(req: Request) {
     });
 
   if (error) {
-    console.error("Errore upload configuratore:", error.message);
+    logErrore("Errore upload configuratore:", error);
     return NextResponse.json({ error: "Upload non riuscito" }, { status: 500 });
   }
 

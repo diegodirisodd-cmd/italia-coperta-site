@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { SETTORI } from "@/lib/settori";
 import { Turnstile } from "@/components/Turnstile";
+import { LIMITI } from "@/lib/limiti";
+import { emailValida, telefonoValido } from "@/lib/validazione";
 
 type Tipo = "contatto" | "preventivo";
 type Form = {
@@ -24,7 +26,8 @@ export function RichiestaForm({ tipo }: { tipo: Tipo }) {
   const [turnstileToken, setTurnstileToken] = useState("");
 
   const set = (k: keyof Form, v: string) => setForm((f) => ({ ...f, [k]: v }));
-  const valid = form.nome.trim() && form.email.trim() && form.telefono.trim() && form.messaggio.trim();
+  // Stesse regole del server (lib/api/schemi.ts): email e telefono plausibili.
+  const valid = form.nome.trim() && emailValida(form.email) && telefonoValido(form.telefono) && form.messaggio.trim();
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -74,10 +77,10 @@ export function RichiestaForm({ tipo }: { tipo: Tipo }) {
       </h3>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <Field label="Nome e cognome *" value={form.nome} onChange={(v) => set("nome", v)} />
-        <Field label="Azienda" value={form.azienda} onChange={(v) => set("azienda", v)} />
-        <Field label="Email *" type="email" value={form.email} onChange={(v) => set("email", v)} />
-        <Field label="Telefono *" type="tel" value={form.telefono} onChange={(v) => set("telefono", v)} />
+        <Field label="Nome e cognome *" maxLength={LIMITI.nome} value={form.nome} onChange={(v) => set("nome", v)} />
+        <Field label="Azienda" maxLength={LIMITI.azienda} value={form.azienda} onChange={(v) => set("azienda", v)} />
+        <Field label="Email *" type="email" maxLength={LIMITI.email} value={form.email} onChange={(v) => set("email", v)} />
+        <Field label="Telefono *" type="tel" maxLength={LIMITI.telefono} value={form.telefono} onChange={(v) => set("telefono", v)} />
       </div>
 
       {tipo === "preventivo" && (
@@ -104,6 +107,7 @@ export function RichiestaForm({ tipo }: { tipo: Tipo }) {
           value={form.messaggio}
           onChange={(e) => set("messaggio", e.target.value)}
           rows={4}
+          maxLength={LIMITI.messaggio}
           placeholder={
             tipo === "preventivo"
               ? "Es. telone centinato per bilico 13,6 m, con stampa logo…"
@@ -140,11 +144,13 @@ function Field({
   value,
   onChange,
   type = "text",
+  maxLength,
 }: {
   label: string;
   value: string;
   onChange: (v: string) => void;
   type?: string;
+  maxLength?: number;
 }) {
   return (
     <label className="block">
@@ -153,6 +159,7 @@ function Field({
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
+        maxLength={maxLength}
         className="w-full rounded-xl border-[1.5px] border-avorio/20 bg-white/[0.04] px-4 py-3 text-avorio outline-none focus:border-primary"
       />
     </label>

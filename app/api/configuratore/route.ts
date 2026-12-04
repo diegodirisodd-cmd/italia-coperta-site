@@ -13,6 +13,9 @@ import {
   troppeRichieste,
 } from "@/lib/rateLimit";
 import { verificaFallita, verificaTurnstile } from "@/lib/turnstile";
+import { leggiJson, logErrore, tokenTurnstile } from "@/lib/api/richiesta";
+import { statoConfiguratoreEntroLimiti } from "@/lib/api/schemi";
+import { MAX_BODY_CONFIGURATORE } from "@/lib/limiti";
 import type { ConfiguratoreState } from "@/lib/configuratore/types";
 
 export const runtime = "nodejs";
@@ -23,7 +26,9 @@ const SIGNED_URL_TTL = 60 * 60 * 24 * 60; // 60 days
 type Payload = { state: ConfiguratoreState; turnstileToken?: string };
 
 function isValidState(s: ConfiguratoreState | undefined): s is ConfiguratoreState {
-  if (!s || !s.reference || !s.tipologiaMezzo || !s.macroCategoria) return false;
+  if (!s || typeof s !== "object" || !s.reference || !s.tipologiaMezzo || !s.macroCategoria) return false;
+  // Tetti generici su stringhe, liste e profondità (S-06).
+  if (!statoConfiguratoreEntroLimiti(s)) return false;
   // Re-run the same gate the UI uses for the final data step (required fields +
   // privacy) — never trust the client.
   // Stesse regole del wizard: email e provincia validate anche qui.
@@ -35,15 +40,13 @@ export async function POST(req: Request) {
   const rl = await rateLimitByIp(req, { name: "configuratore", ...LIMITE_FORM });
   if (!rl.ok) return troppeRichieste(rl.retryAfter);
 
-  let body: Partial<Payload>;
-  try {
-    body = (await req.json()) as Partial<Payload>;
-  } catch {
-    return NextResponse.json({ error: "JSON non valido" }, { status: 400 });
-  }
+  // Corpo entro il limite di dimensione, poi parse (S-06).
+  const corpo = await leggiJson(req, MAX_BODY_CONFIGURATORE);
+  if (!corpo.ok) return corpo.risposta;
+  const body = (corpo.data ?? {}) as Partial<Payload>;
 
   // 2) Turnstile, prima di qualunque scrittura (S-02).
-  const turnstile = await verificaTurnstile(req, body.turnstileToken);
+  const turnstile = await verificaTurnstile(req, tokenTurnstile(body));
   if (!turnstile.ok) return verificaFallita();
 
   const state = body.state;
@@ -102,7 +105,7 @@ export async function POST(req: Request) {
   });
 
   if (error) {
-    console.error("Errore insert preventivi (configuratore):", error.message);
+    logErrore("Errore insert preventivi (configuratore):", error);
     return NextResponse.json({ error: "Errore nel salvataggio della richiesta" }, { status: 500 });
   }
 
@@ -144,7 +147,7 @@ export async function POST(req: Request) {
       inviaConferma: confermaRl.ok,
     });
   } catch (e) {
-    console.error("Errore PDF/email configuratore (richiesta comunque salvata):", e);
+    logErrore("Errore PDF/email configuratore (richiesta comunque salvata):", e);
   }
 
   return NextResponse.json({ reference });

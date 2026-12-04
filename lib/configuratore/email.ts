@@ -7,6 +7,7 @@ import "server-only";
 import { Resend } from "resend";
 import { EMAIL } from "@/lib/site";
 import type { RiepilogoSection } from "./riepilogo";
+import { logErrore } from "@/lib/api/richiesta";
 
 // Sender must use a domain verified in Resend. dodiitalia.it is verified;
 // dirisoteloni1950.com is not.
@@ -157,7 +158,7 @@ export async function sendConfiguratoreEmails(args: {
     notified = true;
   } catch (e) {
     error = e instanceof Error ? e.message : "invio notifica non riuscito";
-    console.error("Errore email notifica configuratore:", e);
+    logErrore("Errore email notifica configuratore:", e);
   }
 
   // 2) Confirmation to the customer (if they left an email, and only if the
@@ -181,7 +182,7 @@ export async function sendConfiguratoreEmails(args: {
       if (res.error) throw new Error(res.error.message);
       confirmed = true;
     } catch (e) {
-      console.error("Errore email conferma cliente:", e);
+      logErrore("Errore email conferma cliente:", e);
     }
   }
 

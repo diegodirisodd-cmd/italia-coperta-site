@@ -2,65 +2,41 @@ import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import { LIMITE_FORM, rateLimitByIp, troppeRichieste } from "@/lib/rateLimit";
 import { verificaFallita, verificaTurnstile } from "@/lib/turnstile";
-
-type Payload = {
-  turnstileToken?: string;
-  azienda: string;
-  referente: string;
-  telefono: string;
-  email: string;
-  zona: string;
-  attivita?: string;
-  messaggio?: string;
-};
-
-function isValid(p: Partial<Payload>): p is Payload {
-  return Boolean(
-    p.azienda?.trim() &&
-      p.referente?.trim() &&
-      p.telefono?.trim() &&
-      p.email?.trim() &&
-      p.zona?.trim(),
-  );
-}
+import { leggiJson, logErrore, tokenTurnstile, valida } from "@/lib/api/richiesta";
+import { schemaCandidatura } from "@/lib/api/schemi";
+import { MAX_BODY_FORM } from "@/lib/limiti";
 
 export async function POST(req: Request) {
-  // Rate limit per IP, prima di leggere il corpo (S-02).
+  // 1) Rate limit per IP, prima di leggere il corpo (S-02).
   const rl = await rateLimitByIp(req, { name: "candidatura", ...LIMITE_FORM });
   if (!rl.ok) return troppeRichieste(rl.retryAfter);
 
-  let body: Partial<Payload>;
-  try {
-    body = (await req.json()) as Partial<Payload>;
-  } catch {
-    return NextResponse.json({ error: "JSON non valido" }, { status: 400 });
-  }
+  // 2) Corpo entro il limite di dimensione, poi parse (S-06).
+  const corpo = await leggiJson(req, MAX_BODY_FORM);
+  if (!corpo.ok) return corpo.risposta;
 
-  // Turnstile, prima di qualunque scrittura (S-02).
-  const turnstile = await verificaTurnstile(req, body.turnstileToken);
+  // 3) Turnstile, prima di qualunque scrittura (S-02).
+  const turnstile = await verificaTurnstile(req, tokenTurnstile(corpo.data));
   if (!turnstile.ok) return verificaFallita();
 
-  if (!isValid(body)) {
-    return NextResponse.json({ error: "Dati incompleti" }, { status: 422 });
-  }
+  // 4) Schema zod: solo i campi ammessi, lunghezze massime, formati (S-06).
+  const v = valida(schemaCandidatura, corpo.data);
+  if (!v.ok) return v.risposta;
 
   const reference = "PARTNER-" + Date.now().toString(36).toUpperCase();
 
-  // `turnstileToken` è un campo di trasporto, non un dato della richiesta:
-  // va tolto prima dell'insert (nessuna colonna corrispondente).
-  const { turnstileToken: _scartato, ...datiRichiesta } = body;
-
+  // 5) Insert con i soli campi dello schema: zod scarta tutto il resto (S-18).
   const { error } = await supabaseAdmin()
     .from("candidature_partner")
-    .insert({ reference, ...datiRichiesta });
+    .insert({ reference, ...v.data });
 
   if (error) {
-    console.error("Errore insert candidature_partner:", error);
+    logErrore("Errore insert candidature_partner:", error);
     return NextResponse.json({ error: "Errore nell'invio della candidatura" }, { status: 500 });
   }
 
   // TODO (Fase 6 backend, once notifications exist):
-  //   - notify Di Riso (email + WhatsApp) of the new partner application.
+  //   - notify Di Riso of the new partner application.
 
   return NextResponse.json({ reference });
 }
