@@ -1,5 +1,7 @@
 "use client";
 
+import { LIMITI } from "@/lib/limiti";
+
 import { useConfiguratore } from "../ConfiguratoreProvider";
 import { FileUpload } from "../FileUpload";
 import {
@@ -108,6 +110,7 @@ export function StepColoreTelo() {
             </span>
             <textarea
               value={state.coloreTelo.note}
+              maxLength={LIMITI.messaggio}
               onChange={(e) => dispatch({ type: "SET_COLORE_TELO", patch: { note: e.target.value } })}
               rows={3}
               placeholder="Es. Pantone / RAL del brand, posizionamento del logo…"

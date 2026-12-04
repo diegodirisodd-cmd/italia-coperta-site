@@ -13,6 +13,8 @@ import {
 } from "@/lib/riparazione";
 import { waLink } from "@/lib/site";
 import { Turnstile } from "@/components/Turnstile";
+import { LIMITI } from "@/lib/limiti";
+import { telefonoValido } from "@/lib/validazione";
 
 const chip = (active: boolean, disabled = false) =>
   [
@@ -44,7 +46,7 @@ export function Prenotazione() {
     setGiorni(buildGiorni(new Date(), 6));
   }, []);
 
-  const canBook = Boolean(giornoIso && fascia && nome.trim() && telefono.trim());
+  const canBook = Boolean(giornoIso && fascia && nome.trim() && telefonoValido(telefono));
 
   const waText = useMemo(
     () =>
@@ -180,6 +182,7 @@ export function Prenotazione() {
           <input
             value={nome}
             onChange={(e) => setNome(e.target.value)}
+            maxLength={LIMITI.nome}
             className="w-full rounded-xl border-[1.5px] border-avorio/20 bg-white/[0.04] px-4 py-3 text-avorio outline-none focus:border-primary"
           />
         </label>
@@ -189,6 +192,7 @@ export function Prenotazione() {
             type="tel"
             value={telefono}
             onChange={(e) => setTelefono(e.target.value)}
+            maxLength={LIMITI.telefono}
             className="w-full rounded-xl border-[1.5px] border-avorio/20 bg-white/[0.04] px-4 py-3 text-avorio outline-none focus:border-primary"
           />
         </label>

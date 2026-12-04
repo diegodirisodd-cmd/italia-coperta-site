@@ -12,6 +12,7 @@ import {
   type CampoDef,
 } from "@/lib/configuratore/misure";
 import type { MisureModalita } from "@/lib/configuratore/types";
+import { LIMITI } from "@/lib/limiti";
 
 const MODALITA: { id: MisureModalita; label: string; desc: string }[] = [
   { id: "conosco", label: "Sì, conosco le misure", desc: "Le inserisci tu adesso." },
@@ -89,6 +90,7 @@ export function StepMisure() {
               </span>
               <textarea
                 value={campi["note"] ?? ""}
+                maxLength={LIMITI.messaggio}
                 onChange={(e) => setCampo("note", e.target.value)}
                 rows={3}
                 placeholder="Dettagli utili sulle misure o sul montaggio."
@@ -114,6 +116,7 @@ export function StepMisure() {
             <span className="mb-1.5 block text-xs uppercase tracking-[0.14em] text-avorio/60">Note</span>
             <textarea
               value={rilievo["note"] ?? ""}
+              maxLength={LIMITI.messaggio}
               onChange={(e) => setRilievo("note", e.target.value)}
               rows={3}
               placeholder="Indicazioni per raggiungere il mezzo, referente, ecc."
@@ -134,6 +137,7 @@ export function StepMisure() {
             <span className="mb-1.5 block text-xs uppercase tracking-[0.14em] text-avorio/60">Note</span>
             <textarea
               value={campi["note"] ?? ""}
+              maxLength={LIMITI.messaggio}
               onChange={(e) => setCampo("note", e.target.value)}
               rows={3}
               placeholder="Quello che sai già del mezzo o dell'intervento."
@@ -169,6 +173,7 @@ function CampoGruppo({
                 type={def.type ?? "text"}
                 inputMode={def.type === "number" ? "numeric" : undefined}
                 value={values[def.key] ?? ""}
+                maxLength={LIMITI.messaggio}
                 onChange={(e) => onChange(def.key, e.target.value)}
                 placeholder={def.placeholder}
                 className="w-full rounded-xl border-[1.5px] border-avorio/20 bg-white/[0.04] px-4 py-3 text-avorio outline-none transition-colors placeholder:text-avorio/30 focus:border-primary"

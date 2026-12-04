@@ -1,68 +1,43 @@
 import { NextResponse } from "next/server";
-import { INTERVENTI, SEDI, FASCE, giornoPrenotabile } from "@/lib/riparazione";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import { LIMITE_FORM, rateLimitByIp, troppeRichieste } from "@/lib/rateLimit";
 import { verificaFallita, verificaTurnstile } from "@/lib/turnstile";
-
-type Payload = {
-  turnstileToken?: string;
-  intervento: string;
-  sede: string;
-  giorno: string;
-  fascia: string;
-  nome: string;
-  telefono: string;
-};
-
-function isValid(p: Partial<Payload>): p is Payload {
-  return Boolean(
-    p.intervento && INTERVENTI.some((i) => i.id === p.intervento) &&
-      p.sede && SEDI.some((s) => s.id === p.sede) &&
-      p.fascia && FASCE.some((f) => f.id === p.fascia) &&
-      p.giorno && giornoPrenotabile(p.giorno) &&
-      p.nome?.trim() &&
-      p.telefono?.trim(),
-  );
-}
+import { leggiJson, logErrore, tokenTurnstile, valida } from "@/lib/api/richiesta";
+import { schemaPrenotazione } from "@/lib/api/schemi";
+import { MAX_BODY_FORM } from "@/lib/limiti";
 
 export async function POST(req: Request) {
-  // Rate limit per IP, prima di leggere il corpo (S-02).
+  // 1) Rate limit per IP, prima di leggere il corpo (S-02).
   const rl = await rateLimitByIp(req, { name: "prenotazione", ...LIMITE_FORM });
   if (!rl.ok) return troppeRichieste(rl.retryAfter);
 
-  let body: Partial<Payload>;
-  try {
-    body = (await req.json()) as Partial<Payload>;
-  } catch {
-    return NextResponse.json({ error: "JSON non valido" }, { status: 400 });
-  }
+  // 2) Corpo entro il limite di dimensione, poi parse (S-06).
+  const corpo = await leggiJson(req, MAX_BODY_FORM);
+  if (!corpo.ok) return corpo.risposta;
 
-  // Turnstile, prima di qualunque scrittura (S-02).
-  const turnstile = await verificaTurnstile(req, body.turnstileToken);
+  // 3) Turnstile, prima di qualunque scrittura (S-02).
+  const turnstile = await verificaTurnstile(req, tokenTurnstile(corpo.data));
   if (!turnstile.ok) return verificaFallita();
 
-  if (!isValid(body)) {
-    return NextResponse.json({ error: "Dati incompleti" }, { status: 422 });
-  }
+  // 4) Schema zod: solo i campi ammessi, lunghezze massime, formati (S-06).
+  const v = valida(schemaPrenotazione, corpo.data);
+  if (!v.ok) return v.risposta;
 
   const reference = "RIP-" + Date.now().toString(36).toUpperCase();
 
-  // `turnstileToken` è un campo di trasporto, non un dato della richiesta:
-  // va tolto prima dell'insert (nessuna colonna corrispondente).
-  const { turnstileToken: _scartato, ...datiRichiesta } = body;
-
+  // 5) Insert con i soli campi dello schema: zod scarta tutto il resto (S-18).
   const { error } = await supabaseAdmin()
     .from("prenotazioni")
-    .insert({ reference, ...datiRichiesta });
+    .insert({ reference, ...v.data });
 
   if (error) {
-    console.error("Errore insert prenotazioni:", error);
+    logErrore("Errore insert prenotazioni:", error);
     return NextResponse.json({ error: "Errore nel salvataggio della prenotazione" }, { status: 500 });
   }
 
-  // TODO (Fase 6, once WhatsApp exists):
-  //   - mark the slot taken inside a transaction (real calendar).
-  //   - notify the chosen sede via WhatsApp Cloud API.
+  // Limite noto: la disponibilità degli slot non è ancora un calendario reale
+  // (vedi SECURITY-AUDIT S-11): la prenotazione è una richiesta, confermata
+  // poi per telefono.
 
   return NextResponse.json({ reference });
 }

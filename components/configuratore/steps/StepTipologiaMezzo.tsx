@@ -5,6 +5,7 @@ import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { Tilt } from "@/components/motion/Tilt";
 import { useConfiguratore } from "../ConfiguratoreProvider";
 import { MEZZI, type MezzoCard } from "@/lib/configuratore/mezzi";
+import { LIMITI } from "@/lib/limiti";
 
 /**
  * STEP 1 — Tipologia mezzo (spec §2).
@@ -144,6 +145,7 @@ function AltroMezzoFields() {
         <input
           type="text"
           value={specifica}
+          maxLength={LIMITI.messaggio}
           onChange={(e) => dispatch({ type: "SET_MEZZO_ALTRO", patch: { specifica: e.target.value } })}
           placeholder="Es. cisterna, ribaltabile, mezzo agricolo…"
           className="w-full rounded-md border-[1.5px] border-avorio/20 bg-navy px-4 py-3 text-avorio outline-none transition-colors placeholder:text-avorio/30 focus:border-primary"
@@ -153,6 +155,7 @@ function AltroMezzoFields() {
         <span className="mb-1.5 block text-xs uppercase tracking-[0.14em] text-avorio/60">Note</span>
         <textarea
           value={note}
+          maxLength={LIMITI.messaggio}
           onChange={(e) => dispatch({ type: "SET_MEZZO_ALTRO", patch: { note: e.target.value } })}
           rows={3}
           placeholder="Dettagli utili sul mezzo o sull'intervento."

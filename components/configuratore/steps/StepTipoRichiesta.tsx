@@ -12,6 +12,7 @@ import {
 } from "@/lib/configuratore/richiesta";
 import type { MacroCategoria } from "@/lib/configuratore/types";
 import { EASE_OUT } from "@/components/motion/variants";
+import { LIMITI } from "@/lib/limiti";
 
 /**
  * STEP 2 — Tipo di richiesta, two levels (spec §2).
@@ -145,6 +146,7 @@ function AccessoriFreeText() {
       </span>
       <textarea
         value={state.richiestaNote}
+        maxLength={LIMITI.messaggio}
         onChange={(e) => dispatch({ type: "SET_RICHIESTA_NOTE", value: e.target.value })}
         rows={5}
         placeholder="Es. cinghie aggiuntive, tasca portadocumenti, bande rifrangenti, kit riparazione…"
