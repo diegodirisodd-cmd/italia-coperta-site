@@ -59,6 +59,7 @@ const STATIC_PAGES: PageDef[] = [
   { path: "/centri", name: "Centri autorizzati", lastmod: SEO_2026_12, changeFrequency: "monthly", priority: 0.6, index: true },
   { path: "/diventa-centro", name: "Diventa centro", parent: "/centri", lastmod: SEO_2026_12, changeFrequency: "yearly", priority: 0.5, index: true },
   { path: "/negozio/tenditore-cricchetto", name: "Tenditore a cricchetto", lastmod: SEO_2026_12, changeFrequency: "monthly", priority: 0.6, index: true },
+  { path: "/promo-campania", name: "Promo tetto + laterali Campania", lastmod: "2026-12-07", changeFrequency: "weekly", priority: 0.7, index: true },
   { path: "/recensioni", name: "Recensioni", lastmod: SEO_2026_12, changeFrequency: "monthly", priority: 0.5, index: true },
   // Pagine legali: noindex voluto (restano raggiungibili dal footer).
   { path: "/privacy", name: "Privacy Policy", lastmod: "2026-11-30", changeFrequency: "yearly", priority: 0.1, index: false },
