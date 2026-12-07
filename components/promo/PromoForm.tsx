@@ -117,10 +117,10 @@ export function PromoForm() {
         disabled={!valid || submitting}
         className="mt-6 w-full rounded-full bg-primary px-6 py-4 font-display text-[15px] font-semibold uppercase tracking-[0.05em] text-white hover:bg-primary-dark disabled:cursor-not-allowed disabled:bg-primary/25 disabled:text-avorio/40"
       >
-        {submitting ? "Invio in corso…" : "Prenota il rilievo misure"}
+        {submitting ? "Invio in corso…" : "Prenota il tuo posto"}
       </button>
       <p className="mt-3 text-center text-xs text-avorio/55">
-        Il rilievo è gratuito. Il posto si blocca solo con il pagamento anticipato.
+        Il posto si blocca solo con il pagamento anticipato.
       </p>
     </form>
   );

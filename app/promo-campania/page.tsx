@@ -17,7 +17,7 @@ const WA = waLink(
 
 export const metadata: Metadata = pageMeta({
   title: `Promo tetto + laterali bilico a ${prezzo} + IVA — Campania`,
-  description: `Tetto + coppia di laterali per bilico con logo Di Riso Teloni sulle fiancate a ${prezzo} + IVA. Rilievo misure gratuito, consegna entro ${P.giorniConsegna} giorni. Solo ${P.postiTotali} posti per i trasportatori della Campania.`,
+  description: `Tetto + coppia di laterali per bilico con logo Di Riso Teloni sulle fiancate a ${prezzo} + IVA. Consegna entro ${P.giorniConsegna} giorni dal rilievo misure. Solo ${P.postiTotali} posti per i trasportatori della Campania.`,
   path: P.path,
   image: {
     url: "/images/home/bilico-diriso-lato.jpg",
@@ -31,12 +31,11 @@ const INCLUSO = [
   { t: "Telo tetto", d: "Nuovo, su misura per il tuo semirimorchio." },
   { t: "Coppia di laterali", d: "Destro e sinistro, realizzati sulle misure prese sul tuo mezzo." },
   { t: "Logo Di Riso Teloni", d: "Stampato sulle fiancate, come sui bilici della foto." },
-  { t: "Rilievo misure gratuito", d: "Veniamo noi dove si trova il bilico, in tutta la Campania." },
 ];
 
 const PASSI = [
   { n: "01", t: "Prenoti il posto", d: "Dal modulo qui sotto o su WhatsApp. Ti richiamiamo per fissare il rilievo." },
-  { n: "02", t: "Rilievo misure", d: "Un nostro tecnico misura il semirimorchio presso la tua sede. Gratis." },
+  { n: "02", t: "Rilievo misure", d: "Prendiamo le misure del tuo semirimorchio per realizzare tetto e laterali su misura." },
   { n: "03", t: "Pagamento anticipato", d: `Paghi ${prezzo} + IVA e il posto è tuo. Partiamo con la produzione.` },
   { n: "04", t: "Consegna in 60 giorni", d: `Tetto e laterali pronti entro ${P.giorniConsegna} giorni dalla data del rilievo.` },
 ];
@@ -72,7 +71,7 @@ export default function PromoCampaniaPage() {
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-avorio/80">
               Rifai il tuo bilico con telo tetto e coppia di laterali nuovi, con il logo Di Riso Teloni sulle fiancate.
-              Rilievo misure gratuito e consegna entro {P.giorniConsegna} giorni dal rilievo.
+              Consegna entro {P.giorniConsegna} giorni dal rilievo misure.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
@@ -133,7 +132,7 @@ export default function PromoCampaniaPage() {
           <h2 className="font-display text-3xl font-bold uppercase leading-tight text-avorio md:text-4xl">
             Tutto il bilico, un solo prezzo
           </h2>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-4 sm:grid-cols-3">
             {INCLUSO.map((x) => (
               <div key={x.t} className="rounded-lg border border-avorio/[0.12] bg-navy p-6">
                 <div className="mb-4 h-0.5 w-8 bg-primary" />
