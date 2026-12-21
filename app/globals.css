@@ -25,3 +25,61 @@ body {
 .bg-navy-deep .text-primary {
   color: #ff5a5a;
 }
+
+/* ── Tema di Natale (hero) ─────────────────────────────────────────────
+   Solo CSS: niente JavaScript, niente immagini in più. La neve si muove con
+   transform (composita su GPU, nessun repaint); con "riduci movimento" tutto
+   resta fermo. Acceso da lib/stagione.ts (1 dicembre – 6 gennaio). */
+.natale-luci {
+  height: 34px;
+  background:
+    radial-gradient(120% 60px at 50% -30px, transparent 70%, rgba(255, 255, 255, 0.35) 71%, transparent 74%) 0 0 / 72px 34px repeat-x;
+}
+.natale-luce {
+  width: 9px;
+  height: 13px;
+  margin-top: 14px;
+  border-radius: 50% 50% 45% 45%;
+  background: var(--c);
+  box-shadow: 0 0 10px 2px var(--c), 0 0 22px 4px color-mix(in srgb, var(--c) 45%, transparent);
+  animation: natale-brillo 2.4s ease-in-out infinite;
+}
+@keyframes natale-brillo {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+.natale-neve { overflow: hidden; }
+.natale-neve-strato {
+  position: absolute;
+  inset: -100% 0 0 0;
+  will-change: transform;
+}
+.natale-neve-a {
+  background-image:
+    radial-gradient(2.5px 2.5px at 20px 30px, #fff 50%, transparent 52%),
+    radial-gradient(2px 2px at 140px 90px, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(3px 3px at 230px 170px, #fff 50%, transparent 52%),
+    radial-gradient(2px 2px at 90px 210px, rgba(255,255,255,0.8) 50%, transparent 52%),
+    radial-gradient(2.5px 2.5px at 300px 40px, #fff 50%, transparent 52%);
+  background-size: 320px 260px;
+  opacity: 0.85;
+  animation: natale-cade 16s linear infinite;
+}
+.natale-neve-b {
+  background-image:
+    radial-gradient(1.5px 1.5px at 50px 60px, rgba(255,255,255,0.75) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 170px 140px, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(1.2px 1.2px at 110px 20px, rgba(255,255,255,0.65) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 200px 200px, rgba(255,255,255,0.7) 50%, transparent 52%);
+  background-size: 240px 220px;
+  opacity: 0.7;
+  animation: natale-cade 26s linear infinite;
+}
+@keyframes natale-cade {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-40px, 50%, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .natale-luce,
+  .natale-neve-strato { animation: none; }
+}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo/meta";
-import { HeroSequence } from "@/components/home/HeroSequence";
+import { Hero } from "@/components/home/Hero";
+import { isNatale } from "@/lib/stagione";
 import { StatsBand } from "@/components/home/StatsBand";
 import { Storia } from "@/components/home/Storia";
 import { ServizioItalia } from "@/components/home/ServizioItalia";
@@ -22,11 +23,14 @@ export const metadata: Metadata = pageMeta({
   absoluteTitle: true,
 });
 
+// La home si rigenera ogni ora: così il tema di Natale si accende e si spegne da solo (lib/stagione.ts).
+export const revalidate = 3600;
+
 export default function HomePage() {
   return (
     // Organization/LocalBusiness + WebSite arrivano dal layout (su tutte le pagine).
     <main>
-      <HeroSequence />
+      <Hero natale={isNatale()} />
       <StatsBand />
       <ServizioItalia />
       <Storia />

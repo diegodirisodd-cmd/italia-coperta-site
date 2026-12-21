@@ -31,7 +31,7 @@ const abs = (src: string) => `${SITE_URL}${src}`;
 function imagesFor(path: string): Img[] {
   if (path === "/") {
     return [
-      { loc: abs("/sequenze/hero/poster-desktop.webp"), title: "Bilico Di Riso Teloni con telo laterale rosso" },
+      { loc: abs("/images/hero-telone-rosso.jpg"), title: "Telone rosso Di Riso Teloni con adesivo del marchio" },
       { loc: abs("/images/home/bilico-diriso-lato.jpg"), title: "Semirimorchio con telo laterale blu Di Riso Teloni" },
     ];
   }
