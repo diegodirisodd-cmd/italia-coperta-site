@@ -1,13 +1,12 @@
 import Link from "next/link";
 import { MapPin } from "lucide-react";
-import { getImageProps } from "next/image";
 import { MagneticCTA } from "@/components/motion/MagneticCTA";
 import { HeroVideo } from "@/components/home/HeroVideo";
 
 /**
- * Hero statico a una schermata (sostituisce la vecchia sequenza 3D a scorrimento,
- * tolta a dicembre 2026 perché appesantiva il sito). Nessun JavaScript proprio:
- * solo la foto, i testi e — nel periodo natalizio — neve e lucine in CSS puro.
+ * Hero a una schermata (sostituisce la vecchia sequenza 3D a scorrimento, tolta a
+ * dicembre 2026 perché appesantiva il sito): video vero del bilico a tutto schermo,
+ * i testi e — nel periodo natalizio — neve e lucine in CSS puro.
  */
 
 const ctaPrimary =
@@ -17,46 +16,18 @@ const ctaSecondary =
 
 const textShadowSoft = "0 2px 10px rgba(0,0,0,0.85), 0 1px 3px rgba(0,0,0,0.7)";
 
-type Foto = { desktop: string; mobile: string; dw: number; dh: number; mw: number; mh: number; alt: string };
-
-const FOTO_NORMALE: Foto = {
-  desktop: "/images/hero-telone-rosso.jpg",
-  mobile: "/images/hero-telone-rosso-mobile.jpg",
-  dw: 1916,
-  dh: 821,
-  mw: 1080,
-  mh: 1440,
-  alt: "Telone rosso Di Riso Teloni con adesivo del marchio, fascia rifrangente e tenditori a cricchetto",
-};
-
-// Per ora la foto natalizia è la stessa foto vera del telone rosso: il clima di Natale lo danno
-// neve e lucine. Quando arriva la versione natalizia della foto basta cambiare questi percorsi.
-const FOTO_NATALE: Foto = { ...FOTO_NORMALE };
-
-function picture(f: Foto) {
-  const { props: d } = getImageProps({ src: f.desktop, alt: f.alt, width: f.dw, height: f.dh, priority: true, sizes: "100vw" });
-  const { props: m } = getImageProps({ src: f.mobile, alt: f.alt, width: f.mw, height: f.mh, priority: true, sizes: "100vw" });
-  return { d, m };
-}
+const ALT = "Bilico Di Riso Teloni con telo laterale blu in viaggio in autostrada";
 
 const LUCI = ["#E31919", "#F6C453", "#25904A", "#FFFFFF", "#F6C453"];
 
 export function Hero({ natale }: { natale: boolean }) {
-  const foto = natale ? FOTO_NATALE : FOTO_NORMALE;
-  const { d, m } = picture(foto);
-
   return (
     <section
       id="top"
       aria-label="Di Riso Teloni — teloni per camion e teli per bilico dal 1950"
       className="relative flex min-h-[560px] flex-col justify-center overflow-hidden bg-black md:min-h-[min(88vh,820px)]"
     >
-      <div className="absolute inset-0 overflow-hidden">
-        <picture>
-          <source media="(min-width: 768px)" srcSet={d.srcSet} sizes="100vw" />
-          <img {...m} alt={foto.alt} className="absolute inset-0 h-full w-full object-cover object-center saturate-[1.2] contrast-[1.05]" />
-        </picture>
-      </div>
+      <HeroVideo alt={ALT} />
 
       {/* velatura uniforme: la foto resta leggibile, i testi bianchi staccano */}
       <div
@@ -64,9 +35,16 @@ export function Hero({ natale }: { natale: boolean }) {
         className="pointer-events-none absolute inset-0"
         style={{
           background: natale
-            ? "linear-gradient(to bottom, rgba(6,10,30,0.62) 0%, rgba(6,10,30,0.30) 35%, rgba(6,10,30,0.34) 65%, rgba(6,10,30,0.6) 100%)"
-            : "linear-gradient(to bottom, rgba(0,0,0,0.44) 0%, rgba(0,0,0,0.22) 32%, rgba(0,0,0,0.28) 68%, rgba(0,0,0,0.48) 100%)",
+            ? "linear-gradient(to bottom, rgba(6,10,30,0.55) 0%, rgba(6,10,30,0.22) 35%, rgba(6,10,30,0.28) 65%, rgba(6,10,30,0.6) 100%)"
+            : "linear-gradient(to bottom, rgba(0,0,0,0.44) 0%, rgba(0,0,0,0.2) 32%, rgba(0,0,0,0.26) 68%, rgba(0,0,0,0.48) 100%)",
         }}
+      />
+
+      {/* da tablet in su: ombra a sinistra sotto i testi, il camion resta pulito a destra */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 hidden md:block"
+        style={{ background: "linear-gradient(to right, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.35) 38%, rgba(0,0,0,0) 65%)" }}
       />
 
       {natale && (
@@ -96,7 +74,7 @@ export function Hero({ natale }: { natale: boolean }) {
         style={{ background: "linear-gradient(to bottom, rgba(11,13,24,0) 0%, #0B0D18 100%)" }}
       />
 
-      <div className="relative z-[6] mx-auto w-full max-w-6xl px-6 pb-24 pt-14 md:flex md:items-center md:justify-between md:gap-10 md:px-10 md:pb-32 md:pt-16">
+      <div className="relative z-[6] mx-auto w-full max-w-6xl px-6 pb-24 pt-14 md:px-10 md:pb-32 md:pt-16">
         <div className="relative flex max-w-[600px] flex-col">
           <div
             aria-hidden
@@ -139,7 +117,6 @@ export function Hero({ natale }: { natale: boolean }) {
             </p>
           </div>
         </div>
-        <HeroVideo />
       </div>
     </section>
   );
