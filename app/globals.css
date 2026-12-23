@@ -83,3 +83,22 @@ body {
   .natale-luce,
   .natale-neve-strato { animation: none; }
 }
+
+/* ── Pannello Di Riso AI ──────────────────────────────────────────────── */
+.pannello-ai[open] {
+  animation: pannello-ai-entra 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes pannello-ai-entra {
+  from { transform: translate3d(0, 40px, 0); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@media (min-width: 768px) {
+  @keyframes pannello-ai-entra {
+    from { transform: translate3d(80px, 0, 0); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+}
+body:has(.pannello-ai[open]) { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .pannello-ai[open] { animation: none; }
+}

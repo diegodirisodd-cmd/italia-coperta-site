@@ -11,6 +11,8 @@ import { Spotlight } from "@/components/motion/Spotlight";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { CookieBanner } from "@/components/cookie/CookieBanner";
 import { MobileContactBar } from "@/components/MobileContactBar";
+import { Assistente } from "@/components/ai/Assistente";
+import { assistenteAttivo } from "@/lib/ai/attivo";
 
 // Font variabili: un solo file per famiglia copre tutti i pesi (400–700).
 // Prima erano 8 file statici da precaricare (139 KB), ora 2 (circa 76 KB):
@@ -62,6 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Footer />
           </div>
           <MobileContactBar />
+          {assistenteAttivo() && <Assistente />}
           <CookieBanner />
         </MotionProvider>
       </body>

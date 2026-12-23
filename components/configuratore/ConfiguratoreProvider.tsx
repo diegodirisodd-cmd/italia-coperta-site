@@ -15,14 +15,13 @@ import {
   canLeaveStep,
 } from "@/lib/configuratore/reducer";
 import { isValidReference } from "@/lib/reference";
+import { STORAGE_KEY, type Persisted } from "@/lib/configuratore/storage";
 import type {
   ConfiguratoreAction,
   ConfiguratoreState,
   DatiClienteState,
   StepId,
 } from "@/lib/configuratore/types";
-
-const STORAGE_KEY = "italiacoperta.configuratore.v1";
 
 /** Durata massima dello stato salvato nel browser (S-15). Oltre questa soglia
  *  la bozza viene scartata alla riapertura invece di restare lì per sempre. */
@@ -48,8 +47,6 @@ const DATI_CLIENTE_PII = [
   "targaMezzo",
   "note",
 ] as const satisfies readonly (keyof DatiClienteState)[];
-
-type Persisted = { savedAt: number; state: ConfiguratoreState };
 
 /** Copia dello stato ripulita dai dati personali, pronta per localStorage. */
 function stripPii(state: ConfiguratoreState): ConfiguratoreState {
