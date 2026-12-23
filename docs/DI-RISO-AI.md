@@ -38,7 +38,9 @@ Dopo averla cambiata su Vercel serve un nuovo deploy: le pagine sono statiche.
 
 ## Prove
 
-`npm run test:ai`
+`npm run test:ai` controlla il codice senza spendere nulla.
+
+`/api/ai/prova` su un'anteprima Vercel fa domande fisse al modello vero e mostra risposta, strumenti usati, tempi e costo. In produzione non esiste.
 
 ## Non ancora fatto
 

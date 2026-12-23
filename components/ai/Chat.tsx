@@ -9,6 +9,7 @@ import { AZIONI, type AzioneId } from "@/lib/ai/azioni";
 import type { EsitoScheda, Scheda } from "@/lib/ai/scheda";
 import { waLink } from "@/lib/site";
 import { preparaFoto } from "./foto";
+import { Paracadute } from "./Paracadute";
 import { SchedaRichiesta } from "./SchedaRichiesta";
 import { Testo } from "./Testo";
 
@@ -37,14 +38,24 @@ function alleggerisci(messaggi: Messaggio[]): Messaggio[] {
   return ultimi.map((m, i) => (i === conFoto ? m : { ...m, parts: m.parts.filter((p) => p.type !== "file") }));
 }
 
+/** Una pagina HTML (login, proxy, wifi pubblico) al posto dello stream è un errore. */
+async function soloStream(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
+  const res = await fetch(input, init);
+  if (res.ok && !res.headers.get("content-type")?.includes("text/event-stream")) {
+    throw new Error("Risposta inattesa dal server.");
+  }
+  return res;
+}
+
 const trasporto = new DefaultChatTransport<Messaggio>({
   api: "/api/ai/chat",
+  fetch: soloStream,
   prepareSendMessagesRequest: ({ messages }) => ({ body: { messages: alleggerisci(messages) } }),
 });
 
-function messaggioErrore(e: Error): string {
+function messaggioErrore(e: Error | undefined): string {
   try {
-    const j = JSON.parse(e.message) as { error?: string };
+    const j = JSON.parse(e?.message ?? "") as { error?: string };
     if (j.error) return j.error;
   } catch {
     // non è JSON: errore di rete o messaggio già leggibile dallo stream
@@ -53,7 +64,15 @@ function messaggioErrore(e: Error): string {
 }
 
 export function Chat({ className = "" }: { className?: string }) {
-  const { messages, sendMessage, status, stop, error, regenerate } = useChat<Messaggio>({ transport: trasporto });
+  return (
+    <Paracadute whatsapp={waLink("Ciao Di Riso Teloni, vorrei parlare con un operatore.")}>
+      <Conversazione className={className} />
+    </Paracadute>
+  );
+}
+
+function Conversazione({ className }: { className: string }) {
+  const { messages, sendMessage, status, stop, error, regenerate } = useChat<Messaggio>({ transport: trasporto, throttle: 60 });
   const [testo, setTesto] = useState("");
   const [foto, setFoto] = useState<string[]>([]);
   const [avviso, setAvviso] = useState("");
@@ -94,6 +113,12 @@ export function Chat({ className = "" }: { className?: string }) {
   const fotoChat = messages.flatMap((m) => m.parts.flatMap((p) => (p.type === "file" ? [p.url] : [])));
   const ultimaScheda = messages.flatMap((m) => m.parts).findLast((p) => p.type === "tool-prepara_configuratore" && p.state === "output-available");
   const ultimo = messages[messages.length - 1];
+  // Risposta conclusa senza contenuto (connessione caduta a metà): va detto.
+  const muta =
+    status === "ready" &&
+    ultimo !== undefined &&
+    (ultimo.role === "user" ||
+      !ultimo.parts.some((p) => (p.type === "text" && p.text.trim() !== "") || (p.type.startsWith("tool-") && "state" in p && p.state === "output-available")));
   const inAttesa =
     occupato && !(ultimo?.role === "assistant" && ultimo.parts.some((p) => p.type === "text" && p.text.trim() !== ""));
 
@@ -176,7 +201,7 @@ export function Chat({ className = "" }: { className?: string }) {
           {inAttesa && (
             <p className="text-[14px] text-avorio/65 motion-safe:animate-pulse">{fotoChat.length ? "Sto guardando…" : "Sto controllando…"}</p>
           )}
-          {error && (
+          {(error || muta) && (
             <div role="alert" className="rounded-xl border border-primary-on-dark/50 px-4 py-3 text-[14.5px] text-avorio">
               <p>{messaggioErrore(error)}</p>
               <div className="mt-2 flex gap-5">
