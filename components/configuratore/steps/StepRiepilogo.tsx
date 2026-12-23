@@ -6,13 +6,12 @@ import Link from "next/link";
 import { useConfiguratore } from "../ConfiguratoreProvider";
 import { StepHeader } from "../ui";
 import { buildRiepilogo } from "@/lib/configuratore/riepilogo";
+import { STORAGE_KEY } from "@/lib/configuratore/storage";
 import { mezzoLabel } from "@/lib/configuratore/mezzi";
 import { macroLabel } from "@/lib/configuratore/richiesta";
 import { waLink, WHATSAPP_NUMBER } from "@/lib/site";
 import { Turnstile } from "@/components/Turnstile";
 import { LIMITI, statoConfiguratoreEntroLimiti } from "@/lib/limiti";
-
-const STORAGE_KEY = "italiacoperta.configuratore.v1";
 
 /**
  * STEP 9 — Riepilogo e invio (spec §2). Renders only the fields actually filled

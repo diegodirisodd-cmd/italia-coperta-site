@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo/meta";
 import { LegalArticle, LegalSection } from "@/components/legal/LegalArticle";
 import { AZIENDA, EMAIL } from "@/lib/site";
+import { assistenteAttivo } from "@/lib/ai/attivo";
 
 export const metadata: Metadata = pageMeta({
   title: "Privacy Policy",
@@ -48,6 +49,19 @@ export default function PrivacyPage() {
           valutazione del lavoro. Base giuridica: esecuzione di misure precontrattuali su richiesta
           dell&apos;interessato (art. 6.1.b GDPR).
         </p>
+
+        {assistenteAttivo() && (
+          <p>
+            <strong className="font-semibold text-avorio/90">Di Riso AI (assistente automatico)</strong>
+            <br />
+            Se apri la chat, i messaggi e le foto che invii vengono elaborati da un sistema di intelligenza
+            artificiale per risponderti e preparare la richiesta. Non salviamo il testo della chat sui nostri
+            sistemi: registriamo solo conteggi anonimi (numero di messaggi e costo). Le foto diventano allegati
+            della richiesta solo se scegli di aprirla nel configuratore. Ti chiediamo di non scrivere dati
+            personali nella chat. Nessuna decisione è presa in automatico: ogni richiesta è valutata da una
+            persona. Base giuridica: esecuzione di misure precontrattuali su tua richiesta (art. 6.1.b GDPR).
+          </p>
+        )}
 
         <p>
           <strong className="font-semibold text-avorio/90">Prenotazione riparazione rapida</strong>
@@ -129,6 +143,14 @@ export default function PrivacyPage() {
           <li>
             <strong className="font-semibold text-avorio/90">Vercel</strong>: hosting ed erogazione del sito
           </li>
+          {assistenteAttivo() && (
+            <li>
+              <strong className="font-semibold text-avorio/90">Vercel AI Gateway e fornitori dei modelli AI</strong>{" "}
+              (Anthropic e i suoi fornitori cloud): elaborazione dei messaggi e delle foto inviati a Di Riso AI. Le
+              richieste sono instradate solo a fornitori che non usano i contenuti per addestrare i modelli.
+              Possibile trasferimento extra-UE.
+            </li>
+          )}
         </ul>
         <p>
           Questi fornitori operano in qualità di responsabili del trattamento o, per i trasferimenti extra-UE
